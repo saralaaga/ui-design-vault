@@ -1,0 +1,25 @@
+{
+  "slug": "braun-led-badge",
+  "title": "LED 状态徽章",
+  "category": "status",
+  "categoryName": "状态与反馈",
+  "summary": "等宽小字徽章，左侧 7px LED 圆点用橙 / 绿 / 灰三态表达运行、在线与待机，橙色态带呼吸动画。",
+  "sourceEntry": "braun-final",
+  "sourceFile": "entries/braun-final/demo.html",
+  "sourceRef": ".led-pill L432–446 · .led-dot L448–470 · @keyframes ledBreathe L472 · 使用处 L3094–3097",
+  "status": "accepted",
+  "evidenceGap": "原 demo 通过 JS 改 className 切换三态；提取时保留同样机制并补了 prefers-reduced-motion 分支（原稿没有），属于可访问性层面的最小增强。",
+  "tags": ["博朗", "状态", "LED", "徽章"],
+  "variants": [
+    { "name": "live", "note": "橙色呼吸圆点，POWER ON，用于运行中设备。" },
+    { "name": "connected", "note": "绿色常亮，CONNECTED，用于门禁/网络在线。" },
+    { "name": "standby", "note": "灰色无光，STANDBY，用于空闲或已结束。" }
+  ],
+  "usage": [
+    "徽章是全大写等宽小字，只承载 1–2 个词的状态，不要塞句子。",
+    "同一屏不要混用橙色与绿色表达同一个「正常」含义，橙色在原稿里代表通电运行中。",
+    "呼吸动画是唯一动效，尊重 prefers-reduced-motion 时静态呈现。"
+  ],
+  "a11y": "状态文字是可读文本，圆点 aria-hidden；若徽章本身可点（demo 第四行）需使用 button 并提供 aria-pressed。",
+  "files": ["demo.html", "snippet.html"]
+}

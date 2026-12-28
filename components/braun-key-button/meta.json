@@ -1,0 +1,27 @@
+{
+  "slug": "braun-key-button",
+  "title": "米白实体键帽按钮",
+  "category": "buttons",
+  "categoryName": "按钮与操作",
+  "summary": "与博朗橙主操作键同源的次级键帽：米白键面、4px 硬底边、按下 3px 行程。提供米白、深色、危险三种材质，用于修改、复制、退订等非主操作。",
+  "sourceEntry": "braun-final",
+  "sourceFile": "entries/braun-final/demo.html",
+  "sourceRef": ".btn-key L610–645 · .btn-dark L575–608 · .btn-danger L647–673 · 时间条「修改 ▾」L3057",
+  "status": "accepted",
+  "evidenceGap": "危险键在原 demo 只出现在退订抽屉中，未定义独立的 hover 色；当前 hover 为提取时按同一材质逻辑补的最小值，待确认。",
+  "tags": ["博朗", "键帽", "次级操作", "拟物"],
+  "variants": [
+    { "name": "default", "note": "米白键面，用于修改、复制、选购等次级操作。" },
+    { "name": "sm", "note": "11px / 6px 10px，用于卡片右上角。" },
+    { "name": "dark", "note": "深墨键面，用于深色 Bento 卡或深色材质背景。" },
+    { "name": "danger", "note": "红色键面，仅用于退订/结束等破坏性确认。" },
+    { "name": "disabled", "note": "opacity .4，保留键帽结构。" }
+  ],
+  "usage": [
+    "与橙色主操作同屏时，键帽按钮只承担次级动作，不要整屏平铺。",
+    "深色变体需要同时切换文字色与底边色，否则会丢失 3D 深度。",
+    "按下位移 3px 与橙色主键一致，跨组件保持同一硬件手感。"
+  ],
+  "a11y": "使用原生 <button>，焦点态为 2px 实线外框。危险操作不要只靠红色区分，应同时提供明确的动作文案。",
+  "files": ["demo.html", "snippet.html"]
+}

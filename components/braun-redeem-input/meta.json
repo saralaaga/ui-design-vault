@@ -1,0 +1,25 @@
+{
+  "slug": "braun-redeem-input",
+  "title": "核销码输入行",
+  "category": "selection",
+  "categoryName": "选择与输入",
+  "summary": "券码输入框 + 橙色核销按键的横向输入行，带无效态描边与角色为 status 的校验反馈文案。",
+  "sourceEntry": "braun-final",
+  "sourceFile": "entries/braun-final/demo.html",
+  "sourceRef": ".input-field L1853–1867 · .redeem-row L1869–1873 · 核销抽屉 markup L4870–4878 · redeemVoucher() L4758–4770",
+  "status": "accepted",
+  "evidenceGap": "原 demo 的核销抽屉是一整块 innerHTML，本组件只抽出输入行；输入框内的示例券码没有沿用，避免把假数据当成默认值。",
+  "tags": ["博朗", "表单", "核销", "校验"],
+  "variants": [
+    { "name": "default", "note": "空输入，占位符提示 12 位券码。" },
+    { "name": "invalid", "note": "长度不足 6 位时红色描边 + 错误文案。" },
+    { "name": "success", "note": "校验通过后绿色成功文案并清空输入。" }
+  ],
+  "usage": [
+    "输入框使用等宽字体，券码这类定长字符更易核对。",
+    "校验规则只有最短长度，原 demo 并未校验真实券码，接入时必须在服务端校验。",
+    "按钮在行内与输入框同高，窄屏不要折成两行，保持一次核销的单一动作。"
+  ],
+  "a11y": "输入框有 aria-label 与 aria-describedby 指向反馈文案，无效时设置 aria-invalid；反馈容器为 role=\"status\" aria-live=\"polite\"。",
+  "files": ["demo.html", "snippet.html"]
+}

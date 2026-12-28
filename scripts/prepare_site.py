@@ -3,6 +3,7 @@
 
 Inputs (repository content sources):
   entries/<slug>/meta.json, notes.md, demo html, screenshots, ...
+  components/<slug>/meta.json, demo.html, snippet.html, notes.md
   references/*.md
   tokens/*.json
 
@@ -24,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ENTRIES = ROOT / "entries"
+COMPONENTS = ROOT / "components"
 REFERENCES = ROOT / "references"
 TOKENS = ROOT / "tokens"
 PUBLIC = ROOT / "public"
@@ -39,6 +41,16 @@ STATUS_NOTE = {
     "accepted": "已采用",
     "rejected": "已拒绝",
     "experiment": "探索中 / 未定稿",
+}
+
+# Stable English category keys -> display labels. Order defines the UI order.
+COMPONENT_CATEGORIES = {
+    "buttons": "按钮与操作",
+    "cards": "卡片与容器",
+    "navigation": "导航",
+    "selection": "选择与输入",
+    "status": "状态与反馈",
+    "controls": "控件",
 }
 
 
@@ -233,6 +245,56 @@ def load_entries() -> list[dict]:
     return items
 
 
+def load_components() -> list[dict]:
+    items = []
+    if not COMPONENTS.exists():
+        return items
+    for meta_path in sorted(COMPONENTS.glob("*/meta.json")):
+        meta = read_json(meta_path)
+        directory = meta_path.parent
+        category = meta.get("category", "")
+        if category not in COMPONENT_CATEGORIES:
+            raise SystemExit(
+                f"components/{directory.name}: unknown category {category!r}"
+            )
+        for required in ("slug", "title", "summary", "sourceEntry", "sourceFile"):
+            if not meta.get(required):
+                raise SystemExit(
+                    f"components/{directory.name}: missing {required!r}"
+                )
+        if meta["slug"] != directory.name:
+            raise SystemExit(
+                f"components/{directory.name}: slug must match the directory name"
+            )
+        for name in ("demo.html", "snippet.html"):
+            if not (directory / name).exists():
+                raise SystemExit(f"components/{directory.name}: missing {name}")
+        meta["_dir"] = directory
+        meta.setdefault("categoryName", COMPONENT_CATEGORIES[category])
+        meta.setdefault("tags", [])
+        meta.setdefault("variants", [])
+        meta.setdefault("usage", [])
+        meta.setdefault("files", [])
+        notes_path = directory / "notes.md"
+        notes = notes_path.read_text(encoding="utf-8") if notes_path.exists() else ""
+        notes = re.sub(r"\A\s*#\s+[^\n]+\n", "", notes, count=1)
+        meta["_notes"] = notes
+        meta["_snippet"] = (directory / "snippet.html").read_text(encoding="utf-8")
+        files = list(dict.fromkeys(["demo.html", "snippet.html"] + list(meta["files"])))
+        for name in files:
+            if not (directory / name).exists():
+                raise SystemExit(f"components/{directory.name}: listed file missing {name}")
+        meta["_files"] = files
+        items.append(meta)
+
+    def sort_key(item: dict) -> tuple:
+        order = list(COMPONENT_CATEGORIES).index(item["category"])
+        return (order, item["title"])
+
+    items.sort(key=sort_key)
+    return items
+
+
 def load_tokens() -> list[dict]:
     result = []
     for path in sorted(TOKENS.glob("*.json")):
@@ -295,13 +357,19 @@ def load_references() -> list[dict]:
 # Outputs
 # --------------------------------------------------------------------------
 
-def copy_media(entries: list[dict], tokens: list[dict], references: list[dict]) -> None:
+def copy_media(
+    entries: list[dict],
+    tokens: list[dict],
+    references: list[dict],
+    components: list[dict],
+) -> None:
     media = PUBLIC / "media"
     if media.exists():
         shutil.rmtree(media)
     (media / "entries").mkdir(parents=True)
     (media / "references").mkdir(parents=True)
     (media / "tokens").mkdir(parents=True)
+    (media / "components").mkdir(parents=True)
 
     for entry in entries:
         slug = entry["id"]
@@ -321,8 +389,22 @@ def copy_media(entries: list[dict], tokens: list[dict], references: list[dict]) 
     for token in tokens:
         shutil.copy2(TOKENS / token["_file"], media / "tokens" / token["_file"])
 
+    for component in components:
+        slug = component["slug"]
+        out_media = media / "components" / slug
+        out_media.mkdir(parents=True, exist_ok=True)
+        for name in component["_files"]:
+            target = out_media / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(component["_dir"] / name, target)
 
-def build_vault(entries: list[dict], tokens: list[dict], references: list[dict]) -> dict:
+
+def build_vault(
+    entries: list[dict],
+    tokens: list[dict],
+    references: list[dict],
+    components: list[dict],
+) -> dict:
     vault_entries = []
     for entry in entries:
         slug = entry["id"]
@@ -373,9 +455,52 @@ def build_vault(entries: list[dict], tokens: list[dict], references: list[dict])
         for token in tokens
     ]
 
+    vault_components = [
+        {
+            "slug": component["slug"],
+            "title": component["title"],
+            "category": component["category"],
+            "categoryName": component["categoryName"],
+            "summary": component["summary"],
+            "sourceEntry": component["sourceEntry"],
+            "sourceFile": component["sourceFile"],
+            "sourceRef": component.get("sourceRef", ""),
+            "status": component.get("status", "accepted"),
+            "statusLabel": STATUS_LABEL.get(
+                component.get("status", "accepted"), "Accepted"
+            ),
+            "statusNote": STATUS_NOTE.get(component.get("status", "accepted"), ""),
+            "evidenceGap": component.get("evidenceGap", ""),
+            "tags": component.get("tags", []),
+            "variants": component.get("variants", []),
+            "usage": component.get("usage", []),
+            "a11y": component.get("a11y", ""),
+            "codeSnippet": component["_snippet"],
+            "previewUrl": f"/media/components/{component['slug']}/demo.html",
+            "files": [
+                {
+                    "path": name,
+                    "url": f"/media/components/{component['slug']}/{name}",
+                }
+                for name in component["_files"]
+            ],
+            "notes": component.get("_notes", ""),
+            "sections": split_sections(component.get("_notes", "")),
+            "url": f"components/{component['slug']}/",
+        }
+        for component in components
+    ]
+
     return {
         "generatedAt": date.today().isoformat(),
         "entries": vault_entries,
+        "components": vault_components,
+        "componentCategories": [
+            {"key": key, "name": name, "count": sum(
+                1 for item in components if item["category"] == key
+            )}
+            for key, name in COMPONENT_CATEGORIES.items()
+        ],
         "tokens": vault_tokens,
         "references": [
             {
@@ -390,7 +515,12 @@ def build_vault(entries: list[dict], tokens: list[dict], references: list[dict])
     }
 
 
-def build_index(entries: list[dict], tokens: list[dict], references: list[dict]) -> dict:
+def build_index(
+    entries: list[dict],
+    tokens: list[dict],
+    references: list[dict],
+    components: list[dict],
+) -> dict:
     index_entries = []
     for entry in entries:
         slug = entry["id"]
@@ -428,7 +558,33 @@ def build_index(entries: list[dict], tokens: list[dict], references: list[dict])
         "title": "UI Design Vault",
         "generated_at": date.today().isoformat(),
         "count": len(entries),
+        "component_count": len(components),
         "entries": index_entries,
+        "components": [
+            {
+                "slug": component["slug"],
+                "title": component["title"],
+                "category": component["category"],
+                "category_name": component["categoryName"],
+                "summary": component["summary"],
+                "source_entry": component["sourceEntry"],
+                "source_file": component["sourceFile"],
+                "status": component.get("status", "accepted"),
+                "evidence_gap": component.get("evidenceGap", ""),
+                "tags": component.get("tags", []),
+                "demo": f"media/components/{component['slug']}/demo.html",
+                "snippet": f"media/components/{component['slug']}/snippet.html",
+                "files": [
+                    {
+                        "path": name,
+                        "url": f"media/components/{component['slug']}/{name}",
+                    }
+                    for name in component["_files"]
+                ],
+                "url": f"components/{component['slug']}/",
+            }
+            for component in components
+        ],
         "tokens": [
             {
                 "slug": token["slug"],
@@ -451,27 +607,28 @@ def build_index(entries: list[dict], tokens: list[dict], references: list[dict])
 
 def main() -> None:
     entries = load_entries()
+    components = load_components()
     tokens = load_tokens()
     references = load_references()
 
     PUBLIC.mkdir(exist_ok=True)
     DATA.mkdir(parents=True, exist_ok=True)
 
-    copy_media(entries, tokens, references)
+    copy_media(entries, tokens, references, components)
 
-    vault = build_vault(entries, tokens, references)
+    vault = build_vault(entries, tokens, references, components)
     (DATA / "vault.json").write_text(
         json.dumps(vault, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
-    index = build_index(entries, tokens, references)
+    index = build_index(entries, tokens, references, components)
     payload = json.dumps(index, ensure_ascii=False, indent=2) + "\n"
     (ROOT / "index.json").write_text(payload, encoding="utf-8")
     (PUBLIC / "index.json").write_text(payload, encoding="utf-8")
 
     print(
-        f"Prepared {len(entries)} entries, {len(tokens)} token sets, "
-        f"{len(references)} references."
+        f"Prepared {len(entries)} entries, {len(components)} components, "
+        f"{len(tokens)} token sets, {len(references)} references."
     )
     print(f"Data: {DATA / 'vault.json'}")
     print(f"Media: {PUBLIC / 'media'}")

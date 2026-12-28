@@ -6,7 +6,9 @@ copy of the app shell to every known public route so direct requests render
 without relying on SPA rewrites: `/entries/<slug>/`, `/references/`, `/tokens/`.
 This script validates those route shells, built HTML, the machine-readable
 index, and copied media, and asserts that no `_redirects` file is shipped:
-Workers Static Assets rejects Pages-style infinite-loop rewrites.
+Workers Static Assets rejects Pages-style infinite-loop rewrites. Component
+routes (`/components/`, `/components/<slug>/`) and their copied demo/snippet
+assets are validated the same way.
 """
 
 from __future__ import annotations
@@ -74,6 +76,21 @@ def check_media(problems: list[str], data: dict) -> int:
         checked += 1
         if not (SITE / ref["url"].lstrip("/")).exists():
             problems.append(f"vault.json: reference file missing {ref['url']}")
+    for component in data.get("components", []):
+        checked += 1
+        preview = component.get("previewUrl")
+        if not preview or not (SITE / preview.lstrip("/")).exists():
+            problems.append(
+                f"vault.json: {component['slug']}.previewUrl -> missing {preview}"
+            )
+        if not component.get("codeSnippet", "").strip():
+            problems.append(f"vault.json: {component['slug']} has an empty codeSnippet")
+        for item in component.get("files", []):
+            checked += 1
+            if not (SITE / item["url"].lstrip("/")).exists():
+                problems.append(
+                    f"vault.json: {component['slug']} file -> missing {item['url']}"
+                )
     return checked
 
 
@@ -131,6 +148,23 @@ def main() -> int:
     for ref in index["references"]:
         if not (SITE / ref["file"]).exists():
             problems.append(f"index.json: reference file missing {ref['file']}")
+    for component in index.get("components", []):
+        route = component.get("url", "")
+        if not route.startswith(f"components/{component['slug']}/"):
+            problems.append(
+                f"index.json: {component['slug']}.url -> unexpected route {route!r}"
+            )
+        for key in ("demo", "snippet"):
+            value = component.get(key)
+            if value and not (SITE / value).exists():
+                problems.append(
+                    f"index.json: {component['slug']}.{key} -> missing {value}"
+                )
+        for item in component.get("files", []):
+            if not (SITE / item["url"]).exists():
+                problems.append(
+                    f"index.json: {component['slug']} file missing {item['url']}"
+                )
 
     vault_path = ROOT / "src" / "data" / "vault.json"
     if vault_path.exists():
@@ -143,10 +177,11 @@ def main() -> int:
 
     shell = SITE / "index.html"
     shell_bytes = shell.read_bytes() if shell.exists() else b""
-    routes = [entry.get("url", "") for entry in index["entries"]] + [
-        "references/",
-        "tokens/",
-    ]
+    routes = (
+        [entry.get("url", "") for entry in index["entries"]]
+        + [component.get("url", "") for component in index.get("components", [])]
+        + ["references/", "components/", "tokens/"]
+    )
     for route in routes:
         normalized = str(route).strip("/")
         if not normalized:
@@ -165,6 +200,7 @@ def main() -> int:
     print(
         f"Scanned {len(pages)} HTML pages, {checked} local links/assets, "
         f"{len(routes)} public routes, {len(index['entries'])} entries, "
+        f"{len(index.get('components', []))} components, "
         f"{len(index['tokens'])} token sets, {len(index['references'])} references."
     )
     if problems:

@@ -1,0 +1,24 @@
+{
+  "slug": "braun-tab-bar",
+  "title": "底部 Tab 导航",
+  "category": "navigation",
+  "categoryName": "导航",
+  "summary": "四项固定底部导航：首页 / 选座 / 控制 / 我的。1px 顶边、等宽图标与 10px 标签，底部用 Home Indicator 收口，是 375px 小程序壳内唯一的一级导航。",
+  "sourceEntry": "braun-final",
+  "sourceFile": "entries/braun-final/demo.html",
+  "sourceRef": ".tab-bar L1944–1985 · 底部导航标记 L3342–3360 · 图标 stroke 规范 L477",
+  "status": "accepted",
+  "evidenceGap": "原 demo 还包含控制台/员工模式，但员工模式不使用这套 Tab；这里只提取顾客端四项导航。",
+  "tags": ["导航", "Tab", "移动端", "博朗"],
+  "variants": [
+    { "name": "active", "note": "当前项使用墨色文字与图标，无填充底。" },
+    { "name": "inactive", "note": "其余项使用 ink-tertiary，hover 提升到 ink-secondary。" }
+  ],
+  "usage": [
+    "四项等分，图标 16px、标签 10px，选中态只改变颜色，不改变尺寸或位置。",
+    "底部 20px 内边距给 Home Indicator 留位，导航本身不要做 fixed，交给胶囊壳布局。",
+    "图标使用 1.5px 方头描边，和博朗的工业线条一致。"
+  ],
+  "a11y": "使用 <nav aria-label> 与原生 button；当前项设置 aria-current=\"page\"，并提供 2px 焦点外框。不要只靠颜色传达选中态，可同时配合内容面板标题。",
+  "files": ["demo.html", "snippet.html"]
+}

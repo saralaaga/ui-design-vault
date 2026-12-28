@@ -1,0 +1,25 @@
+{
+  "slug": "braun-pass-card",
+  "title": "博朗卡包通行证",
+  "category": "cards",
+  "categoryName": "卡片与容器",
+  "summary": "仪表铭牌式的卡包卡片：序列号、卡名、适用门店与 LED 状态，底部用穿孔刻度条显示有效期或余额进度。提供深色与浅色两种卡面。",
+  "sourceEntry": "braun-final",
+  "sourceFile": "entries/braun-final/demo.html",
+  "sourceRef": ".braun-pass L1628–1682 · 卡包渲染 renderPurchasedCards L4350–4375 · 卡详情 L4151",
+  "status": "accepted",
+  "evidenceGap": "进度条数值来自原 demo 的示意数据；余额/有效期与进度的换算规则在原稿中没有说明，待确认。",
+  "tags": ["卡包", "通行证", "进度", "博朗"],
+  "variants": [
+    { "name": "dark", "note": "深墨卡面，用于生效中的主卡。" },
+    { "name": "light", "note": "米白卡面，用于次级卡或待激活卡。" },
+    { "name": "clickable", "note": "点击进入卡片详情；按下时下沉 1px。" }
+  ],
+  "usage": [
+    "进度条用重复刻度纹理表达“仪表”，填充只到当前进度，右缘是 2.5px 橙色游标。",
+    "深色卡面必须同步覆盖序列号、副标题、LED 与刻度条颜色。",
+    "卡名与序列号是信息主体，不要把价格或营销文案塞进同一张卡。"
+  ],
+  "a11y": "卡片本身是 article；可点击时补 role=\"button\" 与键盘处理。进度条只是视觉示意，需要用文字同时给出「剩余 18 天」等可读信息。",
+  "files": ["demo.html", "snippet.html"]
+}

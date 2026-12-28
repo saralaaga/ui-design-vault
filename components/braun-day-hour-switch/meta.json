@@ -1,0 +1,24 @@
+{
+  "slug": "braun-day-hour-switch",
+  "title": "按天 / 按小时互锁开关",
+  "category": "selection",
+  "categoryName": "选择与输入",
+  "summary": "选座页的预约方式切换：互锁按键组表达两档互斥选择，旁边的拨杆开关同步同一状态，下面是当前选择的时间读数条。",
+  "sourceEntry": "braun-final",
+  "sourceFile": "entries/braun-final/demo.html",
+  "sourceRef": ".interlock-bank L871–947 · .mode-switch L979–1018 · .readout-bar L1020 · 选座模式行 L3038–3046",
+  "status": "accepted",
+  "evidenceGap": "原 demo 里拨杆与互锁按键由两套函数分别驱动；提取时统一成一个状态机，这是行为层的适配，不是原样拷贝。",
+  "tags": ["博朗", "互锁按键", "拨杆", "预约方式"],
+  "variants": [
+    { "name": "day", "note": "按天预约；互锁键 active，拨杆在左，读数显示全天。" },
+    { "name": "hour", "note": "按小时预约；拨杆变深底并右移，读数显示起止时间。" }
+  ],
+  "usage": [
+    "互锁按键与拨杆必须共享同一状态，否则会出现“键按下了但读数没变”。",
+    "active 键整体下沉 2.5px，并由 5px 橙色圆点表达通电状态。",
+    "读数条只做展示，不要做成第三个可点击入口，避免三处控制同一状态。"
+  ],
+  "a11y": "互锁键使用 aria-pressed，拨杆使用 role=\"switch\" + aria-checked，并配套可见标签。demo 中两侧文字不是可点击标签，需要时请用 label 关联。",
+  "files": ["demo.html", "snippet.html"]
+}

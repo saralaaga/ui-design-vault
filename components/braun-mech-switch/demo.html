@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实体拨杆开关 · 可运行预览</title>
+<style>
+  :root {
+    --chassis: #D8D3C8;
+    --ink: #1A1A19;
+    --ink-secondary: #5C5B57;
+    --ink-tertiary: #8C8A84;
+    --line: #C7C2B6;
+    --line-strong: #B0A99B;
+    --orange: #F26522;
+    --font-mono: "SFMono-Regular", "Menlo", monospace;
+    --font-display: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+    --ease-hardware: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 28px 18px;
+    background: radial-gradient(120% 90% at 12% 0%, #F4F1EA 0%, transparent 60%), var(--chassis);
+    color: var(--ink); font-family: var(--font-display);
+  }
+  .stage { width: min(100%, 380px); }
+  .eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: .11em; text-transform: uppercase; color: var(--ink-tertiary); margin: 0 0 10px; }
+  .panel {
+    background: linear-gradient(158deg, #FCFBF8 0%, #F0ECE3 58%, #E4DFD4 100%);
+    border: 1px solid #C2BCB0; border-radius: 8px; padding: 15px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.94), 0 3px 0 #B9B3A6, 0 10px 22px rgba(42,38,30,.16);
+  }
+  .code-tag { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; color: var(--ink-tertiary); line-height: 1.1; }
+  .title-md { font-size: 14px; font-weight: 700; line-height: 1.25; }
+  .muted { font-size: 11px; color: var(--ink-secondary); line-height: 1.45; margin: 0; }
+  .mono { font-family: var(--font-mono); }
+
+  .control-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid var(--line);
+  }
+  .control-row:last-of-type { border-bottom: 0; }
+
+  /* === component: Braun mechanical toggle switch === */
+  .mech-switch {
+    width: 56px; height: 26px; border-radius: 13px;
+    border: 1px solid #ABA496;
+    background: #C8C2B5;
+    box-shadow: inset 0 3px 6px rgba(35,32,27,.24), inset 0 -1px 0 rgba(255,255,255,.72);
+    position: relative; cursor: pointer; padding: 0;
+    transition: background 220ms var(--ease-hardware), border-color 220ms var(--ease-hardware);
+    flex-shrink: 0;
+  }
+  .mech-switch::before {
+    content: "OFF";
+    position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+    font-family: var(--font-mono); font-size: 8px; font-weight: 700; letter-spacing: .04em;
+    color: var(--ink-tertiary);
+  }
+  .mech-switch::after {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: linear-gradient(180deg, #F9F8F4 0%, #DFDBD1 100%);
+    border: 1px solid rgba(42,39,33,.16);
+    box-shadow: 0 2px 5px rgba(42,39,33,.22), inset 0 1px 1px rgba(255,255,255,.9);
+    transform: translateX(0);
+    transition: transform 220ms var(--ease-hardware), background 220ms var(--ease-hardware), box-shadow 220ms var(--ease-hardware);
+  }
+  .mech-switch:active::after { width: 23px; }
+  .mech-switch.on {
+    background: #232321; border-color: #1A1A19;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,.36), 0 1px 0 rgba(255,255,255,.78);
+  }
+  .mech-switch.on::before { content: "ON"; left: 9px; right: auto; color: #F5F4EE; }
+  .mech-switch.on::after {
+    transform: translateX(30px);
+    background: linear-gradient(180deg, #FF7A33 0%, #E85D04 100%);
+    border-color: #C9561C;
+    box-shadow: 0 2px 6px rgba(232,93,4,.42), inset 0 1px 1px rgba(255,255,255,.45);
+  }
+  .mech-switch:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .feedback { font: 10px/1.5 var(--font-mono); color: var(--ink-tertiary); margin-top: 10px; min-height: 15px; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <p class="eyebrow">braun-mech-switch / physical toggle · ON · OFF</p>
+    <div class="panel">
+      <div class="control-row">
+        <div>
+          <div class="code-tag">LIGHT CONTROL</div>
+          <div class="title-md" style="margin-top:2px">桌面阅读灯</div>
+          <p class="muted" style="margin-top:2px">离座后 15 分钟自动关闭。</p>
+        </div>
+        <button class="mech-switch on" id="lightSwitch" type="button" role="switch" aria-checked="true" aria-label="桌面阅读灯"></button>
+      </div>
+      <div class="control-row">
+        <div>
+          <div class="code-tag">LOCKER</div>
+          <div class="title-md" style="margin-top:2px">储物柜门锁</div>
+        </div>
+        <button class="mech-switch" id="lockSwitch" type="button" role="switch" aria-checked="false" aria-label="储物柜门锁"></button>
+      </div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite">阅读灯 ON，门锁 OFF。</p>
+    </div>
+  </div>
+<script>
+  const switches = [
+    { el: document.getElementById('lightSwitch'), name: '阅读灯' },
+    { el: document.getElementById('lockSwitch'), name: '门锁' }
+  ];
+  const feedback = document.getElementById('feedback');
+
+  function summary() {
+    return switches.map(function (item) {
+      return item.name + ' ' + (item.el.classList.contains('on') ? 'ON' : 'OFF');
+    }).join('，') + '。';
+  }
+
+  switches.forEach(function (item) {
+    item.el.addEventListener('click', function () {
+      const on = !item.el.classList.contains('on');
+      item.el.classList.toggle('on', on);
+      item.el.setAttribute('aria-checked', String(on));
+      feedback.textContent = summary();
+    });
+  });
+</script>
+</body>
+</html>

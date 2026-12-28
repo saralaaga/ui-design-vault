@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>预约进度刻度条 · 可运行预览</title>
+<style>
+  :root {
+    --chassis: #D8D3C8;
+    --ink: #1A1A19;
+    --ink-secondary: #5C5B57;
+    --ink-tertiary: #8C8A84;
+    --line: #C7C2B6;
+    --line-strong: #B0A99B;
+    --orange: #F26522;
+    --surface: #F3F0E9;
+    --font-mono: "SFMono-Regular", "Menlo", monospace;
+    --font-display: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+    --ease-hardware: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 28px 18px;
+    background: radial-gradient(120% 90% at 12% 0%, #F4F1EA 0%, transparent 60%), var(--chassis);
+    color: var(--ink); font-family: var(--font-display);
+  }
+  .stage { width: min(100%, 400px); }
+  .eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: .11em; text-transform: uppercase; color: var(--ink-tertiary); margin: 0 0 10px; }
+  .panel {
+    background: linear-gradient(158deg, #FCFBF8 0%, #F0ECE3 58%, #E4DFD4 100%);
+    border: 1px solid #C2BCB0; border-radius: 8px; padding: 15px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.94), 0 3px 0 #B9B3A6, 0 10px 22px rgba(42,38,30,.16);
+  }
+  .code-tag { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; color: var(--ink-tertiary); line-height: 1.1; }
+  .countdown-big {
+    font-family: var(--font-mono); font-size: 32px; font-weight: 600;
+    letter-spacing: -.02em; line-height: 1.05; margin: 6px 0 2px;
+  }
+  .muted { font-size: 11px; color: var(--ink-secondary); line-height: 1.45; margin: 0; }
+
+  /* === component: Braun precision tick scale / progress === */
+  .tick-scale { margin-top: 10px; }
+  .tick-track {
+    height: 18px; position: relative; border-radius: 3px;
+    background:
+      repeating-linear-gradient(to right,
+        rgba(26,26,25,.30) 0px, rgba(26,26,25,.30) 1px,
+        transparent 1px, transparent 8px),
+      #C8C2B5;
+    box-shadow: inset 0 3px 6px rgba(35,32,27,.22), inset 0 -1px 0 rgba(255,255,255,.72);
+    overflow: hidden;
+  }
+  .tick-fill {
+    position: absolute; top: 0; left: 0; bottom: 0;
+    background: rgba(242,101,34,.12);
+    border-right: 2.5px solid var(--orange);
+    box-shadow: 1px 0 6px rgba(242,101,34,.35);
+    transition: width 420ms var(--ease-hardware);
+  }
+  .tick-fill::after {
+    content: ""; position: absolute; right: -4px; top: 2px; bottom: 2px;
+    width: 6px; border-radius: 2px; background: rgba(242,101,34,.32);
+  }
+  .tick-labels {
+    display: flex; justify-content: space-between; margin-top: 4px;
+    font-family: var(--font-mono); font-size: 9px; color: var(--ink-tertiary);
+  }
+  .control-meta {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line);
+    font-size: 11px; color: var(--ink-secondary);
+  }
+  .mono { font-family: var(--font-mono); }
+  .slider-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .slider-row input[type="range"] { flex: 1; accent-color: var(--orange); }
+  .slider-row .mono { font-size: 11px; color: var(--ink); min-width: 34px; text-align: right; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <p class="eyebrow">braun-progress-status / tick track · translucent needle</p>
+    <div class="panel">
+      <div class="code-tag">01 / SESSION TELEMETRY</div>
+      <div class="countdown-big" id="countdown">02:44:18</div>
+      <p class="muted" id="meta">静安寺旗舰店 · 今日 20:30 - 00:30</p>
+      <div class="tick-scale">
+        <div class="tick-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" aria-label="时段已使用进度">
+          <div class="tick-fill" id="fill" style="width:68%"></div>
+        </div>
+        <div class="tick-labels"><span>00:00</span><span>01:00</span><span>02:00</span><span>03:00</span><span>04:00</span></div>
+      </div>
+      <div class="control-meta">
+        <span id="remainLabel">剩余 01:15:42 / 总 04:00:00</span>
+        <span class="mono" id="percentLabel">68%</span>
+      </div>
+      <div class="slider-row">
+        <input id="progressRange" type="range" min="0" max="100" value="68" aria-label="演示：调整进度">
+        <span class="mono" id="rangeValue">68%</span>
+      </div>
+    </div>
+  </div>
+<script>
+  const fill = document.getElementById('fill');
+  const track = document.querySelector('.tick-track');
+  const range = document.getElementById('progressRange');
+  const rangeValue = document.getElementById('rangeValue');
+  const percentLabel = document.getElementById('percentLabel');
+  const countdown = document.getElementById('countdown');
+  const remainLabel = document.getElementById('remainLabel');
+  const TOTAL_SEC = 4 * 3600;
+
+  function two(n) { return String(n).padStart(2, '0'); }
+
+  function render(value) {
+    fill.style.width = value + '%';
+    track.setAttribute('aria-valuenow', String(value));
+    percentLabel.textContent = value + '%';
+    rangeValue.textContent = value + '%';
+    const remainSec = Math.round(TOTAL_SEC * (1 - value / 100));
+    countdown.textContent = two(Math.floor(remainSec / 3600)) + ':' + two(Math.floor(remainSec % 3600 / 60)) + ':' + two(remainSec % 60);
+    remainLabel.textContent = '剩余 ' + countdown.textContent + ' / 总 04:00:00';
+  }
+
+  range.addEventListener('input', function () { render(Number(range.value)); });
+  render(68);
+</script>
+</body>
+</html>

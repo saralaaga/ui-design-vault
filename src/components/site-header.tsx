@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils"
 
 const links = [
   { href: "/", label: "案例", match: (path: string) => path === "/" || path.startsWith("/entries") },
+  { href: "/components/", label: "组件", match: (path: string) => path.startsWith("/components") },
   { href: "/references/", label: "参考", match: (path: string) => path.startsWith("/references") },
   { href: "/tokens/", label: "Tokens", match: (path: string) => path.startsWith("/tokens") },
   { href: "/#method", label: "方法", match: () => false },

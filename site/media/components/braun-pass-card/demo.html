@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>博朗卡包通行证 · 可运行预览</title>
+<style>
+  :root {
+    --chassis: #D8D3C8;
+    --ink: #1A1A19;
+    --ink-secondary: #5C5B57;
+    --ink-tertiary: #8C8A84;
+    --line: #C7C2B6;
+    --line-strong: #B0A99B;
+    --bevel-wall: #B9B3A6;
+    --orange: #F26522;
+    --radius-panel: 8px;
+    --font-display: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+    --font-mono: "SFMono-Regular", "Menlo", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px 18px;
+    background: radial-gradient(120% 90% at 12% 0%, #F4F1EA 0%, transparent 60%), var(--chassis);
+    color: var(--ink);
+    font-family: var(--font-display);
+  }
+  .stage { width: min(100%, 420px); }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .11em;
+    text-transform: uppercase; color: var(--ink-tertiary); margin: 0 0 10px;
+  }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .toggle {
+    border: 1px solid #B5AFA2; background: linear-gradient(180deg,#FDFCFA,#EFEBE2 58%,#E2DDD2);
+    color: var(--ink); font: 700 10.5px var(--font-display); letter-spacing: .02em;
+    padding: 5px 9px; border-radius: 5px; cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.96), 0 3px 0 #B0A99B;
+  }
+  .toggle:active { transform: translateY(2px); box-shadow: inset 0 2px 4px rgba(0,0,0,.2); }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+
+  /* === component: Braun pass card === */
+  .braun-pass {
+    border-radius: var(--radius-panel);
+    padding: 15px 15px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+    transition: transform 160ms cubic-bezier(.22,1,.36,1), box-shadow 160ms cubic-bezier(.22,1,.36,1);
+  }
+  .braun-pass.dark {
+    background: linear-gradient(160deg, #232321 0%, #1B1B19 100%);
+    border: 1px solid #161614;
+    color: #F5F4EE;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 2px 0 #141413, 0 12px 26px rgba(26,26,25,.14);
+  }
+  .braun-pass.light {
+    background: linear-gradient(160deg, #F6F4EE 0%, #EEEBE3 100%);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.90), 0 2px 0 var(--bevel-wall), 0 10px 24px rgba(42,39,33,.07);
+  }
+  .braun-pass.clickable { cursor: pointer; user-select: none; }
+  .braun-pass.clickable:active { transform: translateY(1px); }
+  .braun-pass.dark .pass-serial { color: #A6A49C; }
+  .braun-pass.light .pass-serial { color: var(--ink-tertiary); }
+  .braun-pass.dark .pass-sub { color: #C6C4BC; }
+  .braun-pass.light .pass-sub { color: var(--ink-secondary); }
+  .braun-pass .unit-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .braun-pass .code-tag {
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+    letter-spacing: .11em; text-transform: uppercase; color: var(--ink-tertiary); line-height: 1.1;
+  }
+  .braun-pass .title-md { font-size: 14px; font-weight: 700; line-height: 1.25; }
+  .braun-pass .muted { font-size: 11.5px; line-height: 1.45; color: var(--ink-secondary); }
+  .braun-pass .mono { font-family: var(--font-mono); }
+  .braun-pass .led-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: .04em;
+    padding: 3px 7px; border-radius: 4px; border: 1px solid var(--line);
+    background: #EFECE5; color: var(--ink); white-space: nowrap;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.10), 0 1px 0 rgba(255,255,255,.75);
+  }
+  .braun-pass .led-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--orange);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.5), 0 0 6px rgba(242,101,34,.42);
+  }
+  .braun-pass.dark .led-pill { background: #2A2A28; border-color: #44433F; color: #F5F4EE; }
+  .braun-pass .tick-scale { margin-top: 2px; }
+  .braun-pass .tick-meta {
+    display: flex; justify-content: space-between; font-size: 10px;
+    color: var(--ink-secondary); margin-bottom: 4px; font-family: var(--font-mono);
+  }
+  .braun-pass.dark .tick-meta { color: #C6C4BC; }
+  .braun-pass .tick-track {
+    height: 18px; position: relative; border-radius: 3px; overflow: hidden;
+    background: repeating-linear-gradient(to right, rgba(26,26,25,.30) 0, rgba(26,26,25,.30) 1px, transparent 1px, transparent 8px), #C8C2B5;
+    box-shadow: inset 0 3px 6px rgba(35,32,27,.22), inset 0 -1px 0 rgba(255,255,255,.72);
+  }
+  .braun-pass.dark .tick-track {
+    border: 1px solid #3E3D39;
+    background: repeating-linear-gradient(to right, rgba(245,244,238,.24) 0, rgba(245,244,238,.24) 1px, transparent 1px, transparent 8px), #141413;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.35);
+  }
+  .braun-pass .tick-fill {
+    position: absolute; inset: 0 auto 0 0;
+    background: rgba(242,101,34,.12); border-right: 2.5px solid var(--orange);
+    box-shadow: 1px 0 6px rgba(242,101,34,.35);
+  }
+  .braun-pass.dark .tick-fill { background: rgba(242,101,34,.20); }
+  .feedback { font: 10px/1.4 var(--font-mono); color: var(--ink-tertiary); margin-top: 12px; min-height: 14px; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <p class="eyebrow">braun-pass-card / light · dark · progress</p>
+    <div class="toolbar">
+      <span class="eyebrow" style="margin:0">MY WALLET · 02 CARDS</span>
+      <button class="toggle" id="themeBtn" type="button">切换第二张卡面</button>
+    </div>
+    <div class="stack">
+      <article class="braun-pass dark clickable" tabindex="0" role="button" aria-label="查看沉浸月卡详情">
+        <div class="unit-head">
+          <div>
+            <div class="code-tag pass-serial">PASS · SERIAL NO. 0042</div>
+            <div class="title-md" style="margin-top:3px;color:#F5F4EE">30 天沉浸月卡</div>
+            <div class="muted pass-sub" style="margin-top:2px">静安寺旗舰店 · 全时段</div>
+          </div>
+          <span class="led-pill"><span class="led-dot"></span>ACTIVE</span>
+        </div>
+        <div class="tick-scale">
+          <div class="tick-meta"><span>2026-12-01</span><span>剩余 18 天 · 点击看详情 →</span></div>
+          <div class="tick-track"><div class="tick-fill" style="width:60%"></div></div>
+        </div>
+      </article>
+
+      <article class="braun-pass light clickable" id="secondCard" tabindex="0" role="button" aria-label="查看小时卡详情">
+        <div class="unit-head">
+          <div>
+            <div class="code-tag pass-serial">PASS · SERIAL NO. 0117</div>
+            <div class="title-md" id="secondTitle" style="margin-top:3px">14.5H 小时卡</div>
+            <div class="muted pass-sub" style="margin-top:2px">全门店通用 · 按小时扣减</div>
+          </div>
+          <span class="led-pill" id="secondPill"><span class="led-dot"></span>ACTIVE</span>
+        </div>
+        <div class="tick-scale">
+          <div class="tick-meta" id="secondMeta"><span>14.5H 余额</span><span>已用 9.5H</span></div>
+          <div class="tick-track"><div class="tick-fill" id="secondFill" style="width:40%"></div></div>
+        </div>
+      </article>
+    </div>
+    <p class="feedback" id="feedback" role="status" aria-live="polite">点击卡片查看详情（演示）。</p>
+  </div>
+<script>
+  const second = document.getElementById('secondCard');
+  const feedback = document.getElementById('feedback');
+  const themeBtn = document.getElementById('themeBtn');
+  themeBtn.addEventListener('click', function () {
+    second.classList.toggle('dark');
+    second.classList.toggle('light');
+    feedback.textContent = '第二张卡已切换为 ' + (second.classList.contains('dark') ? '深色' : '浅色') + ' 卡面。';
+  });
+  document.querySelectorAll('.braun-pass.clickable').forEach(function (card) {
+    card.addEventListener('click', function () {
+      feedback.textContent = '打开：' + card.querySelector('.title-md').textContent.trim();
+    });
+    card.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); card.click(); }
+    });
+  });
+</script>
+</body>
+</html>

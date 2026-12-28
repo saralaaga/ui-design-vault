@@ -19,7 +19,7 @@ SITE = ROOT / "site"
 SHELL = SITE / "index.html"
 INDEX = SITE / "index.json"
 
-FIXED_ROUTES = ("references/", "tokens/")
+FIXED_ROUTES = ("references/", "components/", "tokens/")
 
 
 def route_path(route: str) -> Path:
@@ -38,7 +38,11 @@ def main() -> int:
         return 1
 
     index = json.loads(INDEX.read_text(encoding="utf-8"))
-    routes = [entry["url"] for entry in index.get("entries", [])] + list(FIXED_ROUTES)
+    routes = (
+        [entry["url"] for entry in index.get("entries", [])]
+        + [component["url"] for component in index.get("components", [])]
+        + list(FIXED_ROUTES)
+    )
 
     written = 0
     for route in routes:

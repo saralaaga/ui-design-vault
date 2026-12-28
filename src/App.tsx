@@ -3,6 +3,8 @@ import { BrowserRouter, Route, Routes } from "react-router-dom"
 import { ScrollToTop } from "@/components/scroll-to-top"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
+import { ComponentPage } from "@/pages/component"
+import { ComponentsPage } from "@/pages/components"
 import { EntryPage } from "@/pages/entry"
 import { HomePage } from "@/pages/home"
 import { NotFoundPage } from "@/pages/not-found"
@@ -26,6 +28,10 @@ export function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/entries/:slug/" element={<EntryPage />} />
             <Route path="/entries/:slug" element={<EntryPage />} />
+            <Route path="/components/" element={<ComponentsPage />} />
+            <Route path="/components" element={<ComponentsPage />} />
+            <Route path="/components/:slug/" element={<ComponentPage />} />
+            <Route path="/components/:slug" element={<ComponentPage />} />
             <Route path="/references/" element={<ReferencesPage />} />
             <Route path="/references" element={<ReferencesPage />} />
             <Route path="/tokens/" element={<TokensPage />} />

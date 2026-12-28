@@ -1,0 +1,52 @@
+<style>
+  .seat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .seat-cell {
+    position: relative;
+    border: 1px solid #C2BDB1;
+    background: linear-gradient(180deg, #FAF8F4 0%, #EAE6DD 100%);
+    border-radius: 6px;
+    padding: 9px 4px;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    cursor: pointer; font-family: inherit; color: #232321;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.94), inset 1px 0 0 rgba(255,255,255,.55), 0 3px 0 #C4BEB2, 0 5px 12px rgba(42,39,33,.11);
+    transition: transform 105ms cubic-bezier(.22,1,.36,1), box-shadow 105ms cubic-bezier(.22,1,.36,1), background 105ms cubic-bezier(.22,1,.36,1);
+  }
+  .seat-cell:active:not(.occupied) {
+    transform: translateY(2.5px);
+    box-shadow: 0 0.5px 0 #C4BEB2, 0 2px 4px rgba(42,39,33,.08), inset 0 2px 4px rgba(35,32,27,.16);
+  }
+  .seat-cell:focus-visible { outline: 2px solid #1A1A19; outline-offset: 2px; }
+  .seat-code { font-family: "SFMono-Regular", "Menlo", monospace; font-size: 12px; font-weight: 700; }
+  .seat-zone { font-size: 10px; color: #5C5B57; }
+  .seat-cell.selected {
+    background: linear-gradient(180deg, #E7E3D9 0%, #DDD8CC 100%);
+    border-color: #B4AEA2; color: #181816; transform: translateY(2px);
+    box-shadow: inset 0 2px 5px rgba(35,32,27,.18), 0 1px 0 #BDB7AA;
+  }
+  .seat-cell.selected::after {
+    content: ""; position: absolute; top: 5px; right: 5px;
+    width: 6px; height: 6px; border-radius: 50%; background: #E85D04;
+  }
+  .seat-cell.selected .seat-zone { color: #4A4945; font-weight: 600; }
+  .seat-cell.occupied {
+    background: #CBC5B9; border-color: #C7C2B6;
+    color: #8C8A84; box-shadow: none; cursor: not-allowed;
+  }
+</style>
+
+<div class="seat-grid" role="group" aria-label="选择座位">
+  <button class="seat-cell" type="button" data-seat="A-11"><span class="seat-code">A-11</span><span class="seat-zone">静音舱</span></button>
+  <button class="seat-cell" type="button" data-seat="A-12"><span class="seat-code">A-12</span><span class="seat-zone">静音舱</span></button>
+  <button class="seat-cell occupied" type="button" disabled aria-label="A-13 已占用"><span class="seat-code">A-13</span><span class="seat-zone">静音舱</span></button>
+  <button class="seat-cell" type="button" data-seat="A-14"><span class="seat-code">A-14</span><span class="seat-zone">静音舱</span></button>
+  <button class="seat-cell" type="button" data-seat="B-11"><span class="seat-code">B-11</span><span class="seat-zone">阳光区</span></button>
+  <button class="seat-cell occupied" type="button" disabled aria-label="B-12 已占用"><span class="seat-code">B-12</span><span class="seat-zone">阳光区</span></button>
+  <button class="seat-cell" type="button" data-seat="B-13"><span class="seat-code">B-13</span><span class="seat-zone">阳光区</span></button>
+  <button class="seat-cell" type="button" data-seat="B-14"><span class="seat-code">B-14</span><span class="seat-zone">阳光区</span></button>
+</div>
+
+<!-- 选择逻辑：单选时切换 .selected，并对选中项设置 aria-pressed="true"。 -->

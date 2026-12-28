@@ -1,0 +1,61 @@
+<style>
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .bento-module {
+    background: linear-gradient(158deg, #FCFBF8 0%, #F0ECE3 58%, #E4DFD4 100%);
+    border: 1px solid #C2BCB0;
+    border-radius: 8px;
+    padding: 13px;
+    position: relative;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.94),
+      inset 1px 0 0 rgba(255,255,255,.65),
+      inset 0 -1px 0 rgba(42,38,30,.08),
+      0 3px 0 #B9B3A6,
+      0 10px 22px rgba(42,38,30,.16),
+      0 3px 6px rgba(42,38,30,.10);
+    transition: transform 160ms cubic-bezier(.22,1,.36,1), box-shadow 160ms cubic-bezier(.22,1,.36,1);
+  }
+  .bento-module.matte {
+    background: linear-gradient(155deg, #F1EEE8 0%, #E4E0D6 55%, #D8D3C7 100%);
+    border-color: #BEB8AB;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.90), inset 1px 0 0 rgba(255,255,255,.55), 0 3px 0 #B5AFA2, 0 10px 22px rgba(42,38,30,.15);
+  }
+  .bento-module.dark {
+    background: linear-gradient(155deg, #353532 0%, #242422 55%, #181816 100%);
+    border-color: #141413;
+    color: #F7F6F2;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 3px 0 #0F0F0E, 0 12px 26px rgba(20,19,17,.28);
+  }
+  .bento-module.dark .code-tag, .bento-module.dark .muted { color: #B4B2AA; }
+  .bento-module.clickable { cursor: pointer; user-select: none; }
+  .bento-module.clickable:active { transform: translateY(1px); }
+  .bento-module.span-2 { grid-column: span 2; }
+  .bento-module .code-tag {
+    font-family: "SFMono-Regular", "Menlo", monospace; font-size: 9.5px; font-weight: 600;
+    letter-spacing: .11em; text-transform: uppercase; color: #8C8A84;
+  }
+  .bento-module .title-lg { font-size: 16px; font-weight: 700; line-height: 1.2; margin: 0; }
+  .bento-module .muted { font-size: 11.5px; color: #5C5B57; line-height: 1.45; }
+</style>
+
+<div class="bento-grid">
+  <div class="bento-module matte span-2">
+    <div class="code-tag">EVENTS · 本周限定</div>
+    <p class="title-lg">夜读计划 · 22:00 后入场赠 1H</p>
+    <p class="muted">matte 变体：哑光机身，用于次级信息或通栏内容。</p>
+  </div>
+  <div class="bento-module clickable">
+    <div class="code-tag">01 / REDEEM</div>
+    <p class="title-lg">团购兑换</p>
+    <p class="muted">扫码或输码入账</p>
+  </div>
+  <div class="bento-module dark">
+    <div class="code-tag">02 / PASS</div>
+    <p class="title-lg" style="color:#F7F6F2">月租 / 期限卡</p>
+    <p class="muted">dark 变体：深墨单元，用于高优先级对比。</p>
+  </div>
+</div>
