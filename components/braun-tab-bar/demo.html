@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>底部 Tab 导航 · 可运行预览</title>
+<style>
+  :root {
+    --chassis: #D8D3C8;
+    --ink: #1A1A19;
+    --ink-secondary: #5C5B57;
+    --ink-tertiary: #8C8A84;
+    --line: #C7C2B6;
+    --panel: #E6E2D8;
+    --font-display: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+    --font-mono: "SFMono-Regular", "Menlo", monospace;
+    --ease-hardware: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px 18px;
+    background: radial-gradient(120% 90% at 12% 0%, #F4F1EA 0%, transparent 60%), var(--chassis);
+    color: var(--ink);
+    font-family: var(--font-display);
+  }
+  .stage { width: min(100%, 390px); }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .11em;
+    text-transform: uppercase; color: var(--ink-tertiary); margin: 0 0 10px;
+  }
+  .phone {
+    background: var(--chassis);
+    border: 1px solid #BDB7AA;
+    border-radius: 26px;
+    padding: 10px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 20px 40px rgba(42,38,30,.18);
+  }
+  .screen {
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #F7F5F0 0%, #EDEAE2 100%);
+    border: 1px solid #C2BCB0;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+  }
+  .view { flex: 1; padding: 18px 16px; display: none; }
+  .view.active { display: block; }
+  .view .code-tag {
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+    letter-spacing: .11em; text-transform: uppercase; color: var(--ink-tertiary);
+  }
+  .view h2 { font-size: 22px; margin: 6px 0 8px; letter-spacing: -.01em; }
+  .view p { font-size: 12px; line-height: 1.6; color: var(--ink-secondary); margin: 0; }
+
+  /* === component: Braun bottom tab bar === */
+  .braun-tabbar {
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    padding: 7px 4px 20px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    flex-shrink: 0;
+    position: relative;
+    z-index: 20;
+  }
+  .braun-tabbar .tab {
+    border: none;
+    background: transparent;
+    color: var(--ink-tertiary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 0;
+    transition: color 160ms var(--ease-hardware);
+  }
+  .braun-tabbar .tab svg {
+    width: 16px; height: 16px; stroke: currentColor; fill: none;
+    stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter;
+  }
+  .braun-tabbar .tab:hover { color: var(--ink-secondary); }
+  .braun-tabbar .tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+  .braun-tabbar .tab.active { color: var(--ink); }
+  .braun-tabbar .home-indicator {
+    position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+    width: 118px; height: 4px; border-radius: 2px; background: var(--ink); opacity: .22;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <p class="eyebrow">braun-tab-bar / 4 tabs · keyboard focus · home indicator</p>
+    <div class="phone">
+      <div class="screen">
+        <section class="view active" id="view-home">
+          <div class="code-tag">HOME</div>
+          <h2>首页</h2>
+          <p>Tab 切换保留在各页面的滚动位置；切换时只更新选中态与内容面板，不使用路由动画。</p>
+        </section>
+        <section class="view" id="view-seats">
+          <div class="code-tag">SEATS</div>
+          <h2>选座</h2>
+          <p>选座入口是顾客端最高频的路径，位于第二项。</p>
+        </section>
+        <section class="view" id="view-control">
+          <div class="code-tag">CONTROL</div>
+          <h2>控制</h2>
+          <p>开门、灯光、续时与退订集中在控制页。</p>
+        </section>
+        <section class="view" id="view-profile">
+          <div class="code-tag">PROFILE</div>
+          <h2>我的</h2>
+          <p>卡包、工单与帮助条款从「我的」进入。</p>
+        </section>
+
+        <nav class="braun-tabbar" aria-label="主导航">
+          <button class="tab active" type="button" data-tab="home" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+            <span>首页</span>
+          </button>
+          <button class="tab" type="button" data-tab="seats">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>
+            <span>选座</span>
+          </button>
+          <button class="tab" type="button" data-tab="control">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
+            <span>控制</span>
+          </button>
+          <button class="tab" type="button" data-tab="profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+            <span>我的</span>
+          </button>
+          <div class="home-indicator" aria-hidden="true"></div>
+        </nav>
+      </div>
+    </div>
+  </div>
+<script>
+  const tabs = Array.from(document.querySelectorAll('.braun-tabbar .tab'));
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (item) {
+        item.classList.toggle('active', item === tab);
+        if (item === tab) item.setAttribute('aria-current', 'page');
+        else item.removeAttribute('aria-current');
+      });
+      document.querySelectorAll('.view').forEach(function (view) {
+        view.classList.toggle('active', view.id === 'view-' + tab.dataset.tab);
+      });
+    });
+  });
+</script>
+</body>
+</html>

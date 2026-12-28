@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>座位键帽选择格 · 可运行预览</title>
+<style>
+  :root {
+    --chassis: #D8D3C8;
+    --ink: #1A1A19;
+    --ink-secondary: #5C5B57;
+    --ink-tertiary: #8C8A84;
+    --line: #C7C2B6;
+    --line-strong: #B0A99B;
+    --recessed: #CBC5B9;
+    --radius-key: 6px;
+    --font-display: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+    --font-mono: "SFMono-Regular", "Menlo", monospace;
+    --ease-hardware: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px 18px;
+    background: radial-gradient(120% 90% at 12% 0%, #F4F1EA 0%, transparent 60%), var(--chassis);
+    color: var(--ink);
+    font-family: var(--font-display);
+  }
+  .stage { width: min(100%, 400px); }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .11em;
+    text-transform: uppercase; color: var(--ink-tertiary); margin: 0 0 10px;
+  }
+  .panel {
+    background: linear-gradient(158deg, #FCFBF8 0%, #F0ECE3 58%, #E4DFD4 100%);
+    border: 1px solid #C2BCB0; border-radius: 8px; padding: 13px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.94), 0 3px 0 #B9B3A6, 0 10px 22px rgba(42,38,30,.16);
+  }
+  .code-tag {
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+    letter-spacing: .11em; text-transform: uppercase; color: var(--ink-tertiary); line-height: 1.1;
+  }
+  .title-md { font-size: 14px; font-weight: 700; line-height: 1.25; }
+  .mono { font-family: var(--font-mono); }
+
+  .seat-legend {
+    display: flex; align-items: center; gap: 12px; font-size: 10px;
+    color: var(--ink-secondary); margin-bottom: 10px;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+  .legend-sq {
+    width: 10px; height: 10px; border-radius: 2px;
+    border: 1px solid var(--line-strong); background: #F4F2EC; position: relative;
+  }
+  .legend-sq.sel { background: #E3DFD5; border-color: #B8B3A7; box-shadow: inset 0 1px 2px rgba(35,32,27,.18); }
+  .legend-sq.sel::after {
+    content: ""; position: absolute; top: 2px; right: 2px;
+    width: 4px; height: 4px; border-radius: 50%; background: #E85D04;
+  }
+  .legend-sq.occ { background: var(--recessed); border-color: var(--line); }
+
+  /* === component: Braun seat keycap grid === */
+  .seat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .seat-cell {
+    position: relative;
+    border: 1px solid #C2BDB1;
+    background: linear-gradient(180deg, #FAF8F4 0%, #EAE6DD 100%);
+    border-radius: var(--radius-key);
+    padding: 9px 4px;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    cursor: pointer; font-family: inherit; color: #232321;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.94), inset 1px 0 0 rgba(255,255,255,.55), 0 3px 0 #C4BEB2, 0 5px 12px rgba(42,39,33,.11);
+    transition: transform 105ms var(--ease-hardware), box-shadow 105ms var(--ease-hardware), background 105ms var(--ease-hardware);
+  }
+  .seat-cell:active:not(.occupied) {
+    transform: translateY(2.5px);
+    box-shadow: 0 0.5px 0 #C4BEB2, 0 2px 4px rgba(42,39,33,.08), inset 0 2px 4px rgba(35,32,27,.16);
+  }
+  .seat-cell:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .seat-code { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+  .seat-zone { font-size: 10px; color: var(--ink-secondary); }
+  .seat-cell.selected {
+    background: linear-gradient(180deg, #E7E3D9 0%, #DDD8CC 100%);
+    border-color: #B4AEA2; color: #181816; transform: translateY(2px);
+    box-shadow: inset 0 2px 5px rgba(35,32,27,.18), inset 0 1px 0 rgba(255,255,255,.45), 0 1px 0 #BDB7AA, 0 2px 5px rgba(42,39,33,.08);
+  }
+  .seat-cell.selected::after {
+    content: ""; position: absolute; top: 5px; right: 5px;
+    width: 6px; height: 6px; border-radius: 50%; background: #E85D04;
+    box-shadow: 0 0 4px rgba(232,93,4,.45);
+  }
+  .seat-cell.selected .seat-zone { color: #4A4945; font-weight: 600; }
+  .seat-cell.occupied {
+    background: var(--recessed); border-color: var(--line);
+    color: var(--ink-tertiary); box-shadow: none; cursor: not-allowed;
+  }
+
+  .seat-footer {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .braun-cta {
+    border: 1px solid #C9480C;
+    background: linear-gradient(180deg, #FF833D 0%, #F26522 58%, #DF5310 100%);
+    color: #FFF; font-family: var(--font-display); font-size: 13px; font-weight: 700;
+    letter-spacing: .04em; padding: 10px 15px; border-radius: 6px; cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.56), 0 4px 0 #B4400A, 0 8px 16px rgba(180,64,10,.32);
+    transition: transform 95ms var(--ease-hardware), box-shadow 95ms var(--ease-hardware);
+  }
+  .braun-cta:active { transform: translateY(3px); box-shadow: 0 1px 0 #B4400A, inset 0 2px 5px rgba(70,20,0,.28); }
+  .braun-cta:disabled { opacity: .38; cursor: not-allowed; }
+  .braun-cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .feedback { font: 10px/1.4 var(--font-mono); color: var(--ink-tertiary); margin-top: 10px; min-height: 14px; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <p class="eyebrow">braun-seat-keycap / available · selected · occupied</p>
+    <div class="panel">
+      <div class="seat-legend">
+        <span class="legend-item"><span class="legend-sq"></span>可选</span>
+        <span class="legend-item"><span class="legend-sq sel"></span>已选</span>
+        <span class="legend-item"><span class="legend-sq occ"></span>占用</span>
+      </div>
+      <div class="seat-grid" role="group" aria-label="选择座位">
+        <button class="seat-cell" type="button" data-seat="A-11"><span class="seat-code">A-11</span><span class="seat-zone">静音舱</span></button>
+        <button class="seat-cell" type="button" data-seat="A-12"><span class="seat-code">A-12</span><span class="seat-zone">静音舱</span></button>
+        <button class="seat-cell occupied" type="button" disabled aria-label="A-13 已占用"><span class="seat-code">A-13</span><span class="seat-zone">静音舱</span></button>
+        <button class="seat-cell" type="button" data-seat="A-14"><span class="seat-code">A-14</span><span class="seat-zone">静音舱</span></button>
+        <button class="seat-cell" type="button" data-seat="B-11"><span class="seat-code">B-11</span><span class="seat-zone">阳光区</span></button>
+        <button class="seat-cell occupied" type="button" disabled aria-label="B-12 已占用"><span class="seat-code">B-12</span><span class="seat-zone">阳光区</span></button>
+        <button class="seat-cell" type="button" data-seat="B-13"><span class="seat-code">B-13</span><span class="seat-zone">阳光区</span></button>
+        <button class="seat-cell" type="button" data-seat="B-14"><span class="seat-code">B-14</span><span class="seat-zone">阳光区</span></button>
+      </div>
+      <div class="seat-footer">
+        <div>
+          <div class="code-tag">SELECTED UNIT</div>
+          <div class="title-md mono" id="selectedLabel" style="margin-top:2px">请选择座位</div>
+        </div>
+        <button class="braun-cta" id="confirmBtn" type="button" disabled>确认选座</button>
+      </div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite">选择一个可选座位。</p>
+    </div>
+  </div>
+<script>
+  const cells = Array.from(document.querySelectorAll('.seat-cell:not(.occupied)'));
+  const label = document.getElementById('selectedLabel');
+  const confirmBtn = document.getElementById('confirmBtn');
+  const feedback = document.getElementById('feedback');
+  let selected = null;
+  cells.forEach(function (cell) {
+    cell.addEventListener('click', function () {
+      cells.forEach(function (item) {
+        item.classList.toggle('selected', item === cell);
+        if (item === cell) item.setAttribute('aria-pressed', 'true');
+        else item.removeAttribute('aria-pressed');
+      });
+      selected = cell.dataset.seat;
+      label.textContent = selected;
+      confirmBtn.disabled = false;
+      feedback.textContent = '已选择 ' + selected + '，可确认选座。';
+    });
+  });
+  confirmBtn.addEventListener('click', function () {
+    if (!selected) return;
+    feedback.textContent = '已锁定 ' + selected + '（演示）。';
+    confirmBtn.textContent = '已锁定';
+    confirmBtn.disabled = true;
+  });
+</script>
+</body>
+</html>

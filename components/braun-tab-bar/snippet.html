@@ -1,0 +1,58 @@
+<style>
+  .braun-tabbar {
+    background: #E6E2D8;
+    border-top: 1px solid #C7C2B6;
+    padding: 7px 4px 20px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    position: relative;
+    z-index: 20;
+  }
+  .braun-tabbar .tab {
+    border: none;
+    background: transparent;
+    color: #8C8A84;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 0;
+    transition: color 160ms cubic-bezier(.22,1,.36,1);
+  }
+  .braun-tabbar .tab svg {
+    width: 16px; height: 16px; stroke: currentColor; fill: none;
+    stroke-width: 1.5; stroke-linecap: square;
+  }
+  .braun-tabbar .tab:focus-visible { outline: 2px solid #1A1A19; outline-offset: 2px; border-radius: 4px; }
+  .braun-tabbar .tab.active { color: #1A1A19; }
+  .braun-tabbar .home-indicator {
+    position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+    width: 118px; height: 4px; border-radius: 2px; background: #1A1A19; opacity: .22;
+  }
+</style>
+
+<nav class="braun-tabbar" aria-label="主导航">
+  <button class="tab active" type="button" data-tab="home" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+    <span>首页</span>
+  </button>
+  <button class="tab" type="button" data-tab="seats">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>
+    <span>选座</span>
+  </button>
+  <button class="tab" type="button" data-tab="control">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
+    <span>控制</span>
+  </button>
+  <button class="tab" type="button" data-tab="profile">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+    <span>我的</span>
+  </button>
+  <div class="home-indicator" aria-hidden="true"></div>
+</nav>
+
+<!-- 配套行为：切换 .active 与对应内容面板，并为当前 tab 设置 aria-current="page"。 -->

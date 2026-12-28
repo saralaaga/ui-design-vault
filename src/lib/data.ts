@@ -69,9 +69,47 @@ export interface VaultReference {
   url: string
 }
 
+export interface VaultComponentVariant {
+  name: string
+  note?: string
+}
+
+export interface VaultComponent {
+  slug: string
+  title: string
+  category: string
+  categoryName: string
+  summary: string
+  sourceEntry: string
+  sourceFile: string
+  sourceRef: string
+  status: EntryStatus
+  statusLabel: string
+  statusNote: string
+  evidenceGap: string
+  tags: string[]
+  variants: VaultComponentVariant[]
+  usage: string[]
+  a11y: string
+  codeSnippet: string
+  previewUrl: string
+  files: { path: string; url: string }[]
+  notes: string
+  sections: Section[]
+  url: string
+}
+
+export interface VaultComponentCategory {
+  key: string
+  name: string
+  count: number
+}
+
 export interface Vault {
   generatedAt: string
   entries: VaultEntry[]
+  components: VaultComponent[]
+  componentCategories: VaultComponentCategory[]
   tokens: VaultToken[]
   references: VaultReference[]
 }
@@ -97,6 +135,23 @@ export function allTags(entries: VaultEntry[]) {
 
 export function entryHref(entry: VaultEntry) {
   return `/entries/${entry.id}/`
+}
+
+export function componentHref(component: VaultComponent) {
+  return `/components/${component.slug}/`
+}
+
+export function componentCategories(components: VaultComponent[]) {
+  return vault.componentCategories
+    .map((category) => ({
+      ...category,
+      count: components.filter((item) => item.category === category.key).length,
+    }))
+    .filter((category) => category.count > 0)
+}
+
+export function sourceEntries(components: VaultComponent[]) {
+  return Array.from(new Set(components.map((item) => item.sourceEntry)))
 }
 
 export function referenceId(file: string) {

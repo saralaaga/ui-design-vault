@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>米白实体键帽按钮 · 可运行预览</title>
+<style>
+  :root {
+    --chassis: #D8D3C8;
+    --ink: #1A1A19;
+    --radius-key: 6px;
+    --font-display: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+    --ease-hardware: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px 18px;
+    background: radial-gradient(120% 90% at 12% 0%, #F4F1EA 0%, transparent 60%), var(--chassis);
+    color: var(--ink);
+    font-family: var(--font-display);
+  }
+  .stage { width: min(100%, 460px); }
+  .eyebrow {
+    font-family: "SFMono-Regular", "Menlo", monospace;
+    font-size: 10px;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    color: #8C8A84;
+    margin: 0 0 10px;
+  }
+  .panel {
+    background: linear-gradient(180deg, #F7F5F0 0%, #EDEAE2 100%);
+    border: 1px solid #C2BCB0;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 3px 0 #B9B3A6, 0 14px 28px rgba(42,38,30,.14);
+  }
+  .group + .group { margin-top: 18px; }
+  .label {
+    font-family: "SFMono-Regular", "Menlo", monospace;
+    font-size: 10px;
+    color: #8C8A84;
+    letter-spacing: .05em;
+    margin-bottom: 8px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+  /* === component: Braun beige mechanical key === */
+  .braun-key {
+    border: 1px solid #B5AFA2;
+    background: linear-gradient(180deg, #FDFCFA 0%, #EFEBE2 58%, #E2DDD2 100%);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 8px 13px;
+    border-radius: var(--radius-key);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.96),
+      inset 1px 0 0 rgba(255,255,255,.65),
+      0 4px 0 #B0A99B,
+      0 7px 14px rgba(35,32,27,.20),
+      0 2px 4px rgba(35,32,27,.10);
+    transition: transform 95ms var(--ease-hardware), box-shadow 95ms var(--ease-hardware), background 160ms var(--ease-hardware);
+  }
+  .braun-key:hover { background: linear-gradient(180deg, #FFFFFF 0%, #F3EFE7 58%, #E7E2D7 100%); }
+  .braun-key:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #B0A99B, inset 0 2px 5px rgba(0,0,0,.20);
+  }
+  .braun-key:focus-visible { outline: 2px solid #1A1A19; outline-offset: 3px; }
+  .braun-key:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+  .braun-key.sm { font-size: 11px; padding: 6px 10px; }
+  .braun-key.dark {
+    border-color: #161614;
+    background: linear-gradient(180deg, #3D3D39 0%, #252522 58%, #1A1A18 100%);
+    color: #F7F6F2;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.26), inset 1px 0 0 rgba(255,255,255,.12), 0 4px 0 #0D0D0C, 0 7px 15px rgba(20,19,17,.26), 0 3px 6px rgba(20,19,17,.14);
+  }
+  .braun-key.dark:hover { background: linear-gradient(180deg, #464641 0%, #2B2B28 58%, #1E1E1C 100%); }
+  .braun-key.danger {
+    border-color: #8F1818;
+    background: linear-gradient(180deg, #E23232 0%, #C41E1E 58%, #A81717 100%);
+    color: #FFFFFF;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.34), 0 4px 0 #7C1515, 0 7px 15px rgba(168,23,23,.26), 0 3px 6px rgba(35,32,27,.14);
+  }
+  .braun-key.danger:hover { background: linear-gradient(180deg, #e84747 0%, #c92323 58%, #ad1919 100%); }
+  .braun-key .key-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: #C4BEB2;
+    box-shadow: inset 0 1px 1px rgba(42,39,33,.18);
+    flex-shrink: 0;
+  }
+  .braun-key.dark .key-dot { background: #7C7B74; }
+  .status {
+    margin-top: 14px; font: 10px/1.4 "SFMono-Regular", "Menlo", monospace;
+    color: #8C8A84;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <p class="eyebrow">braun-key-button / beige · dark · danger · disabled</p>
+    <div class="panel">
+      <div class="group">
+        <div class="label">BEIGE KEY · 默认 / 小号</div>
+        <div class="row">
+          <button class="braun-key" type="button"><span class="key-dot"></span>修改 ▾</button>
+          <button class="braun-key sm" type="button">复制</button>
+          <button class="braun-key sm" type="button">选购套餐 →</button>
+        </div>
+      </div>
+      <div class="group">
+        <div class="label">DARK KEY · 深色背景上的次级操作</div>
+        <button class="braun-key dark" type="button" style="width:100%">选购套餐 →</button>
+      </div>
+      <div class="group">
+        <div class="label">DANGER KEY · 退订 / 结束</div>
+        <div class="row">
+          <button class="braun-key danger" type="button">确认退订</button>
+          <button class="braun-key" type="button" disabled>不可用</button>
+        </div>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite">点击任意键帽查看反馈</p>
+    </div>
+  </div>
+<script>
+  const status = document.getElementById('status');
+  document.querySelectorAll('.braun-key').forEach(function (key) {
+    key.addEventListener('click', function () {
+      status.textContent = '已触发：' + (key.textContent.trim() || '键帽');
+    });
+  });
+</script>
+</body>
+</html>

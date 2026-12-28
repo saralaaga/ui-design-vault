@@ -40,6 +40,9 @@ export function SiteFooter() {
               <Link className="hover:underline hover:underline-offset-4" to="/">
                 案例索引
               </Link>
+              <Link className="hover:underline hover:underline-offset-4" to="/components/">
+                组件库
+              </Link>
               <Link className="hover:underline hover:underline-offset-4" to="/references/">
                 参考档案
               </Link>

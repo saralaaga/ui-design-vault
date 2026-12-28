@@ -1,0 +1,27 @@
+{
+  "slug": "bento-module-card",
+  "title": "Bento 模块卡",
+  "category": "cards",
+  "categoryName": "卡片与容器",
+  "summary": "博朗定稿的 Bento 网格基础单元：亮面/哑光/深墨三种机身，1px 描边、内高光、3px 硬底边。支持跨两列的 span-2 与 clickable 按压反馈。",
+  "sourceEntry": "braun-final",
+  "sourceFile": "entries/braun-final/demo.html",
+  "sourceRef": ".module L272–342 · .module.matte L289 · .module.dark-unit L301 · .span-2 L339 · 首页网格 L2948–3020",
+  "status": "accepted",
+  "evidenceGap": "组件只覆盖卡片外观与按压反馈，不包含原 demo 中各卡片的业务状态。是否作为正式组件 API 对外发布尚未由 owner 确认。",
+  "tags": ["Bento", "网格", "容器", "博朗"],
+  "variants": [
+    { "name": "surface", "note": "亮面机身，默认信息卡。" },
+    { "name": "matte", "note": "哑光机身，用于次级信息、通栏或轮播容器。" },
+    { "name": "dark", "note": "深墨单元，用于高优先级或对比信息。" },
+    { "name": "span-2", "note": "跨满两列；与任一材质组合。" },
+    { "name": "clickable", "note": "按下时整体下沉 1px 并压缩阴影。" }
+  ],
+  "usage": [
+    "卡片间距固定为 10px，跨列与单列共享同一网格。",
+    "深色卡内的 code-tag 与 muted 需同步提亮，不能沿用浅色底配色。",
+    "点击区应覆盖整张卡；卡内主按钮要阻止事件冒泡，避免触发两次。"
+  ],
+  "a11y": "可点击卡片需要 role=\"button\"、tabindex=\"0\" 并处理 Enter/Space；demo 已示范。若卡片内还有按钮，建议改用整卡链接加独立按钮的语义结构。",
+  "files": ["demo.html", "snippet.html"]
+}

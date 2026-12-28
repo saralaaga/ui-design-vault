@@ -1,0 +1,39 @@
+<style>
+  .braun-cta {
+    border: 1px solid #C9480C;
+    background: linear-gradient(180deg, #FF833D 0%, #F26522 58%, #DF5310 100%);
+    color: #FFFFFF;
+    font-family: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.56),
+      inset 1px 0 0 rgba(255,255,255,.25),
+      0 4px 0 #B4400A,
+      0 8px 16px rgba(180,64,10,.32),
+      0 3px 6px rgba(35,32,27,.18);
+    transition: transform 95ms cubic-bezier(.22,1,.36,1), box-shadow 95ms cubic-bezier(.22,1,.36,1), background 160ms cubic-bezier(.22,1,.36,1);
+  }
+  .braun-cta:hover { background: linear-gradient(180deg, #FF8C4A 0%, #F26522 55%, #D94E0C 100%); }
+  .braun-cta:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #B4400A, 0 2px 5px rgba(180,64,10,.22), inset 0 2px 5px rgba(70,20,0,.28);
+  }
+  .braun-cta:focus-visible { outline: 2px solid #1A1A19; outline-offset: 3px; }
+  .braun-cta:disabled { opacity: .38; cursor: not-allowed; transform: none; }
+  .braun-cta.full { width: 100%; }
+  .braun-cta.sm { font-size: 11.5px; padding: 7px 11px; }
+</style>
+
+<button class="braun-cta" type="button">立即核销</button>
+<button class="braun-cta sm" type="button">启动门禁</button>
+<button class="braun-cta full" type="button">确认支付 ¥399</button>
+<button class="braun-cta" type="button" disabled>已售罄</button>

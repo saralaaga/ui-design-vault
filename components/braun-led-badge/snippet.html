@@ -1,0 +1,44 @@
+<style>
+  .led-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: "SFMono-Regular", "Menlo", monospace;
+    font-size: 10px; font-weight: 600; letter-spacing: .04em;
+    padding: 3px 7px; border-radius: 4px;
+    border: 1px solid #C7C2B6; background: #F3F0E9;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.10), 0 1px 0 rgba(255,255,255,.75);
+    color: #1A1A19;
+  }
+  .led-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #F26522;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.5), 0 0 6px rgba(242,101,34,.42);
+    animation: ledBreathe 2.4s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  .led-dot.green {
+    background: #16A34A;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.5), 0 0 6px rgba(22,163,74,.45);
+    animation: none;
+  }
+  .led-dot.off {
+    background: #B0A99B;
+    box-shadow: inset 0 1px 2px rgba(42,39,33,.18);
+    animation: none;
+  }
+  @keyframes ledBreathe {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .led-dot { animation: none; }
+  }
+</style>
+
+<span class="led-pill"><span class="led-dot" aria-hidden="true"></span>POWER ON</span>
+<span class="led-pill"><span class="led-dot green" aria-hidden="true"></span>CONNECTED</span>
+<span class="led-pill"><span class="led-dot off" aria-hidden="true"></span>STANDBY</span>
+
+<!--
+  呼吸动画只加在橙色运行态；改 .led-dot 的修饰类即可切换状态。
+  状态文字写在徽章里，屏幕阅读器可直接读到，圆点本身 aria-hidden。
+-->

@@ -1,0 +1,26 @@
+{
+  "slug": "braun-primary-cta",
+  "title": "博朗橙主操作键",
+  "category": "buttons",
+  "categoryName": "按钮与操作",
+  "summary": "整个顾客端唯一的高饱和博朗橙按钮，用 4px 实体底边和柔和高光表达“按下去”的硬件行程。承载核销、门禁、支付等单页主操作。",
+  "sourceEntry": "braun-final",
+  "sourceFile": "entries/braun-final/demo.html",
+  "sourceRef": ".btn-orange（CSS L539–573）· 首页「立即核销」L2964 · 门禁 L3117 · 底部支付 L3365",
+  "status": "accepted",
+  "evidenceGap": "组件结构与样式原样提取自已采用的 braun-final；入口页并未定义正式的组件 API 与命名规范，当前名称是本资产库的整理命名。",
+  "tags": ["博朗", "主操作", "拟物", "CTA"],
+  "variants": [
+    { "name": "default", "note": "标准尺寸，用于卡片内或独立主操作。" },
+    { "name": "sm", "note": "11.5px / 7px 11px，用于 Bento 卡片内部。" },
+    { "name": "full", "note": "width:100%，用于底部确认栏或抽屉。" },
+    { "name": "disabled", "note": "opacity .38，保留形制但不可点击；demo 中为「已售罄」。" }
+  ],
+  "usage": [
+    "一屏只保留一个橙色主操作，避免与实体键帽按钮争夺注意力。",
+    "按下位移 3px，与 4px 实体底边配合，形成机械键程感。",
+    "禁用态只降低透明度，不改变阴影结构，防止布局跳动。"
+  ],
+  "a11y": "按钮使用原生 <button>；焦点态使用 2px 实线外框而非只靠颜色。橙底白字对比度约 3.4:1，小字号文本建议避免放在橙底上。",
+  "files": ["demo.html", "snippet.html"]
+}

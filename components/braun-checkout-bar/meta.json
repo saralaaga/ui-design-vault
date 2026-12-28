@@ -1,0 +1,25 @@
+{
+  "slug": "braun-checkout-bar",
+  "title": "底部确认支付栏",
+  "category": "buttons",
+  "categoryName": "按钮与操作",
+  "summary": "吸附在屏幕底部的购买确认栏：左侧套餐名与等宽价格，右侧唯一橙色支付键，底部保留 Home Indicator 安全区。来自购卡页的真实吸底结构。",
+  "sourceEntry": "braun-final",
+  "sourceFile": "entries/braun-final/demo.html",
+  "sourceRef": ".checkout-bar L1799–1812 · 购卡页确认栏 L3362–3371 · 选座页 .seat-footer-bar L1497",
+  "status": "accepted",
+  "evidenceGap": "原 demo 的支付按钮没有 loading 与失败态；当前「已支付」反馈是 demo 为验证交互补的，不属于原稿状态。",
+  "tags": ["博朗", "吸底", "支付", "确认栏"],
+  "variants": [
+    { "name": "default", "note": "套餐说明 + 价格 + 橙色支付键。" },
+    { "name": "paid", "note": "演示用完成态：深墨键面、文案改为查看卡包。" },
+    { "name": "safe-area", "note": "底部 22px 内边距 + Home Indicator。" }
+  ],
+  "usage": [
+    "左侧价格使用等宽字体，保证多档套餐切换时不抖动。",
+    "整条确认栏有 1px 顶边和内侧高光，和屏幕内容分层，不使用阴影悬浮。",
+    "底部必须预留安全区，Home Indicator 只是视觉提示，不拦截点击。"
+  ],
+  "a11y": "价格与套餐名在同一容器内按阅读顺序排列；按钮为原生 button。支付前应提供可读的金额与套餐确认，不要只依赖颜色。",
+  "files": ["demo.html", "snippet.html"]
+}

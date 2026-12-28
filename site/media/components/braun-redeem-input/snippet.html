@@ -1,0 +1,45 @@
+<style>
+  .input-field {
+    width: 100%;
+    border: 1px solid #B0A99B;
+    background: #FFFEFB;
+    color: #1A1A19;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 9px 11px;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 140ms cubic-bezier(.22,1,.36,1), box-shadow 140ms cubic-bezier(.22,1,.36,1);
+  }
+  .input-field:focus { border-color: #1A1A19; box-shadow: 0 0 0 2px rgba(26,26,25,.10); }
+  .input-field[aria-invalid="true"] { border-color: #B4400A; box-shadow: 0 0 0 2px rgba(180,64,10,.14); }
+
+  .redeem-row { display: flex; gap: 6px; margin-top: 8px; }
+
+  .braun-cta {
+    border: 1px solid #C9480C;
+    background: linear-gradient(180deg, #FF833D 0%, #F26522 58%, #DF5310 100%);
+    color: #FFFFFF;
+    font-family: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: .04em;
+    padding: 10px 15px; border-radius: 6px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.56), 0 4px 0 #B4400A, 0 8px 16px rgba(180,64,10,.32);
+    transition: transform 95ms cubic-bezier(.22,1,.36,1), box-shadow 95ms cubic-bezier(.22,1,.36,1);
+    white-space: nowrap;
+  }
+  .braun-cta:active { transform: translateY(3px); box-shadow: 0 1px 0 #B4400A, inset 0 2px 5px rgba(70,20,0,.28); }
+  .braun-cta:disabled { opacity: .38; cursor: not-allowed; transform: none; }
+</style>
+
+<input class="input-field mono" id="voucherInput" type="text" inputmode="text" autocomplete="off"
+       placeholder="请输入 12 位券码" aria-label="券码" aria-describedby="feedback">
+<div class="redeem-row">
+  <button class="braun-cta" id="submitBtn" type="button">立即核销入账</button>
+</div>
+<p class="feedback" id="feedback" role="status" aria-live="polite">券码至少 6 位。</p>
+
+<!--
+  校验：trim 后长度 < 6 判为无效，输入框置 aria-invalid="true" 并回填错误文案；
+  成功后清空输入并输出成功文案。原 demo 的 redeemVoucher() 只做长度校验，本片段保持同一规则。
+-->

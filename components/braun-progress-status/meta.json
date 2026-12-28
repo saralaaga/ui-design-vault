@@ -1,0 +1,25 @@
+{
+  "slug": "braun-progress-status",
+  "title": "预约进度刻度条",
+  "category": "status",
+  "categoryName": "状态与反馈",
+  "summary": "凹陷刻度轨道 + 半透明橙色填充与 2.5px 指针，配下行时间刻度与剩余时长读数，表达一次已预订时段的消耗进度。",
+  "sourceEntry": "braun-final",
+  "sourceFile": "entries/braun-final/demo.html",
+  "sourceRef": ".tick-scale L377–400 · .tick-fill L400–420 · .tick-labels L422 · 控制中心 markup L3096–3108 · 卡包内复用 L4365–4373",
+  "status": "accepted",
+  "evidenceGap": "原 demo 用定时器驱动宽度；提取版改为由滑块驱动以便预览，视觉与结构未改。原稿未提供百分比文案，右侧 68% 读数为本组件新增的可选扩展，加在 .control-meta 里。",
+  "tags": ["博朗", "进度", "刻度", "剩余时长"],
+  "variants": [
+    { "name": "running", "note": "橙色填充推进中，对应进行中的预约。" },
+    { "name": "empty", "note": "width 0%，无指针，时段尚未开始。" },
+    { "name": "full", "note": "width 100%，指针贴右端，时段已用尽。" }
+  ],
+  "usage": [
+    "width 与 aria-valuenow 必须来自同一个数值，避免视觉与读屏不一致。",
+    "指针右边缘的半透明 6px 块是整套 Braun 硬件的记号，不要替换成圆点滑块。",
+    "轨道下沿最多放 5 个时间刻度，再多会挤在 9px 字号里。"
+  ],
+  "a11y": "轨道使用 role=\"progressbar\" 并提供 aria-valuemin/max/now 与 aria-label；刻度文字仅作视觉辅助，关键剩余时间在 control-meta 里以文本给出。",
+  "files": ["demo.html", "snippet.html"]
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>博朗橙主操作键 · 可运行预览</title>
+<style>
+  :root {
+    --chassis: #D8D3C8;
+    --surface: #EFECE5;
+    --ink: #1A1A19;
+    --ink-secondary: #5C5B57;
+    --line: #C7C2B6;
+    --orange: #F26522;
+    --orange-wall: #B4400A;
+    --radius-key: 6px;
+    --font-display: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+    --ease-hardware: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px 18px;
+    background:
+      radial-gradient(120% 90% at 12% 0%, #F4F1EA 0%, transparent 60%),
+      var(--chassis);
+    color: var(--ink);
+    font-family: var(--font-display);
+  }
+  .stage { width: min(100%, 420px); }
+  .eyebrow {
+    font-family: "SFMono-Regular", "Menlo", monospace;
+    font-size: 10px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #8C8A84;
+    margin: 0 0 10px;
+  }
+  .panel {
+    background: linear-gradient(180deg, #F7F5F0 0%, #EDEAE2 100%);
+    border: 1px solid #C2BCB0;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 3px 0 #B9B3A6, 0 14px 28px rgba(42,38,30,.14);
+  }
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .label {
+    font-family: "SFMono-Regular", "Menlo", monospace;
+    font-size: 10px;
+    color: #8C8A84;
+    letter-spacing: .05em;
+  }
+
+  /* === component: Braun orange primary action === */
+  .braun-cta {
+    border: 1px solid #C9480C;
+    background: linear-gradient(180deg, #FF833D 0%, #F26522 58%, #DF5310 100%);
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 10px 15px;
+    border-radius: var(--radius-key);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.56),
+      inset 1px 0 0 rgba(255,255,255,.25),
+      0 4px 0 var(--orange-wall),
+      0 8px 16px rgba(180,64,10,.32),
+      0 3px 6px rgba(35,32,27,.18);
+    transition: transform 95ms var(--ease-hardware), box-shadow 95ms var(--ease-hardware), background 160ms var(--ease-hardware), opacity 160ms var(--ease-hardware);
+  }
+  .braun-cta:hover { background: linear-gradient(180deg, #FF8C4A 0%, #F26522 55%, #D94E0C 100%); }
+  .braun-cta:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--orange-wall), 0 2px 5px rgba(180,64,10,.22), inset 0 2px 5px rgba(70,20,0,.28);
+  }
+  .braun-cta:focus-visible { outline: 2px solid #1A1A19; outline-offset: 3px; }
+  .braun-cta:disabled { opacity: .38; cursor: not-allowed; transform: none; }
+  .braun-cta.full { width: 100%; }
+  .braun-cta.sm { font-size: 11.5px; padding: 7px 11px; }
+
+  .toast {
+    margin-top: 16px;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: var(--ink);
+    color: #F7F6F2;
+    font-size: 11px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 240ms var(--ease-hardware), transform 240ms var(--ease-hardware);
+  }
+  .toast.show { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <p class="eyebrow">braun-primary-cta / default · hover · pressed · disabled</p>
+    <div class="panel">
+      <div class="stack">
+        <div>
+          <div class="label">DEFAULT · 首页「立即核销」</div>
+          <div class="row" style="margin-top:8px">
+            <button class="braun-cta" type="button" data-message="已启动核销（演示）">立即核销</button>
+          </div>
+        </div>
+        <div>
+          <div class="label">SMALL · 卡片内联主操作</div>
+          <div class="row" style="margin-top:8px">
+            <button class="braun-cta sm" type="button" data-message="已启动门禁（演示）">启动门禁</button>
+            <button class="braun-cta sm" type="button" disabled>已售罄</button>
+          </div>
+        </div>
+        <div>
+          <div class="label">FULL · 底部确认</div>
+          <button class="braun-cta full" type="button" style="margin-top:8px" data-message="确认支付 ¥399（演示）">确认支付 ¥399</button>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite">已启动核销（演示）</div>
+      </div>
+    </div>
+  </div>
+<script>
+  const toast = document.getElementById('toast');
+  let timer;
+  document.querySelectorAll('.braun-cta[data-message]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      toast.textContent = button.dataset.message;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    });
+  });
+</script>
+</body>
+</html>

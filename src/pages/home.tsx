@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom"
 import {
   ArrowDown,
   ArrowUpRight,
+  Boxes,
   CheckCircle2,
   FileText,
   Layers,
@@ -17,7 +18,13 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { EntryCard } from "@/components/entry-card"
-import { allTags, statusCounts, vault, type EntryStatus } from "@/lib/data"
+import {
+  allTags,
+  componentCategories,
+  statusCounts,
+  vault,
+  type EntryStatus,
+} from "@/lib/data"
 import { usePageTitle } from "@/lib/use-page-title"
 import { cn } from "@/lib/utils"
 
@@ -59,6 +66,7 @@ export function HomePage() {
 
   const counts = statusCounts(vault.entries)
   const tags = useMemo(() => allTags(vault.entries), [])
+  const categories = useMemo(() => componentCategories(vault.components), [])
   const accepted = counts.accepted
 
   const filtered = useMemo(() => {
@@ -134,6 +142,12 @@ export function HomePage() {
                     <ArrowUpRight />
                   </Link>
                 </Button>
+                <Button variant="outline" asChild>
+                  <Link to="/components/">
+                    组件库
+                    <Boxes />
+                  </Link>
+                </Button>
               </div>
               <p className="text-muted-foreground mt-6 font-mono text-xs">
                 所有案例来自真实项目评审 · 未做美化性改写
@@ -141,10 +155,12 @@ export function HomePage() {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <StatCard icon={Layers} label="案例" value={String(vault.entries.length).padStart(2, "0")} note="entries" />
-              <StatCard icon={CheckCircle2} label="已采用" value={String(accepted).padStart(2, "0")} note="accepted" />
-              <StatCard icon={FileText} label="Tokens" value={String(vault.tokens.length).padStart(2, "0")} note="token sets" />
-              <StatCard icon={FileText} label="参考" value={String(vault.references.length).padStart(2, "0")} note="references" />
+              <StatCard icon={Layers} label="案例" value={String(vault.entries.length).padStart(2, "0")} note="entries" href="/#entries" />
+              <StatCard icon={CheckCircle2} label="已采用" value={String(accepted).padStart(2, "0")} note="accepted" href="/?status=accepted" />
+              <StatCard icon={Boxes} label="组件" value={String(vault.components.length).padStart(2, "0")} note="components" href="/components/" />
+              <StatCard icon={Layers} label="分类" value={String(categories.length).padStart(2, "0")} note="categories" href="/components/" />
+              <StatCard icon={FileText} label="Tokens" value={String(vault.tokens.length).padStart(2, "0")} note="token sets" href="/tokens/" />
+              <StatCard icon={FileText} label="参考" value={String(vault.references.length).padStart(2, "0")} note="references" href="/references/" />
             </div>
           </div>
         </div>
@@ -330,14 +346,16 @@ function StatCard({
   label,
   value,
   note,
+  href,
 }: {
   icon: typeof Layers
   label: string
   value: string
   note: string
+  href?: string
 }) {
-  return (
-    <Card className="gap-0 py-0">
+  const content = (
+    <Card className={cn("gap-0 py-0", href && "hover:border-foreground/20 transition-colors")}>
       <CardContent className="p-4">
         <div className="text-muted-foreground flex items-center justify-between">
           <span className="text-xs">{label}</span>
@@ -347,5 +365,13 @@ function StatCard({
         <p className="text-muted-foreground mt-0.5 font-mono text-[10px]">{note}</p>
       </CardContent>
     </Card>
+  )
+
+  if (!href) return content
+
+  return (
+    <Link to={href} className="focus-visible:ring-ring/50 rounded-xl outline-none focus-visible:ring-[3px]">
+      {content}
+    </Link>
   )
 }

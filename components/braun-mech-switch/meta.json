@@ -1,0 +1,25 @@
+{
+  "slug": "braun-mech-switch",
+  "title": "实体拨杆开关",
+  "category": "controls",
+  "categoryName": "控件",
+  "summary": "56×26 的实体拨杆：OFF 为凹陷米灰底配浅色旋钮，ON 变深底、旋钮右移 30px 并转成橙色，按下时旋钮拉长到 23px。",
+  "sourceEntry": "braun-final",
+  "sourceFile": "entries/braun-final/demo.html",
+  "sourceRef": ".mech-switch L1549–1626 · markup L3130 · 控制中心 LIGHT: ON 联动 L3106",
+  "status": "accepted",
+  "evidenceGap": "原 demo 的拨杆与灯状态、文案徽章一并由 JS 更新；提取版只保留开关自身与 aria-checked 同步，外部联动（LIGHT: ON 徽章）留给调用方。",
+  "tags": ["博朗", "开关", "控件", "灯光控制"],
+  "variants": [
+    { "name": "off", "note": "默认凹陷亮底，旋钮在左，::before 显示 OFF。" },
+    { "name": "on", "note": "深底 + 橙色旋钮右移，::before 显示 ON。" },
+    { "name": "pressed", "note": "按压中旋钮宽 23px，模拟实体拉伸。" }
+  ],
+  "usage": [
+    "这是二元开关，不要用于三态或需要立即撤销的操作。",
+    "56×26 的触摸高度低于 44px，列表里请让整行可点或扩大外层热区。",
+    "开关文案由 CSS 伪元素生成，必须另配 aria-label，否则读屏只剩「switch」。"
+  ],
+  "a11y": "使用 role=\"switch\" + aria-checked，并提供 aria-label。状态变化时同步 aria-checked，不要只改类名。",
+  "files": ["demo.html", "snippet.html"]
+}

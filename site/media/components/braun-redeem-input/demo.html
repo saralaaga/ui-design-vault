@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>核销码输入行 · 可运行预览</title>
+<style>
+  :root {
+    --chassis: #D8D3C8;
+    --ink: #1A1A19;
+    --ink-secondary: #5C5B57;
+    --ink-tertiary: #8C8A84;
+    --line: #C7C2B6;
+    --line-strong: #B0A99B;
+    --radius-key: 6px;
+    --font-display: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+    --font-mono: "SFMono-Regular", "Menlo", monospace;
+    --ease-hardware: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 28px 18px;
+    background: radial-gradient(120% 90% at 12% 0%, #F4F1EA 0%, transparent 60%), var(--chassis);
+    color: var(--ink); font-family: var(--font-display);
+  }
+  .stage { width: min(100%, 380px); }
+  .eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: .11em; text-transform: uppercase; color: var(--ink-tertiary); margin: 0 0 10px; }
+  .panel {
+    background: linear-gradient(158deg, #FCFBF8 0%, #F0ECE3 58%, #E4DFD4 100%);
+    border: 1px solid #C2BCB0; border-radius: 8px; padding: 14px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.94), 0 3px 0 #B9B3A6, 0 10px 22px rgba(42,38,30,.16);
+  }
+  .code-tag { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; color: var(--ink-tertiary); line-height: 1.1; }
+  .title-md { font-size: 14px; font-weight: 700; line-height: 1.25; }
+  .muted { font-size: 11px; color: var(--ink-secondary); line-height: 1.5; margin: 0 0 9px; }
+  .mono { font-family: var(--font-mono); }
+
+  /* === component: Braun redeem code input row === */
+  .input-field {
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    background: #FFFEFB;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    padding: 9px 11px;
+    border-radius: var(--radius-key);
+    outline: none;
+    transition: border-color 140ms var(--ease-hardware), box-shadow 140ms var(--ease-hardware);
+  }
+  .input-field:focus { border-color: var(--ink); box-shadow: 0 0 0 2px rgba(26,26,25,.10); }
+  .input-field[aria-invalid="true"] { border-color: #B4400A; box-shadow: 0 0 0 2px rgba(180,64,10,.14); }
+
+  .redeem-row { display: flex; gap: 6px; margin-top: 8px; }
+
+  .braun-cta {
+    border: 1px solid #C9480C;
+    background: linear-gradient(180deg, #FF833D 0%, #F26522 58%, #DF5310 100%);
+    color: #FFFFFF; font-family: var(--font-display);
+    font-size: 13px; font-weight: 700; letter-spacing: .04em;
+    padding: 10px 15px; border-radius: var(--radius-key); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.56), inset 1px 0 0 rgba(255,255,255,.25), 0 4px 0 #B4400A, 0 8px 16px rgba(180,64,10,.32);
+    transition: transform 95ms var(--ease-hardware), box-shadow 95ms var(--ease-hardware), background 140ms var(--ease-hardware);
+    white-space: nowrap;
+  }
+  .braun-cta:hover { background: linear-gradient(180deg, #FF8C4A 0%, #F26522 55%, #D94E0C 100%); }
+  .braun-cta:active { transform: translateY(3px); box-shadow: 0 1px 0 #B4400A, inset 0 2px 5px rgba(70,20,0,.28); }
+  .braun-cta:disabled { opacity: .38; cursor: not-allowed; transform: none; }
+  .braun-cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .feedback { font: 10px/1.5 var(--font-mono); color: var(--ink-tertiary); margin-top: 9px; min-height: 15px; }
+  .feedback.error { color: #B4400A; }
+  .feedback.ok { color: #166534; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <p class="eyebrow">braun-redeem-input / mono field · inline submit · validation</p>
+    <div class="panel">
+      <div class="code-tag">GROCERY VOUCHER</div>
+      <div class="title-md" style="margin:2px 0 8px">美团 / 团购券核销</div>
+      <p class="muted">支持美团、大众点评、抖音团购券码，核销后自动充入小时卡余额。</p>
+      <input class="input-field mono" id="voucherInput" type="text" inputmode="text" autocomplete="off"
+             placeholder="请输入 12 位券码" aria-label="券码" aria-describedby="feedback">
+      <div class="redeem-row">
+        <button class="braun-cta" id="submitBtn" type="button">立即核销入账</button>
+      </div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite">券码至少 6 位。</p>
+    </div>
+  </div>
+<script>
+  const input = document.getElementById('voucherInput');
+  const submit = document.getElementById('submitBtn');
+  const feedback = document.getElementById('feedback');
+
+  function setFeedback(text, kind) {
+    feedback.textContent = text;
+    feedback.className = 'feedback' + (kind ? ' ' + kind : '');
+  }
+
+  submit.addEventListener('click', function () {
+    const value = input.value.trim();
+    if (value.length < 6) {
+      input.setAttribute('aria-invalid', 'true');
+      setFeedback('请输入有效券码（至少 6 位）', 'error');
+      input.focus();
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    setFeedback('核销成功 · +4.0 小时已入账卡包（演示），输入已清空。', 'ok');
+    input.value = '';
+  });
+
+  input.addEventListener('input', function () {
+    input.removeAttribute('aria-invalid');
+    setFeedback('券码至少 6 位。');
+  });
+</script>
+</body>
+</html>

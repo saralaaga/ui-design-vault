@@ -1,0 +1,25 @@
+{
+  "slug": "braun-seat-keycap",
+  "title": "座位键帽选择格",
+  "category": "selection",
+  "categoryName": "选择与输入",
+  "summary": "4 列座位键帽网格，可选 / 已选 / 已占用三态：可选有实体按键阴影，已选下沉并在右上角亮橙点，占用变凹陷灰底且不可点。",
+  "sourceEntry": "braun-final",
+  "sourceFile": "entries/braun-final/demo.html",
+  "sourceRef": ".seat-grid · .seat-cell · .seat-cell.selected · .seat-cell.occupied（选座页 L3030–3046）",
+  "status": "accepted",
+  "evidenceGap": "原 demo 的座位数据由 state.seats 生成，这里用 8 个静态座位替代；已选态与占用态样式原样提取，橙点位置一致。",
+  "tags": ["博朗", "选座", "键帽", "单选"],
+  "variants": [
+    { "name": "available", "note": "米白键帽 + 实体阴影，可点击。" },
+    { "name": "selected", "note": "整体下沉 2px、凹陷内阴影，右上 6px 橙点。" },
+    { "name": "occupied", "note": "凹陷灰底、无阴影、disabled，不可选择。" }
+  ],
+  "usage": [
+    "一次只能选一个座位；切换选择时先清除上一个 .selected。",
+    "选中后底部数字读数与确认按钮同时更新，不要让空选也能确认。",
+    "座位码用等宽字体，区域名用 10px 正文，信息层级固定。"
+  ],
+  "a11y": "可选座位是 button 并设置 aria-pressed；占用座位用 disabled + aria-label 标注「已占用」，视觉与语义一致。",
+  "files": ["demo.html", "snippet.html"]
+}

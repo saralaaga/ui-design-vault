@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>按天 / 按小时互锁开关 · 可运行预览</title>
+<style>
+  :root {
+    --chassis: #D8D3C8;
+    --ink: #1A1A19;
+    --ink-secondary: #5C5B57;
+    --ink-tertiary: #8C8A84;
+    --line: #C7C2B6;
+    --line-strong: #B0A99B;
+    --recessed: #CBC5B9;
+    --font-display: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+    --font-mono: "SFMono-Regular", "Menlo", monospace;
+    --ease-hardware: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px 18px;
+    background: radial-gradient(120% 90% at 12% 0%, #F4F1EA 0%, transparent 60%), var(--chassis);
+    color: var(--ink);
+    font-family: var(--font-display);
+  }
+  .stage { width: min(100%, 420px); }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .11em;
+    text-transform: uppercase; color: var(--ink-tertiary); margin: 0 0 10px;
+  }
+  .panel {
+    background: linear-gradient(158deg, #FCFBF8 0%, #F0ECE3 58%, #E4DFD4 100%);
+    border: 1px solid #C2BCB0;
+    border-radius: 8px;
+    padding: 14px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.94), 0 3px 0 #B9B3A6, 0 10px 22px rgba(42,38,30,.16);
+  }
+  .code-tag {
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+    letter-spacing: .11em; text-transform: uppercase; color: var(--ink-tertiary); line-height: 1.1;
+  }
+  .title-md { font-size: 14px; font-weight: 700; line-height: 1.25; }
+  .mono { font-family: var(--font-mono); }
+
+  .mode-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line);
+  }
+  .mode-ctrl { display: inline-flex; align-items: center; gap: 8px; }
+
+  /* === component: interlocked push-button bank === */
+  .interlock-bank {
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 5px;
+    padding: 4px 4px 7px;
+    border-radius: 7px;
+    background: #C9C3B6;
+    border: 1px solid #ABA496;
+    box-shadow: inset 0 3px 6px rgba(35,32,27,.22), inset 0 -1px 0 rgba(255,255,255,.72);
+  }
+  .interlock-key {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    border: 1px solid #B5AFA2;
+    background: linear-gradient(180deg, #FDFCFA 0%, #EFEBE2 58%, #E2DDD2 100%);
+    color: #232321;
+    font-family: var(--font-display);
+    font-size: 11px; font-weight: 700; letter-spacing: .02em;
+    padding: 5.5px 10px; border-radius: 5px; cursor: pointer; white-space: nowrap;
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.96), inset 1px 0 0 rgba(255,255,255,.65), 0 4px 0 #B0A99B, 0 7px 14px rgba(35,32,27,.20);
+    transition: transform 190ms cubic-bezier(.34,1.45,.64,1), box-shadow 180ms var(--ease-hardware), background 160ms var(--ease-hardware);
+  }
+  .interlock-key:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #B0A99B, inset 0 2px 5px rgba(0,0,0,.22);
+  }
+  .interlock-key:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .interlock-key.active {
+    background: linear-gradient(180deg, #D9D4C8 0%, #CFC9BC 100%);
+    border-color: #9E9789;
+    color: #181816;
+    transform: translateY(2.5px);
+    box-shadow: inset 0 3px 6px rgba(35,32,27,.24), inset 0 -1px 0 rgba(255,255,255,.45), 0 1px 0 #B0A99B;
+  }
+  .interlock-key::before {
+    content: ""; width: 5px; height: 5px; border-radius: 50%;
+    background: #C4BEB2; box-shadow: inset 0 1px 1px rgba(42,39,33,.18);
+    flex-shrink: 0; transition: background 180ms var(--ease-hardware), box-shadow 180ms var(--ease-hardware);
+  }
+  .interlock-key.active::before { background: #E85D04; box-shadow: 0 0 5px rgba(232,93,4,.52); }
+
+  .mode-switch {
+    width: 48px; height: 24px; border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--recessed);
+    box-shadow: inset 0 2px 4px rgba(42,39,33,.16), 0 1px 0 rgba(255,255,255,.80);
+    position: relative; cursor: pointer; padding: 0;
+    transition: background 220ms var(--ease-hardware), border-color 220ms var(--ease-hardware);
+  }
+  .mode-switch::after {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: linear-gradient(180deg, #FF7A33 0%, #E85D04 100%);
+    border: 1px solid #C9561C;
+    box-shadow: 0 2px 5px rgba(232,93,4,.35), inset 0 1px 1px rgba(255,255,255,.45);
+    transition: transform 220ms var(--ease-hardware);
+  }
+  .mode-switch.is-hour { background: #232321; border-color: #1A1A19; }
+  .mode-switch.is-hour::after { transform: translateX(24px); }
+  .mode-switch:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .readout-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 12px; border-radius: 6px; border: 1px solid #C2BDB1;
+    background: linear-gradient(180deg, #FAF8F4 0%, #ECE8DF 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.94), inset 1px 0 0 rgba(255,255,255,.55), 0 3px 0 #C4BEB2, 0 6px 14px rgba(42,39,33,.11);
+  }
+  .readout-bar p { margin: 0; }
+  .readout-bar .value { font-family: var(--font-mono); font-size: 13px; font-weight: 600; margin-top: 2px; color: #181816; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <p class="eyebrow">braun-day-hour-switch / interlock bank · mode switch</p>
+    <div class="panel">
+      <div class="mode-row">
+        <span class="code-tag">BOOKING MODE</span>
+        <div class="mode-ctrl">
+          <span class="code-tag" id="modeLblDay">按天</span>
+          <button class="mode-switch" id="modeSwitch" type="button" role="switch" aria-checked="false" aria-label="切换按天或按小时预约"></button>
+          <span class="code-tag" id="modeLblHour">按小时</span>
+        </div>
+      </div>
+
+      <div class="interlock-bank" role="group" aria-label="预约方式互锁按键">
+        <button class="interlock-key active" type="button" data-mode="day" aria-pressed="true">按天预约</button>
+        <button class="interlock-key" type="button" data-mode="hour" aria-pressed="false">按小时预约</button>
+      </div>
+
+      <div class="readout-bar" style="margin-top:10px">
+        <div>
+          <div class="code-tag" id="readoutTag">DAY PASS · 全天可用</div>
+          <p class="value" id="readoutValue">今天 12/26 · 全天</p>
+        </div>
+        <span class="code-tag">MODE</span>
+      </div>
+    </div>
+  </div>
+<script>
+  const bank = document.querySelectorAll('.interlock-key');
+  const modeSwitch = document.getElementById('modeSwitch');
+  const readoutTag = document.getElementById('readoutTag');
+  const readoutValue = document.getElementById('readoutValue');
+  const lblDay = document.getElementById('modeLblDay');
+  const lblHour = document.getElementById('modeLblHour');
+  let mode = 'day';
+
+  function setMode(next) {
+    mode = next;
+    bank.forEach(function (key) {
+      const active = key.dataset.mode === next;
+      key.classList.toggle('active', active);
+      key.setAttribute('aria-pressed', String(active));
+    });
+    modeSwitch.classList.toggle('is-hour', next === 'hour');
+    modeSwitch.setAttribute('aria-checked', String(next === 'hour'));
+    lblDay.classList.toggle('active', next === 'day');
+    lblHour.classList.toggle('active', next === 'hour');
+    if (next === 'hour') {
+      readoutTag.textContent = 'HOUR PASS · 按小时计费';
+      readoutValue.textContent = '今天 12/26 · 20:30 起 2 小时';
+    } else {
+      readoutTag.textContent = 'DAY PASS · 全天可用';
+      readoutValue.textContent = '今天 12/26 · 全天';
+    }
+  }
+
+  bank.forEach(function (key) {
+    key.addEventListener('click', function () { setMode(key.dataset.mode); });
+  });
+  modeSwitch.addEventListener('click', function () {
+    setMode(mode === 'day' ? 'hour' : 'day');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<style>
+  .mech-switch {
+    width: 56px; height: 26px; border-radius: 13px;
+    border: 1px solid #ABA496;
+    background: #C8C2B5;
+    box-shadow: inset 0 3px 6px rgba(35,32,27,.24), inset 0 -1px 0 rgba(255,255,255,.72);
+    position: relative; cursor: pointer; padding: 0;
+    transition: background 220ms cubic-bezier(.22,1,.36,1), border-color 220ms cubic-bezier(.22,1,.36,1);
+    flex-shrink: 0;
+  }
+  .mech-switch::before {
+    content: "OFF";
+    position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+    font-family: "SFMono-Regular", "Menlo", monospace;
+    font-size: 8px; font-weight: 700; letter-spacing: .04em;
+    color: #8C8A84;
+  }
+  .mech-switch::after {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: linear-gradient(180deg, #F9F8F4 0%, #DFDBD1 100%);
+    border: 1px solid rgba(42,39,33,.16);
+    box-shadow: 0 2px 5px rgba(42,39,33,.22), inset 0 1px 1px rgba(255,255,255,.9);
+    transform: translateX(0);
+    transition: transform 220ms cubic-bezier(.22,1,.36,1), background 220ms cubic-bezier(.22,1,.36,1), box-shadow 220ms cubic-bezier(.22,1,.36,1);
+  }
+  .mech-switch:active::after { width: 23px; }
+  .mech-switch.on {
+    background: #232321; border-color: #1A1A19;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,.36), 0 1px 0 rgba(255,255,255,.78);
+  }
+  .mech-switch.on::before { content: "ON"; left: 9px; right: auto; color: #F5F4EE; }
+  .mech-switch.on::after {
+    transform: translateX(30px);
+    background: linear-gradient(180deg, #FF7A33 0%, #E85D04 100%);
+    border-color: #C9561C;
+    box-shadow: 0 2px 6px rgba(232,93,4,.42), inset 0 1px 1px rgba(255,255,255,.45);
+  }
+  .mech-switch:focus-visible { outline: 2px solid #1A1A19; outline-offset: 3px; }
+</style>
+
+<button class="mech-switch on" id="lightSwitch" type="button" role="switch" aria-checked="true" aria-label="桌面阅读灯"></button>
+<button class="mech-switch" id="lockSwitch" type="button" role="switch" aria-checked="false" aria-label="储物柜门锁"></button>
+
+<!--
+  状态：切换 .on 类并同步 aria-checked。ON 态底色变深到 #232321，旋钮右移 30px 并变成橙色。
+  OFF 文案由 ::before 生成，可读标签必须由 aria-label 提供，不要依赖伪元素文本。
+-->
