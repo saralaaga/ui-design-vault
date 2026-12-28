@@ -1,128 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bento Grid + Minimalism · UI Design Vault</title>
-<meta name="description" content="以圆角卡片网格承载不同优先级信息，配 4 套低饱和色系（鼠尾草、暖杏、雾蓝、薰衣草）。PR #31 已合入 main 作为可交互预览，但最终视觉方向转向博朗拟物风。">
-<link rel="stylesheet" href="../../assets/site.css">
-</head>
-<body>
-<a class="skip" href="#main">跳到主要内容</a>
-<header class="masthead">
-  <div class="wrap masthead-inner">
-    <a class="brand" href="../../index.html" aria-label="UI Design Vault 首页">
-      <span class="brand-mark" aria-hidden="true">UDV</span>
-      <span class="brand-text">UI Design Vault<small>界面设计档案馆</small></span>
-    </a>
-    <nav class="nav" aria-label="主导航">
-      <a href="../../index.html">Index</a>
-      <a href="../../references/index.html">References</a>
-      <a href="../../tokens/index.html">Tokens</a>
-      <a href="../../index.html#about">About</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main" class="detail">
-  <div class="wrap">
-    <nav class="breadcrumb mono" aria-label="面包屑">
-      <a href="../../index.html">Index</a><span aria-hidden="true">/</span><span>bento-minimal</span>
-    </nav>
-
-    <header class="detail-head">
-      <div class="detail-title">
-        <div class="entry-top"><span class="stamp stamp-experiment">Experiment</span><span class="mono entry-date">2026-12-25</span></div>
-        <h1>Bento Grid + Minimalism</h1>
-        <p class="detail-sub">四色系的极简 Bento 顾客端</p>
-        <p class="detail-summary">以圆角卡片网格承载不同优先级信息，配 4 套低饱和色系（鼠尾草、暖杏、雾蓝、薰衣草）。PR #31 已合入 main 作为可交互预览，但最终视觉方向转向博朗拟物风。</p>
-        <div class="tag-row"><span class="tag">Bento</span><span class="tag">极简</span><span class="tag">色系</span><span class="tag">移动端</span><span class="tag">已被取代</span></div>
-      </div>
-      <div class="stamp-large stamp-large-experiment" aria-hidden="true">Experiment</div>
-    </header>
-
-    <div class="verdict verdict-experiment"><p class="mono label">Verdict</p><p>experiment：保留 Bento 信息结构，视觉语言未成为最终方向。</p></div>
-
-    
-    <section class="demo-section" aria-labelledby="demo-title">
-      <div class="section-head compact">
-        <h2 id="demo-title" class="section-title">Live demo <span class="mono">/ 试做</span></h2>
-        <a class="text-link" href="../../media/entries/bento-minimal/demo.html" target="_blank" rel="noopener">打开原始 demo ↗</a>
-      </div>
-      <div class="viewer">
-        <div class="viewer-bar">
-          <span class="mono">375 × 812 · self-contained</span>
-          <span class="mono">scroll inside ↕</span>
-        </div>
-        <div class="viewer-stage">
-          <iframe src="../../media/entries/bento-minimal/demo.html" title="Bento Grid + Minimalism 可运行 demo" loading="lazy"></iframe>
-        </div>
-        <p class="viewer-note">demo 为 375px 小程序界面，在框内滚动；无外部字体、CDN 或网络请求。</p>
-      </div>
-    </section>
-
-    <div class="detail-body">
-      <article class="notes">
-        <h2>参考</h2>
-<ul>
-<li>Bento Grid：以大小不一的圆角卡片拼成首屏，用面积表达信息优先级。</li>
-<li>极简主义与「疗愈色系」：低饱和、低对比背景，白卡 + 单色强调，避免阴影与装饰。</li>
-<li>StudyRoom <code>ui-design.md</code> 的顾客端信息分层，以及 PR #31 / Issue #25、#26 的评审记录。</li>
-<li>公开参考方向：Apple 的 Bento 产品页、日式生活类 App 的留白与圆角；没有复制具体页面。</li>
-</ul>
-<h2>拆解</h2>
-<ul>
-<li><strong>网格</strong>：2 列 Bento，10px 间隙；L1 大卡、L2 中卡、L3 小卡按业务优先级排布，卡片圆角 20px，胶囊 999px，小控件 12px。</li>
-<li><strong>颜色</strong>：默认「森系鼠尾草」——画布 <code>#F4F5F0</code>、白卡 <code>#FFFFFF</code>、浅底 <code>#E6EFEA</code>、主色 <code>#4A6B5D</code>、文字 <code>#24302A / #5E6E66 / #94A39B</code>。另有暖杏 <code>#C46D4E</code>、雾蓝 <code>#47739E</code>、薰衣草 <code>#6B5CA5</code> 三套，整站 CSS 变量切换。</li>
-<li><strong>材质</strong>：几乎无阴影，靠 1px 边框 <code>#E2E7E3</code> 与背景色差分层；选中态用 <code>--accent-soft</code> 底色与小圆点，不用重投影。</li>
-<li><strong>字体</strong>：纯系统字体 <code>SF Pro / PingFang SC</code>，无展示字体；标题靠字号与字重，数字用等宽数字。</li>
-<li><strong>交互</strong>：200ms <code>cubic-bezier(.22,1,.36,1)</code>；卡片可整块点击，色系切换即时生效。零外部 CDN，单文件自包含。</li>
-<li><strong>可复用 tokens</strong>：四套色板、20px 卡片圆角、10px 栅格、无阴影分层。已整理为 <code>tokens/bento-minimal.json</code>。</li>
-</ul>
-<h2>试做</h2>
-<p>分支 <code>feat/m4-0d-customer-minimal-bento-demo</code>，PR #31 于 2026-12-26 合入 main。Demo 覆盖首页 Bento、WiFi 复制、活动/视频抽屉、美团核销、选座下单、开门、开灯、续时、退订与工单提交，并带 4 色系切换。验证记录：375×812 无横向溢出、无控制台错误、全部交互可用。它证明了 Bento 能承载复杂业务，但没有解决「安静、可信、像实体设备」的品牌感。</p>
-<h2>结论</h2>
-<p><strong>experiment，已被博朗方向取代。</strong> 保留下来的是信息结构：2 列 Bento、按 L1/L2/L3 排优先级、整卡可点；这些后来被博朗定稿继续使用。没有保留的是视觉语言：纯白卡片 + 低饱和色系偏「生活方式 App」，与 24 小时自习室需要的硬件信任感不够贴合。适合复用到内容型、轻服务的移动端首页；不要照搬它的四色系切换到品牌项目——多色系会稀释识别度。</p>
-      </article>
-      <aside class="detail-aside" aria-label="案例元数据">
-        <section class="side-block">
-          <h2 class="side-title mono">Record</h2>
-          <dl class="facts"><div class="ledger-row"><dt>Status</dt><dd><span class="stamp stamp-experiment">Experiment</span> <span class="muted">探索中 / 未定稿</span></dd></div><div class="ledger-row"><dt>Date</dt><dd><span class="mono">2026-12-25</span></dd></div><div class="ledger-row"><dt>Source</dt><dd><a href="https://github.com/saralaaga/StudyRoom" rel="noopener noreferrer" target="_blank">saralaaga/StudyRoom</a></dd></div><div class="ledger-row"><dt>Branch</dt><dd><code>origin/feat/m4-0d-customer-minimal-bento-demo</code></dd></div><div class="ledger-row"><dt>PR</dt><dd><a href="https://github.com/saralaaga/StudyRoom/pull/31" rel="noopener noreferrer" target="_blank">#31</a></dd></div><div class="ledger-row"><dt>Issue</dt><dd><a href="https://github.com/saralaaga/StudyRoom/issues/25" rel="noopener noreferrer" target="_blank">#25</a>, <a href="https://github.com/saralaaga/StudyRoom/issues/26" rel="noopener noreferrer" target="_blank">#26</a></dd></div></dl>
-        </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Tokens</h2>
-        <p class="side-copy">Bento Minimal · Four Palettes</p>
-        <p><a class="text-link" href="../../tokens/index.html#bento-minimal">查看 token 组 ↗</a></p>
-      </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Files</h2>
-        <ul class="file-list"><li><a href="../../media/entries/bento-minimal/demo.html" target="_blank" rel="noopener">可运行 Demo（含 4 色系切换）</a><span class="mono file-path">demo.html</span></li><li><a href="../../media/entries/bento-minimal/screenshot.png" target="_blank" rel="noopener">默认鼠尾草色系首页截图</a><span class="mono file-path">screenshot.png</span></li></ul>
-      </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Links</h2>
-        <ul class="link-list"><li><a href="https://github.com/saralaaga/StudyRoom/blob/main/docs/design/customer-minimal-bento-demo.html" target="_blank" rel="noopener noreferrer">https://github.com/saralaaga/StudyRoom/blob/main/docs/design/customer-minimal-bento-demo.html</a></li><li><a href="https://github.com/saralaaga/StudyRoom/pull/31" target="_blank" rel="noopener noreferrer">https://github.com/saralaaga/StudyRoom/pull/31</a></li></ul>
-      </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Screenshot</h2>
-        <a class="side-shot" href="../../media/entries/bento-minimal/screenshot.png" target="_blank" rel="noopener">
-          <img src="../../media/entries/bento-minimal/screenshot.png" alt="Bento Grid + Minimalism 界面截图" loading="lazy">
-        </a>
-      </section>
-      </aside>
-    </div>
-  </div>
-</main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <p>UI Design Vault · 公开设计资产库 · 内容来自 <a href="https://github.com/saralaaga/StudyRoom" rel="noopener noreferrer" target="_blank">StudyRoom</a> 的已归档设计实践。</p>
-    <p class="mono">Build 2026-12-28 · static · no CDN · no tracking</p>
-  </div>
-</footer>
-<script src="../../assets/site.js" defer></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="UI Design Vault：公开的前端界面设计资产库。每个案例保留参考、拆解、可运行 demo、设计 tokens 与接受/拒绝结论。"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UI Design Vault · 界面设计资产库" />
+    <meta
+      property="og:description"
+      content="参考 → 拆解 → 试做 → 结论。公开的界面设计资产库，含可运行 demo 与 design tokens。"
+    />
+    <title>UI Design Vault · 界面设计资产库</title>
+    <script type="module" crossorigin src="/assets/index-CicMxNM_.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-CJw9eFn-.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CeOK2RSm.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

@@ -1,132 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>shadcn/ui · New York / Zinc · UI Design Vault</title>
-<meta name="description" content="按 shadcn/ui New York / Zinc 令牌实现的顾客端与员工模式对照 Demo：1px 边框、克制的阴影、Card/Button/Badge/Tabs/Sheet/AlertDialog 组件全家桶，支持 Light/Dark。两版 PR 均关闭未合并。">
-<link rel="stylesheet" href="../../assets/site.css">
-</head>
-<body>
-<a class="skip" href="#main">跳到主要内容</a>
-<header class="masthead">
-  <div class="wrap masthead-inner">
-    <a class="brand" href="../../index.html" aria-label="UI Design Vault 首页">
-      <span class="brand-mark" aria-hidden="true">UDV</span>
-      <span class="brand-text">UI Design Vault<small>界面设计档案馆</small></span>
-    </a>
-    <nav class="nav" aria-label="主导航">
-      <a href="../../index.html">Index</a>
-      <a href="../../references/index.html">References</a>
-      <a href="../../tokens/index.html">Tokens</a>
-      <a href="../../index.html#about">About</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main" class="detail">
-  <div class="wrap">
-    <nav class="breadcrumb mono" aria-label="面包屑">
-      <a href="../../index.html">Index</a><span aria-hidden="true">/</span><span>shadcn</span>
-    </nav>
-
-    <header class="detail-head">
-      <div class="detail-title">
-        <div class="entry-top"><span class="stamp stamp-experiment">Experiment</span><span class="mono entry-date">2026-12-27</span></div>
-        <h1>shadcn/ui · New York / Zinc</h1>
-        <p class="detail-sub">扁平组件体系与 Bento 对照版</p>
-        <p class="detail-summary">按 shadcn/ui New York / Zinc 令牌实现的顾客端与员工模式对照 Demo：1px 边框、克制的阴影、Card/Button/Badge/Tabs/Sheet/AlertDialog 组件全家桶，支持 Light/Dark。两版 PR 均关闭未合并。</p>
-        <div class="tag-row"><span class="tag">shadcn</span><span class="tag">Zinc</span><span class="tag">组件体系</span><span class="tag">Bento</span><span class="tag">未定稿</span></div>
-      </div>
-      <div class="stamp-large stamp-large-experiment" aria-hidden="true">Experiment</div>
-    </header>
-
-    <div class="verdict verdict-experiment"><p class="mono label">Verdict</p><p>experiment：组件工程化价值高，但视觉方向未用于顾客端定稿。</p></div>
-
-    
-    <section class="demo-section" aria-labelledby="demo-title">
-      <div class="section-head compact">
-        <h2 id="demo-title" class="section-title">Live demo <span class="mono">/ 试做</span></h2>
-        <a class="text-link" href="../../media/entries/shadcn/demo-bento.html" target="_blank" rel="noopener">打开原始 demo ↗</a>
-      </div>
-      <div class="viewer">
-        <div class="viewer-bar">
-          <span class="mono">375 × 812 · self-contained</span>
-          <span class="mono">scroll inside ↕</span>
-        </div>
-        <div class="viewer-stage">
-          <iframe src="../../media/entries/shadcn/demo-bento.html" title="shadcn/ui · New York / Zinc 可运行 demo" loading="lazy"></iframe>
-        </div>
-        <p class="viewer-note">demo 为 375px 小程序界面，在框内滚动；无外部字体、CDN 或网络请求。</p>
-      </div>
-    </section>
-
-    <div class="detail-body">
-      <article class="notes">
-        <h2>参考</h2>
-<ul>
-<li>shadcn/ui 官方 New York 风格与 Zinc 基础色：<code>background #FFFFFF</code>、<code>foreground #09090B</code>、<code>muted #F4F4F5</code>、<code>border #E4E4E7</code>、<code>primary #18181B</code>，暗色主题整体反转。公开参考：<a href="https://ui.shadcn.com/docs/components" rel="noopener noreferrer" target="_blank">shadcn/ui Components</a>。</li>
-<li>组件解剖：Card / Button / Badge / Tabs / Sheet / AlertDialog / Input / Switch / Sonner Toast，全部 1px 边框、<code>shadow-sm</code>、<code>rounded-lg</code>。</li>
-<li>StudyRoom 的 Bento 信息结构（PR #31）与员工模式需求（门店切换、手机号找顾客、停单、赠卡）。</li>
-</ul>
-<h2>拆解</h2>
-<ul>
-<li><strong>色彩</strong>：Zinc 中性灰阶，强调色就是近黑 <code>#18181B</code>，危险 <code>#DC2626</code>，成功 <code>#16A34A</code>，警告 <code>#D97706</code>；不使用品牌橙。</li>
-<li><strong>形状</strong>：<code>--radius 8px</code>、卡片 12px、Bento 15px；边框 1px，阴影只有 <code>0 1px 2px rgba(0,0,0,.05)</code>。</li>
-<li><strong>排版</strong>：系统无衬线，标题 15–20px / 600，正文 13–14px，muted 文字 <code>#71717A</code>；数字用 tabular-nums。</li>
-<li><strong>组件</strong>：Tabs 用于日期/区域，Sheet 用于选座确认与时间滚轮，AlertDialog 用于退订，Switch 用于开灯，Sonner 用于轻提示；Light/Dark 一键联动。</li>
-<li><strong>布局</strong>：Bento 2 列，首屏单卡纵向轮播 + 1+1 核心大卡 + 2 列推广位；员工模式在同一小程序内切换，顶部保留「返回顾客端」。</li>
-<li><strong>可复用 tokens</strong>：完整 Zinc 明暗两套、8/12/15 圆角、组件状态与焦点环。已整理为 <code>tokens/shadcn-zinc.json</code>。</li>
-</ul>
-<h2>试做</h2>
-<p>两版：</p>
-<ol>
-<li><code>feat/m4-0d-customer-shadcn-demo</code>（PR #29 CLOSED）——初版 5 视图，左侧 375px 手机模型，右侧 Zinc token 速览与 <code>weapp-tailwindcss</code> 落地说明。</li>
-<li><code>feat/m4-0h-customer-shadcn-compare</code>（PR #38 CLOSED）——完整 New York/Zinc Bento 对照版，顾客端 + 同小程序员工模式，组件与业务交互更完整。</li>
-</ol>
-<p>两版都零外部 CDN、单文件自包含，并通过 375px 无横向溢出与控制台零错误检查。</p>
-<h2>结论</h2>
-<p><strong>experiment，未用于顾客端定稿。</strong> 优点是工程确定性：组件边界清楚、状态齐全、明暗主题现成，落到小程序自定义组件最省力；缺点是视觉上「通用 SaaS」，与自习室想要的暖、安静、实体感相反。可复用的部分：Zinc 明暗 token、AlertDialog/Sheet 的语义结构、员工端的高密度表单与表格样式；不要照搬到顾客端首页——它会把品牌拉回通用后台。</p>
-      </article>
-      <aside class="detail-aside" aria-label="案例元数据">
-        <section class="side-block">
-          <h2 class="side-title mono">Record</h2>
-          <dl class="facts"><div class="ledger-row"><dt>Status</dt><dd><span class="stamp stamp-experiment">Experiment</span> <span class="muted">探索中 / 未定稿</span></dd></div><div class="ledger-row"><dt>Date</dt><dd><span class="mono">2026-12-27</span></dd></div><div class="ledger-row"><dt>Source</dt><dd><a href="https://github.com/saralaaga/StudyRoom" rel="noopener noreferrer" target="_blank">saralaaga/StudyRoom</a></dd></div><div class="ledger-row"><dt>Branch</dt><dd><code>feat/m4-0h-customer-shadcn-compare</code></dd></div><div class="ledger-row"><dt>PR</dt><dd><a href="https://github.com/saralaaga/StudyRoom/pull/29" rel="noopener noreferrer" target="_blank">#29</a>, <a href="https://github.com/saralaaga/StudyRoom/pull/38" rel="noopener noreferrer" target="_blank">#38</a></dd></div><div class="ledger-row"><dt>Issue</dt><dd><a href="https://github.com/saralaaga/StudyRoom/issues/25" rel="noopener noreferrer" target="_blank">#25</a>, <a href="https://github.com/saralaaga/StudyRoom/issues/26" rel="noopener noreferrer" target="_blank">#26</a></dd></div></dl>
-        </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Tokens</h2>
-        <p class="side-copy">shadcn/ui · Zinc</p>
-        <p><a class="text-link" href="../../tokens/index.html#shadcn-zinc">查看 token 组 ↗</a></p>
-      </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Files</h2>
-        <ul class="file-list"><li><a href="../../media/entries/shadcn/demo-bento.html" target="_blank" rel="noopener">New York / Zinc Bento 对照版（顾客 + 员工）</a><span class="mono file-path">demo-bento.html</span></li><li><a href="../../media/entries/shadcn/demo-first.html" target="_blank" rel="noopener">初版 shadcn/ui 顾客端 Demo</a><span class="mono file-path">demo-first.html</span></li><li><a href="../../media/entries/shadcn/screenshot.png" target="_blank" rel="noopener">Bento 对照版首页截图</a><span class="mono file-path">screenshot.png</span></li></ul>
-      </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Links</h2>
-        <ul class="link-list"><li><a href="https://github.com/saralaaga/StudyRoom/tree/feat/m4-0h-customer-shadcn-compare" target="_blank" rel="noopener noreferrer">https://github.com/saralaaga/StudyRoom/tree/feat/m4-0h-customer-shadcn-compare</a></li><li><a href="https://github.com/saralaaga/StudyRoom/pull/38" target="_blank" rel="noopener noreferrer">https://github.com/saralaaga/StudyRoom/pull/38</a></li><li><a href="https://github.com/saralaaga/StudyRoom/pull/29" target="_blank" rel="noopener noreferrer">https://github.com/saralaaga/StudyRoom/pull/29</a></li><li><a href="https://ui.shadcn.com/docs/components" target="_blank" rel="noopener noreferrer">https://ui.shadcn.com/docs/components</a></li></ul>
-      </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Screenshot</h2>
-        <a class="side-shot" href="../../media/entries/shadcn/screenshot.png" target="_blank" rel="noopener">
-          <img src="../../media/entries/shadcn/screenshot.png" alt="shadcn/ui · New York / Zinc 界面截图" loading="lazy">
-        </a>
-      </section>
-      </aside>
-    </div>
-  </div>
-</main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <p>UI Design Vault · 公开设计资产库 · 内容来自 <a href="https://github.com/saralaaga/StudyRoom" rel="noopener noreferrer" target="_blank">StudyRoom</a> 的已归档设计实践。</p>
-    <p class="mono">Build 2026-12-28 · static · no CDN · no tracking</p>
-  </div>
-</footer>
-<script src="../../assets/site.js" defer></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="UI Design Vault：公开的前端界面设计资产库。每个案例保留参考、拆解、可运行 demo、设计 tokens 与接受/拒绝结论。"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UI Design Vault · 界面设计资产库" />
+    <meta
+      property="og:description"
+      content="参考 → 拆解 → 试做 → 结论。公开的界面设计资产库，含可运行 demo 与 design tokens。"
+    />
+    <title>UI Design Vault · 界面设计资产库</title>
+    <script type="module" crossorigin src="/assets/index-CicMxNM_.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-CJw9eFn-.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CeOK2RSm.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

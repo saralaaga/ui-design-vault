@@ -1,62 +1,45 @@
-# Site design notes · 界面设计档案馆
+# 视觉与实现说明（shadcn/ui 版）
 
 ## 方向
 
-**Editorial archive / 档案馆索引**，而不是后台仪表盘或作品集瀑布流。
+站点按「组件文档 / 设计系统索引」的方式组织，而不是旧版的档案馆视觉。目标是让内容可快速查阅：中性色、细边框、清晰层级，视觉退到内容后面。
 
-理由：这个库的核心资产是「判断」——为什么采用、为什么拒绝、什么条件下可复用。判断需要被阅读，而不是被滑动浏览。因此页面以排版为主：衬线标题、等宽元数据、细规则线、档案编号、状态印章；截图只是证据，不是主角。整体气质克制、干燥、有纸感，与案例里反复出现的「材质 / 实体 / 工业设计」形成呼应，但不模仿任何一个被归档案例。
-
-## 视觉系统
-
-| Token | 值 | 用途 |
-| --- | --- | --- |
-| `--paper` | `#f2eee4` | 页面底色，暖燕麦纸 |
-| `--paper-deep` | `#e9e3d5` | 标签底、缩略图投影 |
-| `--card` | `#fbf8f0` | 卡片、数据块 |
-| `--ink` | `#1b1813` | 正文与规则线 |
-| `--muted` | `#6b6457` | 次级信息 |
-| `--rule` | `#d6cebe` | 细分隔线 |
-| `--oxide` | `#8a3a26` | 强调、斜体标题、链接悬停 |
-| `--accepted` | `#2c5340` | Accepted 印章 |
-| `--rejected` | `#8a3026` | Rejected 印章 / 拒绝原因 |
-| `--experiment` | `#8a6824` | Experiment 印章 |
-
-- **字体**：标题用系统衬线栈（Iowan Old Style / Palatino / Georgia / Songti SC），元数据与代码用等宽栈，正文用系统无衬线。没有任何 Web Font 请求。
-- **字号**：首页标题 `clamp(48px, 6.4vw, 76px)`；区块标题 34px；条目标题 30px；正文 13.5–15px；元数据 9–10px 大写等宽。
-- **栅格**：最大宽度 1180px，桌面 40px 边距，移动 20px。首页条目为 `编号 / 内容 / 缩略图` 三列；详情页为 `正文 / 286px 侧栏`。
-- **状态表达**：小号描边印章 + 颜色；详情页右上角另有一枚旋转 -4° 的大印章。颜色不是唯一线索，文字始终存在。
-- **缩略图**：装在纸卡里（6px 白边 + 硬投影），轻微降饱和，悬停恢复。像档案照片，而不是产品截图墙。
-
-## 关键交互
-
-- 首页状态筛选（All / Accepted / Rejected / Experiment）、标签筛选、即时搜索；`aria-pressed` 同步，结果计数用 `aria-live` 播报。
-- `/` 聚焦搜索框；Tab 顺序从 skip link 开始；所有交互元素有 `:focus-visible` 2px 描边。
-- 详情页 demo 放在 390px 宽的「阅片台」里，框内滚动，旁边可打开原始 demo；移动端 iframe 高度改为 72vh。
-- 没有入场动画、视差或自动轮播；只有 120–160ms 的悬停/颜色过渡，并在 `prefers-reduced-motion` 下关闭。
-
-## 响应式
-
-- ≤1000px：hero 单列，统计卡限宽；条目缩略图变窄；详情侧栏移到正文下方，两列排布。
-- ≤720px：导航换行；标题 52px；条目改为 `编号 + 内容`，缩略图在内容下方；详情大印章左对齐；tokens 单列。
-- 已验证 1440×1000 与 390×844（@2x）真实渲染，无横向溢出。
+- shadcn/ui 官方 **New York** 风格、**Zinc/neutral** 主题
+- 默认圆角 `0.625rem`、1px 边框、`shadow-sm`，不使用暖纸色、衬线标题或印章装饰
+- 系统字体栈（含中文），不加载任何 web font
+- 响应式：桌面 3 列案例、移动端单列；筛选与导航在移动端折叠为 Sheet
 
 ## 页面结构
 
-1. **首页**：刊头 → hero（定位 + 统计账本）→ 资产索引（筛选 + 条目）→ 方法说明（深色区块）→ 页脚。
-2. **详情页**：面包屑 → 标题/状态/摘要 → 结论块（Verdict / Rejection / Evidence gap / Pending）→ Live demo → notes 全文 → 侧栏 Record / Tokens / Files / Links / Screenshot。
-3. **Tokens**：目录 + 每组 token 的分类表，带色块预览与原始 JSON 链接。
-4. **References**：参考卡 + 公开链接 + 参考原文（Markdown 渲染）。
+- **首页** `/`：顶栏 → Hero（标题、说明、统计 Cards）→ 搜索/状态 Tabs/标签筛选 → 案例 Cards 网格 → 方法说明 → 页脚
+- **详情** `/entries/<slug>/`：Breadcrumb → 状态 Badge + 日期 → 标题/摘要/标签 → 结论/拒绝原因/证据缺口 Alerts → demo Card（iframe）→ 拆解笔记 Tabs（参考/拆解/试做/结论）→ 右栏档案、tokens 预览、文件、来源链接、截图
+- **参考** `/references/`：Accordion 原文索引 + 原始 Markdown 下载
+- **Tokens** `/tokens/`：目录 + 每个 token 文件的分组 Table、色块、说明
+- **404**：SPA 内 NotFound 页；`public/404.html` 作为静态兜底
 
-## 给 owner 的评审要点
+## 组件
 
-1. **整体气质**：暖纸色 + 衬线标题 + 档案印章，是否达到「设计档案馆」而不是普通案例站？会不会过于文学化、不够工具化？
-2. **信息密度**：首页一条案例包含状态、日期、标题、摘要、5 个标签与缩略图。桌面是否过密？移动端条目是否需要默认折叠摘要？
-3. **状态语义**：Accepted 绿 / Rejected 红 / Experiment 赭，配合文字印章。是否需要更中性的颜色，避免「红=错误」的误读？
-4. **Demo 展示**：详情页用 390px 固定宽度的 iframe「阅片台」，桌面留白较大。是否接受，还是希望 demo 全宽/新窗口打开？
-5. **发布范围**：首版是否只发布 6 个案例，还是先把 Bento / Neumorphism / shadcn 三个未定稿方向留作内部参考、不公开？
+`src/components/ui/` 使用 shadcn 源码（Radix + CVA + Tailwind），不是外观仿制：
 
-## 实现备注
+- Button、Card、Badge、Input、Tabs、Table、Separator
+- Accordion、Alert、Breadcrumb、Sheet
 
-- 全部页面由 `scripts/build_site.py` 生成；`docs/assets/` 是源样式与脚本，构建时复制到 `site/assets/`。不要直接改 `site/`。
-- Markdown 渲染是受控子集（标题、段落、列表、表格、引用、代码、链接、粗斜体），不引入第三方库。
-- 站点无 cookie、无分析、无外部请求；demo 均为自包含文件。
+站点组件：`site-header`、`site-footer`、`entry-card`、`status-badge`、`scroll-to-top`。
+
+## 数据流
+
+`entries/`、`tokens/`、`references/` 是唯一内容源。`scripts/prepare_site.py`：
+
+1. 读取并排序 `entries/*/meta.json`，保留 notes 中的四段结构；
+2. 只复制 `meta.files` 声明的文件到 `public/media/entries/<slug>/`；
+3. 用标准库把 notes/references 的 Markdown 渲染为 HTML，生成 `src/data/vault.json`；
+4. 同时写出根 `index.json` 与 `public/index.json`，保持机器可读字段。
+
+`vite build` 将 `public/` 与打包后的 JS/CSS 输出到 `site/`；随后 `scripts/add_route_shells.py` 把 `site/index.html` 复制到 6 个案例、`references/`、`tokens/` 目录，确保 Workers Static Assets 直接按 URL 返回可渲染的壳，不依赖 `_redirects`。`_redirects`、`404.html`、`favicon.svg` 仍会保留。
+
+## 验证
+
+- `npm run build`：数据生成 + TypeScript + Vite
+- `python3 scripts/check_site.py`：检查路由壳与 `site/index.html` 一致、所有 HTML 本地链接、index.json 路径、复制后的 demo/截图/token/参考文件，以及 `_redirects` 与 404/favicon/robots
+- 浏览器烟测：1440 桌面与 390 移动，首页、筛选、6 个详情页、references、tokens；控制台无错误、网络无 404
+- 截图见 `docs/preview/`

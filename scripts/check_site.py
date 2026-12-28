@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Check local links and assets in the generated site. Standard library only."""
+"""Check local links and assets in the generated static site. Standard library only.
+
+The site is a React SPA deployed as Workers Static Assets. The build writes a
+copy of the app shell to every known public route so direct requests render
+without relying on SPA rewrites: `/entries/<slug>/`, `/references/`, `/tokens/`.
+This script validates those route shells, built HTML, the machine-readable
+index, copied media, and the optional Pages `_redirects` fallback.
+"""
 
 from __future__ import annotations
 
@@ -33,15 +40,45 @@ def resolve(page: Path, target: str) -> Path | None:
     path = unquote(parts.path)
     if not path:
         return None
-    candidate = (page.parent / path).resolve() if not path.startswith("/") else (SITE / path.lstrip("/")).resolve()
+    if path.startswith("/"):
+        candidate = (SITE / path.lstrip("/")).resolve()
+    else:
+        candidate = (page.parent / path).resolve()
     if candidate.is_dir():
         candidate = candidate / "index.html"
     return candidate
 
 
+def check_media(problems: list[str], data: dict) -> int:
+    checked = 0
+    for entry in data["entries"]:
+        for key in ("demoUrl", "screenshotUrl"):
+            url = entry.get(key)
+            if not url:
+                continue
+            checked += 1
+            if not (SITE / url.lstrip("/")).exists():
+                problems.append(f"vault.json: {entry['id']}.{key} -> missing {url}")
+        for item in entry.get("files", []):
+            checked += 1
+            if not (SITE / item["url"].lstrip("/")).exists():
+                problems.append(
+                    f"vault.json: {entry['id']} file -> missing {item['url']}"
+                )
+    for token in data["tokens"]:
+        checked += 1
+        if not (SITE / token["file"].lstrip("/")).exists():
+            problems.append(f"vault.json: token file missing {token['file']}")
+    for ref in data["references"]:
+        checked += 1
+        if not (SITE / ref["url"].lstrip("/")).exists():
+            problems.append(f"vault.json: reference file missing {ref['url']}")
+    return checked
+
+
 def main() -> int:
     if not SITE.exists():
-        print("site/ does not exist; run python3 scripts/build_site.py first")
+        print("site/ does not exist; run npm run build first")
         return 1
 
     problems: list[str] = []
@@ -63,12 +100,30 @@ def main() -> int:
             if not resolved.exists():
                 problems.append(f"{page.relative_to(ROOT)}: missing {target} ({tag})")
 
-    index = json.loads((SITE / "index.json").read_text(encoding="utf-8"))
+    site_index_path = SITE / "index.json"
+    if not site_index_path.exists():
+        problems.append("site/index.json is missing")
+        index: dict = {"entries": [], "tokens": [], "references": []}
+    else:
+        index = json.loads(site_index_path.read_text(encoding="utf-8"))
+
+    root_index = ROOT / "index.json"
+    if not root_index.exists():
+        problems.append("index.json is missing at the repository root")
+    elif site_index_path.exists() and root_index.read_bytes() != site_index_path.read_bytes():
+        problems.append("root index.json and site/index.json differ")
+
     for entry in index["entries"]:
-        for key in ("url", "demo", "screenshot"):
+        route = entry.get("url", "")
+        if not route.startswith(f"entries/{entry['id']}/"):
+            problems.append(f"index.json: {entry['id']}.url -> unexpected route {route!r}")
+        for key in ("demo", "screenshot"):
             value = entry.get(key)
             if value and not (SITE / value).exists():
                 problems.append(f"index.json: {entry['id']}.{key} -> missing {value}")
+        for item in entry.get("files", []):
+            if not (SITE / item["url"]).exists():
+                problems.append(f"index.json: {entry['id']} file missing {item['url']}")
     for token in index["tokens"]:
         if not (SITE / token["file"]).exists():
             problems.append(f"index.json: token file missing {token['file']}")
@@ -76,7 +131,42 @@ def main() -> int:
         if not (SITE / ref["file"]).exists():
             problems.append(f"index.json: reference file missing {ref['file']}")
 
-    print(f"Scanned {len(pages)} HTML pages, {checked} local links/assets, {len(index['entries'])} entries.")
+    vault_path = ROOT / "src" / "data" / "vault.json"
+    if vault_path.exists():
+        checked += check_media(problems, json.loads(vault_path.read_text(encoding="utf-8")))
+
+    redirects = SITE / "_redirects"
+    if not redirects.exists():
+        problems.append("site/_redirects is missing (optional Pages fallback)")
+    elif "/* /index.html 200" not in redirects.read_text(encoding="utf-8"):
+        problems.append("site/_redirects does not contain '/* /index.html 200'")
+
+    shell = SITE / "index.html"
+    shell_bytes = shell.read_bytes() if shell.exists() else b""
+    routes = [entry.get("url", "") for entry in index["entries"]] + [
+        "references/",
+        "tokens/",
+    ]
+    for route in routes:
+        normalized = str(route).strip("/")
+        if not normalized:
+            problems.append(f"index.json: empty route {route!r}")
+            continue
+        route_shell = SITE / normalized / "index.html"
+        if not route_shell.exists():
+            problems.append(f"missing route shell site/{normalized}/index.html")
+        elif route_shell.read_bytes() != shell_bytes:
+            problems.append(f"route shell site/{normalized}/index.html differs from site/index.html")
+
+    for required in ("404.html", "favicon.svg", "robots.txt"):
+        if not (SITE / required).exists():
+            problems.append(f"site/{required} is missing")
+
+    print(
+        f"Scanned {len(pages)} HTML pages, {checked} local links/assets, "
+        f"{len(routes)} public routes, {len(index['entries'])} entries, "
+        f"{len(index['tokens'])} token sets, {len(index['references'])} references."
+    )
     if problems:
         print(f"{len(problems)} problem(s):")
         for problem in problems:

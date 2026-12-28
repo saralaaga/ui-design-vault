@@ -1,127 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SpaceDesign 橘壳磁带按键试验 · UI Design Vault</title>
-<meta name="description" content="把 SpaceDesign「橘壳磁带口语跟读」的奶油键帽 + 橙色按下键移植到博朗选座页：时间模式、日期、区域筛选、确认栏与座位选中态。已推送分支，尚未合并，等待 owner 视觉确认。">
-<link rel="stylesheet" href="../../assets/site.css">
-</head>
-<body>
-<a class="skip" href="#main">跳到主要内容</a>
-<header class="masthead">
-  <div class="wrap masthead-inner">
-    <a class="brand" href="../../index.html" aria-label="UI Design Vault 首页">
-      <span class="brand-mark" aria-hidden="true">UDV</span>
-      <span class="brand-text">UI Design Vault<small>界面设计档案馆</small></span>
-    </a>
-    <nav class="nav" aria-label="主导航">
-      <a href="../../index.html">Index</a>
-      <a href="../../references/index.html">References</a>
-      <a href="../../tokens/index.html">Tokens</a>
-      <a href="../../index.html#about">About</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main" class="detail">
-  <div class="wrap">
-    <nav class="breadcrumb mono" aria-label="面包屑">
-      <a href="../../index.html">Index</a><span aria-hidden="true">/</span><span>space-keycaps</span>
-    </nav>
-
-    <header class="detail-head">
-      <div class="detail-title">
-        <div class="entry-top"><span class="stamp stamp-experiment">Experiment</span><span class="mono entry-date">2026-12-28</span></div>
-        <h1>SpaceDesign 橘壳磁带按键试验</h1>
-        <p class="detail-sub">Orange-shell cassette keycaps on the seat page</p>
-        <p class="detail-summary">把 SpaceDesign「橘壳磁带口语跟读」的奶油键帽 + 橙色按下键移植到博朗选座页：时间模式、日期、区域筛选、确认栏与座位选中态。已推送分支，尚未合并，等待 owner 视觉确认。</p>
-        <div class="tag-row"><span class="tag">键帽</span><span class="tag">磁带</span><span class="tag">材质</span><span class="tag">选座页</span><span class="tag">待确认</span></div>
-      </div>
-      <div class="stamp-large stamp-large-experiment" aria-hidden="true">Experiment</div>
-    </header>
-
-    <div class="verdict verdict-experiment"><p class="mono label">Verdict</p><p>experiment / try：方向成立，待 owner 确认是否保留在选座页。</p></div><div class="gap"><p class="mono label">Pending</p><p>owner 视觉确认；确认前不要合并到 main。</p></div>
-
-    
-    <section class="demo-section" aria-labelledby="demo-title">
-      <div class="section-head compact">
-        <h2 id="demo-title" class="section-title">Live demo <span class="mono">/ 试做</span></h2>
-        <a class="text-link" href="../../media/entries/space-keycaps/demo.html" target="_blank" rel="noopener">打开原始 demo ↗</a>
-      </div>
-      <div class="viewer">
-        <div class="viewer-bar">
-          <span class="mono">375 × 812 · self-contained</span>
-          <span class="mono">scroll inside ↕</span>
-        </div>
-        <div class="viewer-stage">
-          <iframe src="../../media/entries/space-keycaps/demo.html" title="SpaceDesign 橘壳磁带按键试验 可运行 demo" loading="lazy"></iframe>
-        </div>
-        <p class="viewer-note">demo 为 375px 小程序界面，在框内滚动；无外部字体、CDN 或网络请求。</p>
-      </div>
-    </section>
-
-    <div class="detail-body">
-      <article class="notes">
-        <h2>参考</h2>
-<ul>
-<li>SpaceDesign「橘壳磁带口语跟读」页面：一台橘色塑料外壳的磁带机，奶油色键帽、橙色按下键、磁带窗、手写体与刻度尺。视觉记忆点是「真实塑料件的厚度」，而不是拟物渐变本身。</li>
-<li>参考页由 owner 以 HTML/CSS 片段提供（无公开 URL），核心 tokens：<code>--bg #F3EAD8</code>、<code>--card #FCF6E9</code>、<code>--org #EB6420</code>、<code>--must #E2A430</code>、<code>--navy #2C4A63</code>、<code>--mint #97DABD</code>，磁带壳 <code>#3A231A</code>，数字用 Futura/Avenir Next，手写用 HanziPen SC。</li>
-<li>移植目标：StudyRoom 博朗风的选座页，而不是另起一套视觉。</li>
-</ul>
-<h2>拆解</h2>
-<ul>
-<li><strong>键帽本体</strong>：奶油色垂直渐变 <code>#FFFBF0 → #EFE3CB → #E3D4B7</code>，内高光 <code>inset 0 1.5px 0 #FFFFFF</code>，下沿内阴影 <code>inset 0 -1px 0 rgba(33,28,24,.18)</code>。</li>
-<li><strong>厚度</strong>：两层实体侧壁 <code>0 7px 0 #BFAE8E</code> + <code>0 8px 0 #7D6E55</code>，再叠 <code>0 14px 10px rgba(33,28,24,.20)</code> 的桌面粉尘影；不是单一投影。</li>
-<li><strong>按下态</strong>：<code>translateY(5px)</code>，侧壁收为 2–3px，改用 <code>inset 0 4px 7px rgba(33,28,24,.24)</code> 的凹陷阴影；160ms <code>cubic-bezier(.3,1.7,.5,1)</code> 回弹。</li>
-<li><strong>选中态</strong>：橙色键面 <code>#F8793A → #EB6420 → #D9540F</code>，文字仍用深墨 <code>#211C18</code> 保证对比度，按下位移保持 5px，与未选中键形成「一按到底」的互锁关系。</li>
-<li><strong>布局</strong>：2 列等宽 <code>grid</code>，8px 间隙，键高约 38px，圆角 8px；放弃原博朗互锁键组的灰色轨道容器，让键帽直接浮在面板上。</li>
-<li><strong>移植范围</strong>：按天/按小时切换、今天/明天、区域筛选、确认按钮、座位选中态。其余页面不动。</li>
-</ul>
-<h2>试做</h2>
-<p>分支 <code>feat/seat-page-space-keys-demo</code>（commit <code>ddcd675</code>，已 push，未合并），改动集中在 <code>docs/design/customer-braun-demo.html</code> 的 <code>.interlock-bank</code> / <code>.interlock-key</code>，共 +205 / −59 行。实现上保留原有 DOM 与 JS 状态机，只替换键帽的材质与按压反馈，因此业务交互零改动。截图取自真实浏览器渲染的选座页，橙色「按天预约」「今天」「全部区域」为按下态。</p>
-<h2>结论</h2>
-<p><strong>experiment / try，待 owner 确认。</strong> 成功之处是材质可信：双层侧壁与 5px 下陷让按键有明确重量，橙色只出现在当前选择上，和博朗橙同源。风险是键帽变大后选座页首屏更拥挤，且奶油黄与博朗暖灰面板的色温差偏大；若要保留，建议只用于「模式切换 + 日期 + 区域」这类互斥选择，不扩散到座位格。不要照搬参考页的手写体与磁带装饰——它们属于另一个产品语境。</p>
-      </article>
-      <aside class="detail-aside" aria-label="案例元数据">
-        <section class="side-block">
-          <h2 class="side-title mono">Record</h2>
-          <dl class="facts"><div class="ledger-row"><dt>Status</dt><dd><span class="stamp stamp-experiment">Experiment</span> <span class="muted">探索中 / 未定稿</span></dd></div><div class="ledger-row"><dt>Date</dt><dd><span class="mono">2026-12-28</span></dd></div><div class="ledger-row"><dt>Source</dt><dd><a href="https://github.com/saralaaga/StudyRoom" rel="noopener noreferrer" target="_blank">saralaaga/StudyRoom</a></dd></div><div class="ledger-row"><dt>Branch</dt><dd><code>feat/seat-page-space-keys-demo</code></dd></div><div class="ledger-row"><dt>Commit</dt><dd><code>ddcd675</code></dd></div></dl>
-        </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Tokens</h2>
-        <p class="side-copy">SpaceDesign Cassette Keycaps</p>
-        <p><a class="text-link" href="../../tokens/index.html#space-keycaps">查看 token 组 ↗</a></p>
-      </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Files</h2>
-        <ul class="file-list"><li><a href="../../media/entries/space-keycaps/demo.html" target="_blank" rel="noopener">选座页键帽试验 Demo</a><span class="mono file-path">demo.html</span></li><li><a href="../../media/entries/space-keycaps/screenshot.png" target="_blank" rel="noopener">选座页渲染截图（按下态可见）</a><span class="mono file-path">screenshot.png</span></li></ul>
-      </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Links</h2>
-        <ul class="link-list"><li><a href="https://github.com/saralaaga/StudyRoom/tree/feat/seat-page-space-keys-demo" target="_blank" rel="noopener noreferrer">https://github.com/saralaaga/StudyRoom/tree/feat/seat-page-space-keys-demo</a></li></ul>
-      </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Screenshot</h2>
-        <a class="side-shot" href="../../media/entries/space-keycaps/screenshot.png" target="_blank" rel="noopener">
-          <img src="../../media/entries/space-keycaps/screenshot.png" alt="SpaceDesign 橘壳磁带按键试验 界面截图" loading="lazy">
-        </a>
-      </section>
-      </aside>
-    </div>
-  </div>
-</main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <p>UI Design Vault · 公开设计资产库 · 内容来自 <a href="https://github.com/saralaaga/StudyRoom" rel="noopener noreferrer" target="_blank">StudyRoom</a> 的已归档设计实践。</p>
-    <p class="mono">Build 2026-12-28 · static · no CDN · no tracking</p>
-  </div>
-</footer>
-<script src="../../assets/site.js" defer></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="UI Design Vault：公开的前端界面设计资产库。每个案例保留参考、拆解、可运行 demo、设计 tokens 与接受/拒绝结论。"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UI Design Vault · 界面设计资产库" />
+    <meta
+      property="og:description"
+      content="参考 → 拆解 → 试做 → 结论。公开的界面设计资产库，含可运行 demo 与 design tokens。"
+    />
+    <title>UI Design Vault · 界面设计资产库</title>
+    <script type="module" crossorigin src="/assets/index-CicMxNM_.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-CJw9eFn-.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CeOK2RSm.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

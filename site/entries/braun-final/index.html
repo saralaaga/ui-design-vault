@@ -1,127 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>博朗拟物风 · 定稿 · UI Design Vault</title>
-<meta name="description" content="暖灰机身、实体键帽与唯一博朗橙构成的顾客端视觉系统。经过多轮实体阴影与互锁按键打磨，最终合入 StudyRoom main，作为顾客端长期方向。">
-<link rel="stylesheet" href="../../assets/site.css">
-</head>
-<body>
-<a class="skip" href="#main">跳到主要内容</a>
-<header class="masthead">
-  <div class="wrap masthead-inner">
-    <a class="brand" href="../../index.html" aria-label="UI Design Vault 首页">
-      <span class="brand-mark" aria-hidden="true">UDV</span>
-      <span class="brand-text">UI Design Vault<small>界面设计档案馆</small></span>
-    </a>
-    <nav class="nav" aria-label="主导航">
-      <a href="../../index.html">Index</a>
-      <a href="../../references/index.html">References</a>
-      <a href="../../tokens/index.html">Tokens</a>
-      <a href="../../index.html#about">About</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main" class="detail">
-  <div class="wrap">
-    <nav class="breadcrumb mono" aria-label="面包屑">
-      <a href="../../index.html">Index</a><span aria-hidden="true">/</span><span>braun-final</span>
-    </nav>
-
-    <header class="detail-head">
-      <div class="detail-title">
-        <div class="entry-top"><span class="stamp stamp-accepted">Accepted</span><span class="mono entry-date">2026-12-27</span></div>
-        <h1>博朗拟物风 · 定稿</h1>
-        <p class="detail-sub">Braun Functionalism / Dieter Rams</p>
-        <p class="detail-summary">暖灰机身、实体键帽与唯一博朗橙构成的顾客端视觉系统。经过多轮实体阴影与互锁按键打磨，最终合入 StudyRoom main，作为顾客端长期方向。</p>
-        <div class="tag-row"><span class="tag">拟物</span><span class="tag">工业设计</span><span class="tag">Bento</span><span class="tag">移动端</span><span class="tag">定稿</span></div>
-      </div>
-      <div class="stamp-large stamp-large-accepted" aria-hidden="true">Accepted</div>
-    </header>
-
-    <div class="verdict verdict-accepted"><p class="mono label">Verdict</p><p>采用（accepted / final）：顾客端视觉与交互基线，继续在 main 上迭代。</p></div>
-
-    
-    <section class="demo-section" aria-labelledby="demo-title">
-      <div class="section-head compact">
-        <h2 id="demo-title" class="section-title">Live demo <span class="mono">/ 试做</span></h2>
-        <a class="text-link" href="../../media/entries/braun-final/demo.html" target="_blank" rel="noopener">打开原始 demo ↗</a>
-      </div>
-      <div class="viewer">
-        <div class="viewer-bar">
-          <span class="mono">375 × 812 · self-contained</span>
-          <span class="mono">scroll inside ↕</span>
-        </div>
-        <div class="viewer-stage">
-          <iframe src="../../media/entries/braun-final/demo.html" title="博朗拟物风 · 定稿 可运行 demo" loading="lazy"></iframe>
-        </div>
-        <p class="viewer-note">demo 为 375px 小程序界面，在框内滚动；无外部字体、CDN 或网络请求。</p>
-      </div>
-    </section>
-
-    <div class="detail-body">
-      <article class="notes">
-        <h2>参考</h2>
-<ul>
-<li>Dieter Rams 的「Less, but better」与 Braun 硬件语言：收音机、计算器、吹风机的哑光机身、嵌缝、实体按键、单一强调色。公开参考：<a href="https://www.vitsoe.com/us/about/good-design" rel="noopener noreferrer" target="_blank">Vitsœ · Dieter Rams</a>、<a href="https://www.braun.com/en-us/design" rel="noopener noreferrer" target="_blank">Braun Design</a>。</li>
-<li>StudyRoom <code>docs/design/ui-design.md</code> 的暖米色画布 / 深墨 / 珊瑚体系，以及 PR #31、#32、#34、#43 的评审记录。</li>
-<li>业务场景：24 小时无人自习室的顾客端小程序，需要「安静、可信、像一台实体设备」的感受，而不是营销官网。</li>
-</ul>
-<h2>拆解</h2>
-<ul>
-<li><strong>层级</strong>：机身 <code>--chassis #D8D3C8</code> → 面板 <code>--panel #E6E2D8</code> → 卡面 <code>--surface #EFECE5</code> → 凹槽 <code>--recessed #CBC5B9</code>，由外到内逐层变亮或变暗，用 1px 嵌缝 <code>--line #C7C2B6</code> 分隔。</li>
-<li><strong>颜色</strong>：唯一强调色博朗橙 <code>#F26522</code>，只用于主行动、当前选中和实时 LED；同一屏实心橙不超过两处。文字用 <code>--ink #1A1A19</code> / <code>--ink-secondary #5C5B57</code>。</li>
-<li><strong>材质与阴影</strong>：键帽 = 顶部高光倒角 + 底部 3–7px 暖灰实体侧壁（<code>0 4px 0 #B0A99B</code>）+ 外部柔和漫射影；按下时 <code>translateY(2.5–3px)</code> 并收紧侧壁，形成真实下陷。面板本身不加柔光。</li>
-<li><strong>排版</strong>：展示字体 <code>DIN Alternate / Rockwell / American Typewriter</code> 回退到 Georgia 与宋体，正文用系统无衬线；金额与倒计时统一 <code>tabular-nums</code>。</li>
-<li><strong>结构</strong>：375px 基准的 2 列 Bento，编号（01/02/03）+ 标题 + 操作三段式；卡片圆角 8px，键帽 6px，间距 10px，动效 160/240/320ms，缓动 <code>cubic-bezier(.22,1,.36,1)</code>。</li>
-<li><strong>可复用 tokens</strong>：机身/面板/凹槽四级灰、唯一橙、实体投影壁、键帽位移与时长。已整理为 <code>tokens/braun.json</code>。</li>
-</ul>
-<h2>试做</h2>
-<p>从 2026-12-26 的 <code>cad2ebe</code> 首版开始，连续迭代：<code>2f035f7</code> 实体按键与复古字体、<code>279a2d2</code> 硬件倒角与点阵格栅、<code>1ac0289</code> 影棚光与凹陷阴影、<code>8a41a04</code> 文章/政策子页与卡包归并。最终产物是约 200KB 的自包含 HTML（内联 CSS/JS、内联 SVG、零外部字体与 CDN），含顾客端 4 个 Tab 与员工模式。PR #31 合入 Bento 首页，PR #32 合入键帽与互锁键组，PR #34、#43 补齐文章页与 M3-5 状态机。</p>
-<h2>结论</h2>
-<p><strong>accepted / final。</strong> 它在「安静、可信、有实体感」这个目标上最完整：材质与交互同源，橙色有明确语义，Bento 能承载不同优先级的信息。适合复用到需要触感与信任感的预约/零售/硬件控制界面。不要照搬的部分：实体阴影在密集表格与后台里会显得笨重；原版 <code>--ink-tertiary #8C8A84</code> 对比度仅 2.9:1，不应继续用于小字号（该问题在 Haiku 规范里有修正建议，但规范版整体被拒，见 <code>haiku-ui-spec</code>）。</p>
-      </article>
-      <aside class="detail-aside" aria-label="案例元数据">
-        <section class="side-block">
-          <h2 class="side-title mono">Record</h2>
-          <dl class="facts"><div class="ledger-row"><dt>Status</dt><dd><span class="stamp stamp-accepted">Accepted</span> <span class="muted">已采用</span></dd></div><div class="ledger-row"><dt>Date</dt><dd><span class="mono">2026-12-27</span></dd></div><div class="ledger-row"><dt>Source</dt><dd><a href="https://github.com/saralaaga/StudyRoom" rel="noopener noreferrer" target="_blank">saralaaga/StudyRoom</a></dd></div><div class="ledger-row"><dt>Branch</dt><dd><code>main</code></dd></div><div class="ledger-row"><dt>PR</dt><dd><a href="https://github.com/saralaaga/StudyRoom/pull/31" rel="noopener noreferrer" target="_blank">#31</a>, <a href="https://github.com/saralaaga/StudyRoom/pull/32" rel="noopener noreferrer" target="_blank">#32</a>, <a href="https://github.com/saralaaga/StudyRoom/pull/34" rel="noopener noreferrer" target="_blank">#34</a>, <a href="https://github.com/saralaaga/StudyRoom/pull/43" rel="noopener noreferrer" target="_blank">#43</a></dd></div></dl>
-        </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Tokens</h2>
-        <p class="side-copy">Braun Functionalism</p>
-        <p><a class="text-link" href="../../tokens/index.html#braun">查看 token 组 ↗</a></p>
-      </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Files</h2>
-        <ul class="file-list"><li><a href="../../media/entries/braun-final/demo.html" target="_blank" rel="noopener">可运行 Demo（自包含单文件）</a><span class="mono file-path">demo.html</span></li><li><a href="../../media/entries/braun-final/screenshot.png" target="_blank" rel="noopener">首页渲染截图（390 × 844 @2x）</a><span class="mono file-path">screenshot.png</span></li></ul>
-      </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Links</h2>
-        <ul class="link-list"><li><a href="https://github.com/saralaaga/StudyRoom/blob/main/docs/design/customer-braun-demo.html" target="_blank" rel="noopener noreferrer">https://github.com/saralaaga/StudyRoom/blob/main/docs/design/customer-braun-demo.html</a></li><li><a href="https://github.com/saralaaga/StudyRoom/blob/main/docs/design/ui-design.md" target="_blank" rel="noopener noreferrer">https://github.com/saralaaga/StudyRoom/blob/main/docs/design/ui-design.md</a></li><li><a href="https://www.vitsoe.com/us/about/good-design" target="_blank" rel="noopener noreferrer">https://www.vitsoe.com/us/about/good-design</a></li><li><a href="https://www.braun.com/en-us/design" target="_blank" rel="noopener noreferrer">https://www.braun.com/en-us/design</a></li></ul>
-      </section>
-        
-      <section class="side-block">
-        <h2 class="side-title mono">Screenshot</h2>
-        <a class="side-shot" href="../../media/entries/braun-final/screenshot.png" target="_blank" rel="noopener">
-          <img src="../../media/entries/braun-final/screenshot.png" alt="博朗拟物风 · 定稿 界面截图" loading="lazy">
-        </a>
-      </section>
-      </aside>
-    </div>
-  </div>
-</main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <p>UI Design Vault · 公开设计资产库 · 内容来自 <a href="https://github.com/saralaaga/StudyRoom" rel="noopener noreferrer" target="_blank">StudyRoom</a> 的已归档设计实践。</p>
-    <p class="mono">Build 2026-12-28 · static · no CDN · no tracking</p>
-  </div>
-</footer>
-<script src="../../assets/site.js" defer></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="UI Design Vault：公开的前端界面设计资产库。每个案例保留参考、拆解、可运行 demo、设计 tokens 与接受/拒绝结论。"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UI Design Vault · 界面设计资产库" />
+    <meta
+      property="og:description"
+      content="参考 → 拆解 → 试做 → 结论。公开的界面设计资产库，含可运行 demo 与 design tokens。"
+    />
+    <title>UI Design Vault · 界面设计资产库</title>
+    <script type="module" crossorigin src="/assets/index-CicMxNM_.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-CJw9eFn-.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CeOK2RSm.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>
