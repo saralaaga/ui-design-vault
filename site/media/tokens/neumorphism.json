@@ -1,0 +1,40 @@
+{
+  "name": "Neumorphism Dual Shadow",
+  "slug": "neumorphism",
+  "description": "同底色、双方向阴影的新拟态参数。可复用为实体控制面板，但需自行解决边界与对比度。",
+  "source": "saralaaga/StudyRoom · docs/design/customer-neumorphism-demo.html (PR #30)",
+  "tokens": {
+    "color": {
+      "bg": "#e0e0e0",
+      "page": "#d8d8d8",
+      "shadow-dark": "#bebebe",
+      "shadow-light": "#ffffff",
+      "ink": "#2d3139",
+      "ink-secondary": "#5a616e",
+      "ink-muted": "#7f8794",
+      "amber": "#d97706",
+      "emerald": "#059669",
+      "danger": "#dc2626"
+    },
+    "shadow": {
+      "raised": "6px 6px 12px #bebebe, -6px -6px 12px #ffffff",
+      "raised-sm": "4px 4px 8px #bebebe, -4px -4px 8px #ffffff",
+      "inset": "inset 6px 6px 12px #bebebe, inset -6px -6px 12px #ffffff",
+      "dark-bg": "#2b2e33",
+      "dark-shadow-dark": "#1d1f23",
+      "distance": "6px",
+      "blur": "12px"
+    },
+    "shape": {
+      "radius-lg": "20px",
+      "radius-md": "14px",
+      "radius-sm": "10px",
+      "radius-pill": "999px"
+    }
+  },
+  "notes": [
+    "低对比会让可点边界模糊，正文与控件不要只靠阴影区分。",
+    "长列表里重复投影会显脏；适合单屏控制面板，不适合整站。",
+    "PR #30 关闭未合并；owner 的具体否决原话待补。"
+  ]
+}

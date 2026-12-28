@@ -1,0 +1,46 @@
+{
+  "name": "Haiku UI Spec · Accessibility Fixes",
+  "slug": "haiku-spec",
+  "description": "被拒的 Haiku 规范版中可单独复用的对比度、字号与热区修正。整版不采用，但这些数值有直接价值。",
+  "source": "saralaaga/StudyRoom · docs/design/customer-braun-ui-spec.md (PR #44 CLOSED)",
+  "tokens": {
+    "color-fixes": {
+      "ink-tertiary": "#6A6862 (was #8C8A84, 2.9:1 → 4.6:1)",
+      "orange-text": "#B4400A (4.8:1 on #EFECE5)",
+      "orange-button-ink": "#1A1A19 (5.5:1 on #F26522)",
+      "success-ink": "#15803D",
+      "staff-muted": "#5B5B63 (was #71717A)"
+    },
+    "type-scale": {
+      "body-min": "12px",
+      "body-recommended": "13px",
+      "legal-body": "15px",
+      "caption-min": "12px",
+      "code-tag": "11px",
+      "promo-badge": "11px"
+    },
+    "interaction": {
+      "touch-target": "44px",
+      "input-height": "44px",
+      "focus-ring": "2px solid #B4400A",
+      "sheet-close-target": "44px",
+      "checkout-bottom-padding": "88px + env(safe-area-inset-bottom)"
+    },
+    "motion": {
+      "durations": ["95ms", "160ms", "185ms", "240ms", "320ms"],
+      "easings": ["ease-hardware", "spring"],
+      "reduced-motion": "关闭自动轮播、LED 呼吸与位移动画"
+    },
+    "elevation": {
+      "E0": "none",
+      "E1": "0 1px 2px rgba(26,26,25,.06)",
+      "E2": "0 4px 10px rgba(26,26,25,.10)",
+      "E3": "0 12px 28px rgba(26,26,25,.14)",
+      "E2-pressed": "inset 0 2px 5px rgba(26,26,25,.22)"
+    }
+  },
+  "notes": [
+    "整版规范被 owner 拒绝，不应据此重做页面；只吸收对比度、热区与 reduced-motion 条目。",
+    "橙色 #F26522 不能作为正文/链接文字，只能作为面或图形。"
+  ]
+}

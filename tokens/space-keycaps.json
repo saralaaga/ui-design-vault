@@ -1,0 +1,40 @@
+{
+  "name": "SpaceDesign Cassette Keycaps",
+  "slug": "space-keycaps",
+  "description": "奶油塑料键帽 + 橙色按下键，双层实体侧壁营造磁带机式的按压重量。适合互斥选择（模式、日期、筛选）与小面积主操作。",
+  "source": "SpaceDesign 参考页（owner 提供 HTML 片段，无公开 URL）+ StudyRoom feat/seat-page-space-keys-demo",
+  "tokens": {
+    "color": {
+      "paper": "#F3EAD8",
+      "card": "#FCF6E9",
+      "ink": "#211C18",
+      "orange": "#EB6420",
+      "orange-pressed": "#D9540F",
+      "mustard": "#E2A430",
+      "navy": "#2C4A63",
+      "mint": "#97DABD",
+      "tape-shell": "#3A231A"
+    },
+    "keycap": {
+      "face": "linear-gradient(180deg, #FFFBF0 0%, #EFE3CB 78%, #E3D4B7 100%)",
+      "face-active": "linear-gradient(180deg, #F8793A 0%, #EB6420 70%, #D9540F 100%)",
+      "highlight": "inset 0 1.5px 0 #FFFFFF",
+      "inner-lip": "inset 0 -1px 0 rgba(33,28,24,.18)",
+      "wall-1": "0 7px 0 #BFAE8E",
+      "wall-2": "0 8px 0 #7D6E55",
+      "ambient": "0 14px 10px rgba(33,28,24,.20)",
+      "pressed": "translateY(5px) + inset 0 4px 7px rgba(33,28,24,.24)",
+      "radius": "8px",
+      "easing": "160ms cubic-bezier(.3,1.7,.5,1)"
+    },
+    "type": {
+      "numeric": "Futura, Avenir Next, Trebuchet MS, PingFang SC, sans-serif",
+      "hand": "HanziPen SC, Hannotate SC, Klee, Kaiti SC, cursive"
+    }
+  },
+  "notes": [
+    "橙色键面配 #211C18 深墨文字，避免白字在 #EB6420 上对比不足。",
+    "只建议用于互斥选择；不要扩散到座位格或大面积卡片。",
+    "手写体与磁带装饰属于参考页的产品语境，不要照搬。"
+  ]
+}
