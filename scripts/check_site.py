@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Check local links and assets in the generated static site. Standard library only.
 
-The site is a React SPA: site/index.html is the only HTML entry point, and
-site/_redirects provides the history fallback for /entries/<slug>/ etc. This
-script therefore validates the built HTML, the machine-readable index, the
-copied media, and the SPA routing contract.
+The site is a React SPA deployed as Workers Static Assets. The build writes a
+copy of the app shell to every known public route so direct requests render
+without relying on SPA rewrites: `/entries/<slug>/`, `/references/`, `/tokens/`.
+This script validates those route shells, built HTML, the machine-readable
+index, copied media, and the optional Pages `_redirects` fallback.
 """
 
 from __future__ import annotations
@@ -136,9 +137,26 @@ def main() -> int:
 
     redirects = SITE / "_redirects"
     if not redirects.exists():
-        problems.append("site/_redirects is missing (SPA history fallback)")
+        problems.append("site/_redirects is missing (optional Pages fallback)")
     elif "/* /index.html 200" not in redirects.read_text(encoding="utf-8"):
         problems.append("site/_redirects does not contain '/* /index.html 200'")
+
+    shell = SITE / "index.html"
+    shell_bytes = shell.read_bytes() if shell.exists() else b""
+    routes = [entry.get("url", "") for entry in index["entries"]] + [
+        "references/",
+        "tokens/",
+    ]
+    for route in routes:
+        normalized = str(route).strip("/")
+        if not normalized:
+            problems.append(f"index.json: empty route {route!r}")
+            continue
+        route_shell = SITE / normalized / "index.html"
+        if not route_shell.exists():
+            problems.append(f"missing route shell site/{normalized}/index.html")
+        elif route_shell.read_bytes() != shell_bytes:
+            problems.append(f"route shell site/{normalized}/index.html differs from site/index.html")
 
     for required in ("404.html", "favicon.svg", "robots.txt"):
         if not (SITE / required).exists():
@@ -146,8 +164,8 @@ def main() -> int:
 
     print(
         f"Scanned {len(pages)} HTML pages, {checked} local links/assets, "
-        f"{len(index['entries'])} entries, {len(index['tokens'])} token sets, "
-        f"{len(index['references'])} references."
+        f"{len(routes)} public routes, {len(index['entries'])} entries, "
+        f"{len(index['tokens'])} token sets, {len(index['references'])} references."
     )
     if problems:
         print(f"{len(problems)} problem(s):")

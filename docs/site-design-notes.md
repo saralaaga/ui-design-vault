@@ -15,7 +15,7 @@
 - **详情** `/entries/<slug>/`：Breadcrumb → 状态 Badge + 日期 → 标题/摘要/标签 → 结论/拒绝原因/证据缺口 Alerts → demo Card（iframe）→ 拆解笔记 Tabs（参考/拆解/试做/结论）→ 右栏档案、tokens 预览、文件、来源链接、截图
 - **参考** `/references/`：Accordion 原文索引 + 原始 Markdown 下载
 - **Tokens** `/tokens/`：目录 + 每个 token 文件的分组 Table、色块、说明
-- **404**：SPA 内 NotFound 页；`public/404.html` 作为无回退平台的兜底
+- **404**：SPA 内 NotFound 页；`public/404.html` 作为静态兜底
 
 ## 组件
 
@@ -35,11 +35,11 @@
 3. 用标准库把 notes/references 的 Markdown 渲染为 HTML，生成 `src/data/vault.json`；
 4. 同时写出根 `index.json` 与 `public/index.json`，保持机器可读字段。
 
-`vite build` 将 `public/` 与打包后的 JS/CSS 输出到 `site/`，并保留 `_redirects`、`404.html`、`favicon.svg`。
+`vite build` 将 `public/` 与打包后的 JS/CSS 输出到 `site/`；随后 `scripts/add_route_shells.py` 把 `site/index.html` 复制到 6 个案例、`references/`、`tokens/` 目录，确保 Workers Static Assets 直接按 URL 返回可渲染的壳，不依赖 `_redirects`。`_redirects`、`404.html`、`favicon.svg` 仍会保留。
 
 ## 验证
 
 - `npm run build`：数据生成 + TypeScript + Vite
-- `python3 scripts/check_site.py`：检查所有 HTML 本地链接、index.json 路径、复制后的 demo/截图/token/参考文件，以及 `_redirects` 与 404/favicon/robots
+- `python3 scripts/check_site.py`：检查路由壳与 `site/index.html` 一致、所有 HTML 本地链接、index.json 路径、复制后的 demo/截图/token/参考文件，以及 `_redirects` 与 404/favicon/robots
 - 浏览器烟测：1440 桌面与 390 移动，首页、筛选、6 个详情页、references、tokens；控制台无错误、网络无 404
 - 截图见 `docs/preview/`

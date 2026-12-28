@@ -4,7 +4,7 @@
 
 - 站点：静态、纯公开、无登录、无追踪，运行时不请求外部 CDN / 字体 / 网络
 - 技术栈：React 19 + TypeScript + Vite + Tailwind CSS v4 + shadcn/ui（New York / Zinc）
-- 发布输出：`site/`（Cloudflare Pages 静态目录）
+- 发布输出：`site/`（Cloudflare Workers Static Assets）
 - 机器可读数据：根目录 `index.json` 与 `site/index.json`
 
 ## 目录结构
@@ -20,7 +20,8 @@ references/          # 来源规范、时间线、参考页摘要
 tokens/              # 跨案例可复用的 design tokens（JSON + 说明）
 scripts/
   prepare_site.py    # 生成 src/data/vault.json、public/media、index.json
-  check_site.py      # 检查构建产物中的本地链接/资源/SPA 回退
+  add_route_shells.py # 为每个公开路由复制 index.html 壳
+  check_site.py      # 检查路由壳、构建产物中的本地链接/资源
   build_site.py      # 兼容入口，等价于 npm run build
 src/
   components/ui/     # shadcn/ui 组件（New York 风格）
@@ -41,9 +42,20 @@ docs/
 
 ```bash
 npm ci
-npm run build          # 生成数据 → tsc 类型检查 → vite build 到 site/
+npm run build          # 生成数据 → tsc → vite build → 路由 HTML 壳
 python3 scripts/check_site.py
 ```
+
+构建完成后会为每个已知公开路由写出静态壳：
+
+```text
+site/index.html
+site/entries/<slug>/index.html   # 6 个案例
+site/references/index.html
+site/tokens/index.html
+```
+
+这些文件是 `site/index.html` 的副本，保持 `/assets/...` 绝对引用；部署平台无需 SPA rewrite 也能让直接访问正常渲染。
 
 开发预览：
 
@@ -52,28 +64,31 @@ npm run dev            # 自动生成数据并启动 Vite
 npm run preview        # 预览 site/ 构建产物（含 SPA fallback）
 ```
 
-`npm run build` 会先运行 `scripts/prepare_site.py`：只复制 `meta.json` 的 `files` 中声明的文件到 `public/media/`，同时生成 `src/data/vault.json`、根 `index.json` 与 `site/index.json`。`public/media/`、`src/data/vault.json`、`node_modules/` 均为生成物，不提交。
+`npm run build` 会先运行 `scripts/prepare_site.py`：只复制 `meta.json` 的 `files` 中声明的文件到 `public/media/`，同时生成 `src/data/vault.json`、根 `index.json` 与 `site/index.json`。`vite build` 之后由 `scripts/add_route_shells.py` 为所有公开路由写壳。`public/media/`、`src/data/vault.json`、`node_modules/` 均为生成物，不提交。
 
 ## 路由
 
-站点是 SPA，`public/_redirects` 提供 history fallback：
+站点是 SPA，但每个公开路由都有独立静态壳，不依赖 history fallback：
 
-```
-/* /index.html 200
+```text
+/                       site/index.html
+/entries/<slug>/        site/entries/<slug>/index.html
+/references/            site/references/index.html
+/tokens/                site/tokens/index.html
 ```
 
-可用地址：
+`public/_redirects` 仍保留 `/* /index.html 200`，作为兼容 Pages 类平台的额外回退，但不是唯一回退。可用地址：
 
 - `/` 案例索引（支持 `?status=`、`?tag=`、`?q=` 筛选）
 - `/entries/<slug>/` 案例详情（demo iframe + 拆解笔记 + tokens/来源/截图）
 - `/references/` 参考档案
 - `/tokens/` design tokens 汇总
 
-详情页直接刷新由 `_redirects` 回退到 `index.html`；Cloudflare Pages 会优先返回真实静态文件（demo、图片、JSON）。
+详情页直接刷新或直接输入 URL 时，静态托管返回对应目录的 `index.html`，React Router 再按路径渲染。
 
 ## 发布
 
-- 平台：Cloudflare Pages
+- 平台：Cloudflare Workers Static Assets（建站引擎执行 `npx wrangler deploy site --name ui-design-vault`）
 - 输出目录：`site/`
 - 构建命令：`npm run build`（或留空使用仓库内已提交的 `site/`）
 - 自定义域：`ui.qian-qu.com`（部署由建站引擎执行，本仓库不含凭据）

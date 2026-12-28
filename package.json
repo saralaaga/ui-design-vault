@@ -8,7 +8,7 @@
     "predev": "npm run prepare:data",
     "dev": "vite",
     "prebuild": "npm run prepare:data",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && python3 scripts/add_route_shells.py",
     "preview": "vite preview"
   },
   "dependencies": {
