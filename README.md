@@ -28,7 +28,7 @@ src/
   components/        # 站点级组件
   pages/             # 首页、详情、references、tokens、404
   data/vault.json    # 生成文件，不提交
-public/              # favicon、404、_redirects、robots；media 为生成目录
+public/              # favicon、404、robots；media 为生成目录
 site/                # 构建产物（提交进仓库，发布目录）
 index.json           # 机器可读索引（构建生成）
 docs/
@@ -61,14 +61,14 @@ site/tokens/index.html
 
 ```bash
 npm run dev            # 自动生成数据并启动 Vite
-npm run preview        # 预览 site/ 构建产物（含 SPA fallback）
+npm run preview        # 本地预览 site/ 构建产物
 ```
 
 `npm run build` 会先运行 `scripts/prepare_site.py`：只复制 `meta.json` 的 `files` 中声明的文件到 `public/media/`，同时生成 `src/data/vault.json`、根 `index.json` 与 `site/index.json`。`vite build` 之后由 `scripts/add_route_shells.py` 为所有公开路由写壳。`public/media/`、`src/data/vault.json`、`node_modules/` 均为生成物，不提交。
 
 ## 路由
 
-站点是 SPA，但每个公开路由都有独立静态壳，不依赖 history fallback：
+站点是 SPA，但每个公开路由都有独立静态壳，不依赖平台 rewrite：
 
 ```text
 /                       site/index.html
@@ -77,7 +77,7 @@ npm run preview        # 预览 site/ 构建产物（含 SPA fallback）
 /tokens/                site/tokens/index.html
 ```
 
-`public/_redirects` 仍保留 `/* /index.html 200`，作为兼容 Pages 类平台的额外回退，但不是唯一回退。可用地址：
+不提供 `_redirects`：Workers Static Assets 会拒绝 Pages 式的 `/* /index.html 200`，并报 `Invalid _redirects configuration: Infinite loop detected`。构建后的 `site/` 不包含该文件，`check_site.py` 会校验。可用地址：
 
 - `/` 案例索引（支持 `?status=`、`?tag=`、`?q=` 筛选）
 - `/entries/<slug>/` 案例详情（demo iframe + 拆解笔记 + tokens/来源/截图）

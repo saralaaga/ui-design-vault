@@ -5,7 +5,8 @@ The site is a React SPA deployed as Workers Static Assets. The build writes a
 copy of the app shell to every known public route so direct requests render
 without relying on SPA rewrites: `/entries/<slug>/`, `/references/`, `/tokens/`.
 This script validates those route shells, built HTML, the machine-readable
-index, copied media, and the optional Pages `_redirects` fallback.
+index, and copied media, and asserts that no `_redirects` file is shipped:
+Workers Static Assets rejects Pages-style infinite-loop rewrites.
 """
 
 from __future__ import annotations
@@ -135,11 +136,10 @@ def main() -> int:
     if vault_path.exists():
         checked += check_media(problems, json.loads(vault_path.read_text(encoding="utf-8")))
 
-    redirects = SITE / "_redirects"
-    if not redirects.exists():
-        problems.append("site/_redirects is missing (optional Pages fallback)")
-    elif "/* /index.html 200" not in redirects.read_text(encoding="utf-8"):
-        problems.append("site/_redirects does not contain '/* /index.html 200'")
+    if (SITE / "_redirects").exists():
+        problems.append(
+            "site/_redirects must not exist: Workers Static Assets rejects it"
+        )
 
     shell = SITE / "index.html"
     shell_bytes = shell.read_bytes() if shell.exists() else b""

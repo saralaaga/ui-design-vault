@@ -35,11 +35,11 @@
 3. 用标准库把 notes/references 的 Markdown 渲染为 HTML，生成 `src/data/vault.json`；
 4. 同时写出根 `index.json` 与 `public/index.json`，保持机器可读字段。
 
-`vite build` 将 `public/` 与打包后的 JS/CSS 输出到 `site/`；随后 `scripts/add_route_shells.py` 把 `site/index.html` 复制到 6 个案例、`references/`、`tokens/` 目录，确保 Workers Static Assets 直接按 URL 返回可渲染的壳，不依赖 `_redirects`。`_redirects`、`404.html`、`favicon.svg` 仍会保留。
+`vite build` 将 `public/` 与打包后的 JS/CSS 输出到 `site/`；随后 `scripts/add_route_shells.py` 把 `site/index.html` 复制到 6 个案例、`references/`、`tokens/` 目录，确保 Workers Static Assets 直接按 URL 返回可渲染的壳，不依赖 `_redirects`。构建产物不包含 `_redirects`；`404.html`、`favicon.svg` 保留。
 
 ## 验证
 
 - `npm run build`：数据生成 + TypeScript + Vite
-- `python3 scripts/check_site.py`：检查路由壳与 `site/index.html` 一致、所有 HTML 本地链接、index.json 路径、复制后的 demo/截图/token/参考文件，以及 `_redirects` 与 404/favicon/robots
+- `python3 scripts/check_site.py`：检查路由壳与 `site/index.html` 一致、所有 HTML 本地链接、index.json 路径、复制后的 demo/截图/token/参考文件，以及 404/favicon/robots，并断言 `site/_redirects` 不存在
 - 浏览器烟测：1440 桌面与 390 移动，首页、筛选、6 个详情页、references、tokens；控制台无错误、网络无 404
 - 截图见 `docs/preview/`
