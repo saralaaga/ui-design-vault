@@ -1,0 +1,61 @@
+{
+  "id": "haiku-ui-spec",
+  "title": "Haiku UI 规范版",
+  "subtitle": "按 Claude 5.5 Haiku 规范重排的博朗风对照 Demo",
+  "status": "rejected",
+  "summary": "由 Haiku 只挑 UI 视觉/交互问题并产出 470 行规范，再由 DeepSeek 按规范实现的新版对照 Demo。规范本身有价值，但整版重做被 owner 明确拒绝，继续沿用原博朗拟物风。",
+  "tags": [
+    "规范",
+    "可访问性",
+    "对照版",
+    "博朗",
+    "被拒"
+  ],
+  "date": "2026-12-27",
+  "order": 2,
+  "accent": "#B4400A",
+  "source": {
+    "repo": "saralaaga/StudyRoom",
+    "branch": "feat/m4-0j-ui-spec-demo",
+    "commit": "a17a904",
+    "paths": [
+      "docs/design/customer-braun-ui-spec.md",
+      "docs/design/customer-braun-ui-spec-demo.html"
+    ],
+    "prs": [
+      44
+    ],
+    "issues": [
+      42
+    ]
+  },
+  "source_urls": [
+    "https://github.com/saralaaga/StudyRoom/blob/feat/m4-0j-ui-spec-demo/docs/design/customer-braun-ui-spec.md",
+    "https://github.com/saralaaga/StudyRoom/blob/feat/m4-0j-ui-spec-demo/docs/design/customer-braun-ui-spec-demo.html",
+    "https://github.com/saralaaga/StudyRoom/pull/44",
+    "https://github.com/saralaaga/StudyRoom/issues/42"
+  ],
+  "tokens": "haiku-spec.json",
+  "demo": "demo.html",
+  "screenshot": "screenshot.png",
+  "files": [
+    {
+      "path": "demo.html",
+      "label": "UI 规范对照 Demo",
+      "kind": "demo"
+    },
+    {
+      "path": "ui-spec.md",
+      "label": "Haiku UI 规范全文（470 行）",
+      "kind": "doc"
+    },
+    {
+      "path": "screenshot.png",
+      "label": "对照版首页截图（390 × 844 @2x）",
+      "kind": "image"
+    }
+  ],
+  "verdict": "拒绝整版替换；规范中的对比度与可访问性条目可拆开复用。",
+  "rejection_reason": "Owner 于 2026-12-28 明确：不采用 Claude 5.5 Haiku UI 规范版，继续使用之前的博朗拟物风 UI。该版只挑 UI 毛病（对比度、字号、热区、阴影、轮播、Sheet、安全区），没有改动业务逻辑与价格规则，因此不值得以整版换皮的方式替换已定稿的博朗方向。",
+  "rejected_at": "2026-12-28"
+}

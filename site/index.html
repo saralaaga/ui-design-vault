@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Design Vault · 界面设计档案馆</title>
+<meta name="description" content="前端 UI 设计资产档案馆：参考、拆解、试做与结论。">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="index.html" aria-label="UI Design Vault 首页">
+      <span class="brand-mark" aria-hidden="true">UDV</span>
+      <span class="brand-text">UI Design Vault<small>界面设计档案馆</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">Index</a>
+      <a href="references/index.html">References</a>
+      <a href="tokens/index.html">Tokens</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="kicker mono">Archive · Vol. 01 · 2026</p>
+      <h1>界面设计<br><em>档案馆</em></h1>
+      <p class="hero-lede">不是图片收藏，而是可复用的前端设计知识：每一份资产都留下<strong>参考 → 拆解 → 试做 → 结论</strong>，包括被拒绝的原因、可运行的 demo 与提炼出的 tokens。</p>
+      <div class="hero-meta mono">
+        <span>06 entries</span><span>06 token sets</span><span>StudyRoom archive</span>
+      </div>
+    </div>
+    <aside class="hero-stats" aria-label="档案统计">
+      <p class="mono label">Holdings</p>
+      <div class="stat"><span class="stat-n">01</span><span class="stat-label">Accepted</span></div><div class="stat"><span class="stat-n">01</span><span class="stat-label">Rejected</span></div><div class="stat"><span class="stat-n">04</span><span class="stat-label">Experiment</span></div>
+      <p class="hero-note">所有案例来自真实项目评审，未做美化性改写。状态只表示设计方向是否被采用，不代表质量高低。</p>
+    </aside>
+  </section>
+
+  <section class="index-section wrap" aria-labelledby="index-title">
+    <div class="section-head">
+      <h2 id="index-title" class="section-title">Index <span class="mono">/ 资产索引</span></h2>
+      <p class="section-note">按状态、标签与关键词筛选。点击进入案例，可查看完整拆解、可运行 demo 与 tokens。</p>
+    </div>
+
+    <div class="filters" role="search">
+      <div class="filter-status" role="group" aria-label="按状态筛选">
+        <button type="button" class="chip is-active" data-status="all" aria-pressed="true">All <span class="chip-count">06</span></button>
+        <button type="button" class="chip" data-status="accepted" aria-pressed="false">Accepted <span class="chip-count">01</span></button>
+        <button type="button" class="chip" data-status="rejected" aria-pressed="false">Rejected <span class="chip-count">01</span></button>
+        <button type="button" class="chip" data-status="experiment" aria-pressed="false">Experiment <span class="chip-count">04</span></button>
+      </div>
+      <div class="filter-search">
+        <label class="sr-only" for="search">搜索案例</label>
+        <input id="search" type="search" placeholder="搜索标题、摘要或标签…" autocomplete="off">
+        <span class="mono search-hint">/</span>
+      </div>
+    </div>
+
+    <div class="tag-filter" role="group" aria-label="按标签筛选">
+      <span class="mono tag-filter-label">Tags</span>
+      <button type="button" class="tag-chip is-active" data-tag="all" aria-pressed="true">全部</button>
+      <button type="button" class="tag-chip" data-tag="Bento" aria-pressed="false">Bento</button><button type="button" class="tag-chip" data-tag="Zinc" aria-pressed="false">Zinc</button><button type="button" class="tag-chip" data-tag="shadcn" aria-pressed="false">shadcn</button><button type="button" class="tag-chip" data-tag="博朗" aria-pressed="false">博朗</button><button type="button" class="tag-chip" data-tag="双阴影" aria-pressed="false">双阴影</button><button type="button" class="tag-chip" data-tag="可访问性" aria-pressed="false">可访问性</button><button type="button" class="tag-chip" data-tag="定稿" aria-pressed="false">定稿</button><button type="button" class="tag-chip" data-tag="对照版" aria-pressed="false">对照版</button><button type="button" class="tag-chip" data-tag="工业设计" aria-pressed="false">工业设计</button><button type="button" class="tag-chip" data-tag="已被取代" aria-pressed="false">已被取代</button><button type="button" class="tag-chip" data-tag="待确认" aria-pressed="false">待确认</button><button type="button" class="tag-chip" data-tag="拟物" aria-pressed="false">拟物</button><button type="button" class="tag-chip" data-tag="新拟态" aria-pressed="false">新拟态</button><button type="button" class="tag-chip" data-tag="未定稿" aria-pressed="false">未定稿</button><button type="button" class="tag-chip" data-tag="材质" aria-pressed="false">材质</button><button type="button" class="tag-chip" data-tag="极简" aria-pressed="false">极简</button><button type="button" class="tag-chip" data-tag="磁带" aria-pressed="false">磁带</button><button type="button" class="tag-chip" data-tag="移动端" aria-pressed="false">移动端</button><button type="button" class="tag-chip" data-tag="组件体系" aria-pressed="false">组件体系</button><button type="button" class="tag-chip" data-tag="色系" aria-pressed="false">色系</button><button type="button" class="tag-chip" data-tag="被拒" aria-pressed="false">被拒</button><button type="button" class="tag-chip" data-tag="规范" aria-pressed="false">规范</button><button type="button" class="tag-chip" data-tag="选座页" aria-pressed="false">选座页</button><button type="button" class="tag-chip" data-tag="键帽" aria-pressed="false">键帽</button>
+    </div>
+
+    <p class="result-line mono" id="result-line" aria-live="polite">06 / 06 entries</p>
+
+    <div class="entry-list" id="entry-list">
+      <article class="entry-row" data-status="accepted"
+  data-tags="拟物 工业设计 Bento 移动端 定稿"
+  data-search="博朗拟物风 · 定稿 braun functionalism / dieter rams 暖灰机身、实体键帽与唯一博朗橙构成的顾客端视觉系统。经过多轮实体阴影与互锁按键打磨，最终合入 studyroom main，作为顾客端长期方向。 拟物 工业设计 bento 移动端 定稿">
+  <div class="entry-number mono">01</div>
+  <div class="entry-copy">
+    <div class="entry-top"><span class="stamp stamp-accepted">Accepted</span><span class="mono entry-date">2026-12-27</span></div>
+    <h2 class="entry-title"><a href="entries/braun-final/index.html">博朗拟物风 · 定稿</a></h2>
+    <p class="entry-sub">Braun Functionalism / Dieter Rams</p>
+    <p class="entry-summary">暖灰机身、实体键帽与唯一博朗橙构成的顾客端视觉系统。经过多轮实体阴影与互锁按键打磨，最终合入 StudyRoom main，作为顾客端长期方向。</p>
+    <div class="tag-row"><span class="tag">拟物</span><span class="tag">工业设计</span><span class="tag">Bento</span><span class="tag">移动端</span><span class="tag">定稿</span></div>
+  </div>
+  <a class="entry-thumb" href="entries/braun-final/index.html" aria-label="查看 博朗拟物风 · 定稿">
+    <img src="media/entries/braun-final/screenshot.png" alt="博朗拟物风 · 定稿 的界面截图" loading="lazy">
+    <span class="thumb-arrow" aria-hidden="true">↗</span>
+  </a>
+</article><article class="entry-row" data-status="rejected"
+  data-tags="规范 可访问性 对照版 博朗 被拒"
+  data-search="haiku ui 规范版 按 claude 5.5 haiku 规范重排的博朗风对照 demo 由 haiku 只挑 ui 视觉/交互问题并产出 470 行规范，再由 deepseek 按规范实现的新版对照 demo。规范本身有价值，但整版重做被 owner 明确拒绝，继续沿用原博朗拟物风。 规范 可访问性 对照版 博朗 被拒">
+  <div class="entry-number mono">02</div>
+  <div class="entry-copy">
+    <div class="entry-top"><span class="stamp stamp-rejected">Rejected</span><span class="mono entry-date">2026-12-27</span></div>
+    <h2 class="entry-title"><a href="entries/haiku-ui-spec/index.html">Haiku UI 规范版</a></h2>
+    <p class="entry-sub">按 Claude 5.5 Haiku 规范重排的博朗风对照 Demo</p>
+    <p class="entry-summary">由 Haiku 只挑 UI 视觉/交互问题并产出 470 行规范，再由 DeepSeek 按规范实现的新版对照 Demo。规范本身有价值，但整版重做被 owner 明确拒绝，继续沿用原博朗拟物风。</p>
+    <div class="tag-row"><span class="tag">规范</span><span class="tag">可访问性</span><span class="tag">对照版</span><span class="tag">博朗</span><span class="tag">被拒</span></div>
+  </div>
+  <a class="entry-thumb" href="entries/haiku-ui-spec/index.html" aria-label="查看 Haiku UI 规范版">
+    <img src="media/entries/haiku-ui-spec/screenshot.png" alt="Haiku UI 规范版 的界面截图" loading="lazy">
+    <span class="thumb-arrow" aria-hidden="true">↗</span>
+  </a>
+</article><article class="entry-row" data-status="experiment"
+  data-tags="键帽 磁带 材质 选座页 待确认"
+  data-search="spacedesign 橘壳磁带按键试验 orange-shell cassette keycaps on the seat page 把 spacedesign「橘壳磁带口语跟读」的奶油键帽 + 橙色按下键移植到博朗选座页：时间模式、日期、区域筛选、确认栏与座位选中态。已推送分支，尚未合并，等待 owner 视觉确认。 键帽 磁带 材质 选座页 待确认">
+  <div class="entry-number mono">03</div>
+  <div class="entry-copy">
+    <div class="entry-top"><span class="stamp stamp-experiment">Experiment</span><span class="mono entry-date">2026-12-28</span></div>
+    <h2 class="entry-title"><a href="entries/space-keycaps/index.html">SpaceDesign 橘壳磁带按键试验</a></h2>
+    <p class="entry-sub">Orange-shell cassette keycaps on the seat page</p>
+    <p class="entry-summary">把 SpaceDesign「橘壳磁带口语跟读」的奶油键帽 + 橙色按下键移植到博朗选座页：时间模式、日期、区域筛选、确认栏与座位选中态。已推送分支，尚未合并，等待 owner 视觉确认。</p>
+    <div class="tag-row"><span class="tag">键帽</span><span class="tag">磁带</span><span class="tag">材质</span><span class="tag">选座页</span><span class="tag">待确认</span></div>
+  </div>
+  <a class="entry-thumb" href="entries/space-keycaps/index.html" aria-label="查看 SpaceDesign 橘壳磁带按键试验">
+    <img src="media/entries/space-keycaps/screenshot.png" alt="SpaceDesign 橘壳磁带按键试验 的界面截图" loading="lazy">
+    <span class="thumb-arrow" aria-hidden="true">↗</span>
+  </a>
+</article><article class="entry-row" data-status="experiment"
+  data-tags="Bento 极简 色系 移动端 已被取代"
+  data-search="bento grid + minimalism 四色系的极简 bento 顾客端 以圆角卡片网格承载不同优先级信息，配 4 套低饱和色系（鼠尾草、暖杏、雾蓝、薰衣草）。pr #31 已合入 main 作为可交互预览，但最终视觉方向转向博朗拟物风。 bento 极简 色系 移动端 已被取代">
+  <div class="entry-number mono">04</div>
+  <div class="entry-copy">
+    <div class="entry-top"><span class="stamp stamp-experiment">Experiment</span><span class="mono entry-date">2026-12-25</span></div>
+    <h2 class="entry-title"><a href="entries/bento-minimal/index.html">Bento Grid + Minimalism</a></h2>
+    <p class="entry-sub">四色系的极简 Bento 顾客端</p>
+    <p class="entry-summary">以圆角卡片网格承载不同优先级信息，配 4 套低饱和色系（鼠尾草、暖杏、雾蓝、薰衣草）。PR #31 已合入 main 作为可交互预览，但最终视觉方向转向博朗拟物风。</p>
+    <div class="tag-row"><span class="tag">Bento</span><span class="tag">极简</span><span class="tag">色系</span><span class="tag">移动端</span><span class="tag">已被取代</span></div>
+  </div>
+  <a class="entry-thumb" href="entries/bento-minimal/index.html" aria-label="查看 Bento Grid + Minimalism">
+    <img src="media/entries/bento-minimal/screenshot.png" alt="Bento Grid + Minimalism 的界面截图" loading="lazy">
+    <span class="thumb-arrow" aria-hidden="true">↗</span>
+  </a>
+</article><article class="entry-row" data-status="experiment"
+  data-tags="新拟态 双阴影 Bento 移动端 未定稿"
+  data-search="neumorphism + bento 双阴影新拟态与实体控制面板 以 #e0e0e0 为底、明暗双阴影塑造凸起与凹陷的新拟态探索，覆盖首页 bento、选座、订单控制中心与卡包。pr #30 关闭未合并，未进入定稿，也未发现 owner 的明确否决原话。 新拟态 双阴影 bento 移动端 未定稿">
+  <div class="entry-number mono">05</div>
+  <div class="entry-copy">
+    <div class="entry-top"><span class="stamp stamp-experiment">Experiment</span><span class="mono entry-date">2026-12-25</span></div>
+    <h2 class="entry-title"><a href="entries/neumorphism/index.html">Neumorphism + Bento</a></h2>
+    <p class="entry-sub">双阴影新拟态与实体控制面板</p>
+    <p class="entry-summary">以 #e0e0e0 为底、明暗双阴影塑造凸起与凹陷的新拟态探索，覆盖首页 Bento、选座、订单控制中心与卡包。PR #30 关闭未合并，未进入定稿，也未发现 owner 的明确否决原话。</p>
+    <div class="tag-row"><span class="tag">新拟态</span><span class="tag">双阴影</span><span class="tag">Bento</span><span class="tag">移动端</span><span class="tag">未定稿</span></div>
+  </div>
+  <a class="entry-thumb" href="entries/neumorphism/index.html" aria-label="查看 Neumorphism + Bento">
+    <img src="media/entries/neumorphism/screenshot.png" alt="Neumorphism + Bento 的界面截图" loading="lazy">
+    <span class="thumb-arrow" aria-hidden="true">↗</span>
+  </a>
+</article><article class="entry-row" data-status="experiment"
+  data-tags="shadcn Zinc 组件体系 Bento 未定稿"
+  data-search="shadcn/ui · new york / zinc 扁平组件体系与 bento 对照版 按 shadcn/ui new york / zinc 令牌实现的顾客端与员工模式对照 demo：1px 边框、克制的阴影、card/button/badge/tabs/sheet/alertdialog 组件全家桶，支持 light/dark。两版 pr 均关闭未合并。 shadcn zinc 组件体系 bento 未定稿">
+  <div class="entry-number mono">06</div>
+  <div class="entry-copy">
+    <div class="entry-top"><span class="stamp stamp-experiment">Experiment</span><span class="mono entry-date">2026-12-27</span></div>
+    <h2 class="entry-title"><a href="entries/shadcn/index.html">shadcn/ui · New York / Zinc</a></h2>
+    <p class="entry-sub">扁平组件体系与 Bento 对照版</p>
+    <p class="entry-summary">按 shadcn/ui New York / Zinc 令牌实现的顾客端与员工模式对照 Demo：1px 边框、克制的阴影、Card/Button/Badge/Tabs/Sheet/AlertDialog 组件全家桶，支持 Light/Dark。两版 PR 均关闭未合并。</p>
+    <div class="tag-row"><span class="tag">shadcn</span><span class="tag">Zinc</span><span class="tag">组件体系</span><span class="tag">Bento</span><span class="tag">未定稿</span></div>
+  </div>
+  <a class="entry-thumb" href="entries/shadcn/index.html" aria-label="查看 shadcn/ui · New York / Zinc">
+    <img src="media/entries/shadcn/screenshot.png" alt="shadcn/ui · New York / Zinc 的界面截图" loading="lazy">
+    <span class="thumb-arrow" aria-hidden="true">↗</span>
+  </a>
+</article>
+    </div>
+    <p class="empty" id="empty" hidden>没有符合条件的案例。清除筛选后再试。</p>
+  </section>
+
+  <section class="about wrap" id="about" aria-labelledby="about-title">
+    <div class="about-grid">
+      <div>
+        <p class="kicker mono">Method</p>
+        <h2 id="about-title" class="section-title">记录判断，<br>而不只是结果。</h2>
+      </div>
+      <div class="about-copy">
+        <p>每份资产都回答四个问题：参考了什么、如何拆解、做了什么试做、为什么接受或拒绝。被拒绝的方向同样保留，因为它们划出了不该再走的路。</p>
+        <p>站点是纯静态的：Python 标准库构建，零外部字体、脚本与 CDN。demo 全部自包含，可直接作为 Cloudflare Pages 的 <code>site/</code> 输出目录发布。</p>
+        <ul class="plain-list">
+          <li><span class="mono">01</span> 参考与来源可追溯，缺口明确标注「待确认」。</li>
+          <li><span class="mono">02</span> 拆解落到具体 tokens，而不是形容词。</li>
+          <li><span class="mono">03</span> 结论说明适用边界与不要照搬的部分。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>UI Design Vault · 公开设计资产库 · 内容来自 <a href="https://github.com/saralaaga/StudyRoom" rel="noopener noreferrer" target="_blank">StudyRoom</a> 的已归档设计实践。</p>
+    <p class="mono">Build 2026-12-28 · static · no CDN · no tracking</p>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

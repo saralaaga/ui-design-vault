@@ -1,0 +1,31 @@
+{
+  "id": "bento-minimal",
+  "title": "Bento Grid + Minimalism",
+  "subtitle": "四色系的极简 Bento 顾客端",
+  "status": "experiment",
+  "summary": "以圆角卡片网格承载不同优先级信息，配 4 套低饱和色系（鼠尾草、暖杏、雾蓝、薰衣草）。PR #31 已合入 main 作为可交互预览，但最终视觉方向转向博朗拟物风。",
+  "tags": ["Bento", "极简", "色系", "移动端", "已被取代"],
+  "date": "2026-12-25",
+  "order": 4,
+  "accent": "#4A6B5D",
+  "source": {
+    "repo": "saralaaga/StudyRoom",
+    "branch": "origin/feat/m4-0d-customer-minimal-bento-demo",
+    "paths": ["docs/design/customer-minimal-bento-demo.html"],
+    "prs": [31],
+    "issues": [25, 26]
+  },
+  "source_urls": [
+    "https://github.com/saralaaga/StudyRoom/blob/main/docs/design/customer-minimal-bento-demo.html",
+    "https://github.com/saralaaga/StudyRoom/pull/31"
+  ],
+  "tokens": "bento-minimal.json",
+  "demo": "demo.html",
+  "screenshot": "screenshot.png",
+  "files": [
+    {"path": "demo.html", "label": "可运行 Demo（含 4 色系切换）", "kind": "demo"},
+    {"path": "screenshot.png", "label": "默认鼠尾草色系首页截图", "kind": "image"}
+  ],
+  "verdict": "experiment：保留 Bento 信息结构，视觉语言未成为最终方向。",
+  "rejection_reason": null
+}

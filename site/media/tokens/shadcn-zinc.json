@@ -1,0 +1,49 @@
+{
+  "name": "shadcn/ui · Zinc",
+  "slug": "shadcn-zinc",
+  "description": "shadcn/ui New York 风格与 Zinc 中性色。适合员工端、后台与高密度表单，不适合作为顾客端品牌视觉。",
+  "source": "saralaaga/StudyRoom · docs/design/customer-shadcn-bento-demo.html (PR #38) · ui.shadcn.com",
+  "tokens": {
+    "light": {
+      "background": "#FFFFFF",
+      "foreground": "#09090B",
+      "card": "#FFFFFF",
+      "muted": "#F4F4F5",
+      "muted-foreground": "#71717A",
+      "primary": "#18181B",
+      "primary-foreground": "#FAFAFA",
+      "border": "#E4E4E7",
+      "ring": "#18181B",
+      "danger": "#DC2626",
+      "success": "#16A34A",
+      "warning": "#D97706"
+    },
+    "dark": {
+      "background": "#09090B",
+      "foreground": "#FAFAFA",
+      "card": "#111113",
+      "muted": "#27272A",
+      "muted-foreground": "#A1A1AA",
+      "primary": "#FAFAFA",
+      "primary-foreground": "#18181B",
+      "border": "#27272A"
+    },
+    "shape": {
+      "radius": "8px",
+      "radius-xl": "12px",
+      "radius-bento": "15px",
+      "shadow-sm": "0 1px 2px rgb(0 0 0 / 0.05)",
+      "border-width": "1px"
+    },
+    "type": {
+      "sans": "system-ui, -apple-system, PingFang SC, sans-serif",
+      "body": "13–14px",
+      "title": "15–20px / 600"
+    }
+  },
+  "notes": [
+    "强调色是近黑而不是品牌色，因此在顾客端会显得像通用 SaaS。",
+    "明暗两套令牌完整，可直接映射到 CSS 变量或 Tailwind 主题。",
+    "可复用于员工端/后台的 Card、Tabs、Sheet、AlertDialog 组件结构。"
+  ]
+}

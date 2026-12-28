@@ -1,0 +1,53 @@
+{
+  "name": "Bento Minimal · Four Palettes",
+  "slug": "bento-minimal",
+  "description": "2 列 Bento 栅格与四套低饱和色系。信息结构可复用，视觉语言偏生活方式 App。",
+  "source": "saralaaga/StudyRoom · docs/design/customer-minimal-bento-demo.html (PR #31)",
+  "tokens": {
+    "shape": {
+      "radius-card": "20px",
+      "radius-sm": "12px",
+      "radius-pill": "999px",
+      "gap": "10px",
+      "shadow": "none / 1px border"
+    },
+    "palette-sage": {
+      "canvas": "#F4F5F0",
+      "surface": "#FFFFFF",
+      "surface-subtle": "#E6EFEA",
+      "ink": "#24302A",
+      "ink-secondary": "#5E6E66",
+      "accent": "#4A6B5D",
+      "border": "#E2E7E3"
+    },
+    "palette-latte": {
+      "canvas": "#FAF6F0",
+      "surface-subtle": "#F5E8DF",
+      "ink": "#2E2622",
+      "accent": "#C46D4E",
+      "border": "#EDE4DB"
+    },
+    "palette-mist": {
+      "canvas": "#F2F6FA",
+      "surface-subtle": "#E4EEF7",
+      "ink": "#1E2B38",
+      "accent": "#47739E",
+      "border": "#DFEAF3"
+    },
+    "palette-iris": {
+      "canvas": "#F7F5FA",
+      "surface-subtle": "#ECE8F6",
+      "ink": "#282436",
+      "accent": "#6B5CA5",
+      "border": "#E8E3F2"
+    },
+    "motion": {
+      "duration": "200ms",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  },
+  "notes": [
+    "Bento 的价值在信息结构：L1/L2/L3 用卡片面积表达优先级，整卡可点。",
+    "多色系切换会稀释品牌识别度，品牌项目只保留一套。"
+  ]
+}

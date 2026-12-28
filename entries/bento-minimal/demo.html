@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-palette="sage">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>静谧自习室 · Bento Grid + Minimalism 顾客端预览</title>
+<style>
+  /* 色系 1 · 森系鼠尾草 (Sage & Oat，默认) */
+  :root, [data-palette="sage"] {
+    --canvas: #F4F5F0;
+    --surface: #FFFFFF;
+    --surface-subtle: #E6EFEA;
+    --surface-muted: #DCE6E0;
+    --ink: #24302A;
+    --ink-secondary: #5E6E66;
+    --ink-tertiary: #94A39B;
+    --border: #E2E7E3;
+    --primary-bg: #4A6B5D;
+    --primary-ink: #FFFFFF;
+    --accent: #4A6B5D;
+    --accent-soft: #E6EFEA;
+    --pass-bg: #3A564A;
+    --danger: #C94A42;
+    --danger-soft: rgba(201, 74, 66, 0.10);
+    --radius-card: 20px;
+    --radius-pill: 999px;
+    --radius-sm: 12px;
+    --gap: 10px;
+    --transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    --page-bg: #EAECE5;
+  }
+
+  /* 色系 2 · 暖杏拿铁 (Warm Latte & Terracotta) */
+  [data-palette="latte"] {
+    --canvas: #FAF6F0;
+    --surface: #FFFFFF;
+    --surface-subtle: #F5E8DF;
+    --surface-muted: #ECD8CA;
+    --ink: #2E2622;
+    --ink-secondary: #76655C;
+    --ink-tertiary: #AA988E;
+    --border: #EDE4DB;
+    --primary-bg: #C46D4E;
+    --primary-ink: #FFFFFF;
+    --accent: #C46D4E;
+    --accent-soft: #F5E8DF;
+    --pass-bg: #9E5238;
+    --danger: #C94A42;
+    --danger-soft: rgba(201, 74, 66, 0.10);
+    --page-bg: #F2EBE2;
+  }
+
+  /* 色系 3 · 晴空雾蓝 (Mist Blue & Cloud) */
+  [data-palette="mist"] {
+    --canvas: #F2F6FA;
+    --surface: #FFFFFF;
+    --surface-subtle: #E4EEF7;
+    --surface-muted: #D5E4F2;
+    --ink: #1E2B38;
+    --ink-secondary: #5B6D7E;
+    --ink-tertiary: #92A4B5;
+    --border: #DFEAf3;
+    --primary-bg: #47739E;
+    --primary-ink: #FFFFFF;
+    --accent: #47739E;
+    --accent-soft: #E4EEF7;
+    --pass-bg: #35587B;
+    --danger: #C94A42;
+    --danger-soft: rgba(201, 74, 66, 0.10);
+    --page-bg: #E7EFF6;
+  }
+
+  /* 色系 4 · 奶油薰衣草 (Soft Cream & Iris) */
+  [data-palette="iris"] {
+    --canvas: #F7F5FA;
+    --surface: #FFFFFF;
+    --surface-subtle: #ECE8F6;
+    --surface-muted: #E0D9F0;
+    --ink: #282436;
+    --ink-secondary: #68627A;
+    --ink-tertiary: #9E98B0;
+    --border: #E8E3F2;
+    --primary-bg: #6B5CA5;
+    --primary-ink: #FFFFFF;
+    --accent: #6B5CA5;
+    --accent-soft: #ECE8F6;
+    --pass-bg: #534685;
+    --danger: #C94A42;
+    --danger-soft: rgba(201, 74, 66, 0.10);
+    --page-bg: #EEEAF5;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    font-family: var(--font-sans);
+    background: var(--page-bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    transition: background var(--transition), color var(--transition);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* Layout Shell */
+  .stage {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 44px;
+    padding: 36px 24px 48px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  /* Phone Frame (375px exact mini-program viewport) */
+  .phone-shell {
+    width: 375px;
+    min-width: 375px;
+    height: 812px;
+    background: var(--canvas);
+    border-radius: 44px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    transition: background var(--transition), border-color var(--transition);
+  }
+
+  /* Status Bar + WeChat Capsule */
+  .wx-header {
+    height: 92px;
+    padding: 12px 16px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--canvas);
+    position: relative;
+    z-index: 20;
+    flex-shrink: 0;
+    transition: background var(--transition);
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding: 0 4px;
+  }
+
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 36px;
+  }
+
+  .store-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    padding: 4px 8px 4px 2px;
+    border-radius: var(--radius-pill);
+    transition: background var(--transition);
+    max-width: 230px;
+  }
+
+  .store-trigger:hover {
+    background: var(--surface-subtle);
+  }
+
+  .store-trigger span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .page-title-nav {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    padding-left: 2px;
+  }
+
+  /* WeChat Capsule Pill (strictly respected right-top safe area) */
+  .wx-capsule {
+    width: 87px;
+    height: 32px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    flex-shrink: 0;
+  }
+
+  .wx-capsule-divider {
+    width: 1px;
+    height: 14px;
+    background: var(--border);
+  }
+
+  /* Top Palette Switcher Strip inside Phone */
+  .phone-palette-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 14px 8px;
+    background: var(--canvas);
+    flex-shrink: 0;
+    transition: background var(--transition);
+  }
+
+  .phone-palette-pill {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 4px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: all var(--transition);
+  }
+
+  .phone-palette-pill .p-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .phone-palette-pill.active {
+    background: var(--primary-bg);
+    border-color: var(--primary-bg);
+    color: var(--primary-ink);
+  }
+
+  .phone-palette-pill.active .p-dot {
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+  }
+
+  /* Scrollable Screen Body */
+  .screen-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 6px 14px 20px;
+    scrollbar-width: none;
+  }
+
+  .screen-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .view {
+    display: none;
+    animation: viewFade 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .view.active {
+    display: block;
+  }
+
+  @keyframes viewFade {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Bento Grid System */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+
+  .bento-card {
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    position: relative;
+    transition: transform var(--transition), background var(--transition), opacity var(--transition);
+    border: 1px solid transparent;
+  }
+
+  .bento-card.clickable {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .bento-card.clickable:active {
+    transform: scale(0.985);
+  }
+
+  .bento-span-2 {
+    grid-column: span 2;
+  }
+
+  .bento-card.primary-dark {
+    background: var(--primary-bg);
+    color: var(--primary-ink);
+  }
+
+  .bento-card.primary-dark .muted {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .label-xs {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--ink-secondary);
+    text-transform: uppercase;
+  }
+
+  .title-lg {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .title-md {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  .muted {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    line-height: 1.4;
+  }
+
+  /* Status Dot */
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .status-pill.idle {
+    background: var(--surface-subtle);
+    color: var(--ink-secondary);
+  }
+
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .pulse-dot.off {
+    background: var(--ink-tertiary);
+    box-shadow: none;
+  }
+
+  /* Icon Container */
+  .icon-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: var(--surface-subtle);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
+  .bento-card.primary-dark .icon-box {
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--primary-ink);
+  }
+
+  svg.ic {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Home Specific */
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .hero-main {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .hero-time {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-top: 6px;
+  }
+
+  .hero-cta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-subtle);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .square-card {
+    min-height: 132px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* L1 / L2 / L3 Home Bento Hierarchy */
+  .l1-card {
+    min-height: 172px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 16px;
+  }
+
+  .l1-card.primary-tint {
+    background: var(--surface);
+    border: 1.5px solid var(--primary-bg);
+  }
+
+  .l1-cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+    margin-top: 10px;
+    width: fit-content;
+  }
+
+  .l1-card.primary-dark .l1-cta-pill {
+    background: rgba(255, 255, 255, 0.20);
+    color: #FFFFFF;
+  }
+
+  .l1-card.primary-tint .l1-cta-pill {
+    background: var(--accent-soft);
+    color: var(--primary-bg);
+  }
+
+  .l2-card {
+    min-height: 108px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px 15px;
+  }
+
+  .l3-strip {
+    padding: 11px 13px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--surface);
+  }
+
+  .l3-strip-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .l3-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--surface-subtle);
+    color: var(--primary-bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .plan-option {
+    background: var(--canvas);
+    border: 1.5px solid transparent;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition);
+  }
+
+  .plan-option.selected {
+    border-color: var(--primary-bg);
+    background: var(--accent-soft);
+  }
+
+  .demo-state-btn {
+    border: 1px solid var(--border);
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--transition);
+  }
+
+  /* Promo / Ad Bento Banner */
+  .promo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .promo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .promo-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .promo-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: 2px;
+  }
+
+  .promo-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--surface-muted);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+
+  .promo-dot.active {
+    width: 14px;
+    border-radius: 99px;
+    background: var(--primary-bg);
+  }
+
+  .promo-nav-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface-subtle);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .promo-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .promo-cta {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary-bg);
+    background: var(--accent-soft);
+    padding: 6px 10px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .checkin-row {
+    margin-top: 10px;
+    padding: 8px 11px;
+    border-radius: 12px;
+    background: var(--canvas);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .card-top-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .media-card {
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .mini-tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 7px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-subtle);
+    color: var(--ink-secondary);
+  }
+
+  .wifi-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .btn-inline {
+    border: none;
+    background: var(--surface-subtle);
+    color: var(--primary-bg);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition), transform var(--transition);
+    white-space: nowrap;
+  }
+
+  .btn-inline:active {
+    transform: scale(0.96);
+  }
+
+  /* Pills & Filters */
+  .pill-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .pill-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pill {
+    border: none;
+    background: var(--surface);
+    color: var(--ink-secondary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 13px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--transition);
+  }
+
+  .pill.active {
+    background: var(--primary-bg);
+    color: var(--primary-ink);
+  }
+
+  /* Seat Grid */
+  .seat-legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11px;
+    color: var(--ink-secondary);
+    margin-bottom: 12px;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--surface-subtle);
+  }
+
+  .legend-swatch.sel { background: var(--primary-bg); }
+  .legend-swatch.occ { background: var(--surface-muted); opacity: 0.45; }
+
+  .seat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .seat-cell {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 13px;
+    padding: 10px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+    transition: all var(--transition);
+  }
+
+  .seat-cell .seat-code {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .seat-cell .seat-zone {
+    font-size: 10px;
+    color: var(--ink-secondary);
+  }
+
+  .seat-cell.selected {
+    background: var(--primary-bg);
+    border-color: var(--primary-bg);
+    color: var(--primary-ink);
+  }
+
+  .seat-cell.selected .seat-zone {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .seat-cell.occupied {
+    background: var(--surface-subtle);
+    border-color: transparent;
+    color: var(--ink-tertiary);
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .seat-footer-bar {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    border: none;
+    background: var(--primary-bg);
+    color: var(--primary-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 18px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: transform var(--transition), opacity var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn-primary.full { width: 100%; }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background var(--transition);
+  }
+
+  .btn-danger {
+    border: none;
+    background: var(--danger);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 18px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    width: 100%;
+  }
+
+  /* Control Center */
+  .countdown-big {
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin: 12px 0 10px;
+  }
+
+  .control-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+
+  .ctrl-tile {
+    min-height: 126px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Physical Toggle Switch */
+  .toggle-switch {
+    width: 44px;
+    height: 26px;
+    border-radius: 13px;
+    background: var(--surface-muted);
+    position: relative;
+    border: none;
+    cursor: pointer;
+    transition: background var(--transition);
+    padding: 0;
+  }
+
+  .toggle-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    transition: transform var(--transition);
+  }
+
+  .toggle-switch.on {
+    background: var(--accent);
+  }
+
+  .toggle-switch.on::after {
+    transform: translateX(18px);
+  }
+
+  /* Wallet Pass Card */
+  .pass-card {
+    background: var(--pass-bg);
+    color: #FFFFFF;
+    border-radius: var(--radius-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 162px;
+    position: relative;
+    overflow: hidden;
+    transition: background var(--transition);
+  }
+
+  .pass-card .status-pill {
+    background: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+  }
+
+  .pass-progress-track {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+
+  .pass-progress-bar {
+    height: 100%;
+    background: #FFFFFF;
+    border-radius: 99px;
+    width: 68%;
+  }
+
+  .input-field {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    padding: 11px 13px;
+    border-radius: 13px;
+    outline: none;
+    transition: border-color var(--transition);
+  }
+
+  .input-field:focus {
+    border-color: var(--ink);
+  }
+
+  .redeem-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  /* Profile & Tickets */
+  .avatar-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary-bg);
+    color: var(--primary-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .ticket-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .ticket-item {
+    background: var(--canvas);
+    border-radius: 14px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .ticket-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+
+  .ticket-badge.pending { background: var(--surface-muted); color: var(--ink-secondary); }
+  .ticket-badge.progress { background: var(--accent-soft); color: var(--accent); }
+  .ticket-badge.done { background: var(--surface-subtle); color: var(--ink-tertiary); }
+
+  /* Bottom Tab Bar (with iOS home indicator safe area) */
+  .tab-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 8px 6px 22px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    flex-shrink: 0;
+    position: relative;
+    z-index: 20;
+    transition: background var(--transition), border-color var(--transition);
+  }
+
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-tertiary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 2px 0;
+    transition: color var(--transition);
+  }
+
+  .tab-btn.active {
+    color: var(--primary-bg);
+    font-weight: 600;
+  }
+
+  .home-indicator {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--ink);
+    opacity: 0.16;
+  }
+
+  /* Bottom Sheet Drawer inside Phone */
+  .sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.34);
+    z-index: 40;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+
+  .sheet-backdrop.open {
+    display: flex;
+    opacity: 1;
+  }
+
+  .sheet-panel {
+    width: 100%;
+    background: var(--surface);
+    border-radius: 24px 24px 0 0;
+    padding: 12px 18px 28px;
+    max-height: 78%;
+    overflow-y: auto;
+    transform: translateY(16px);
+    transition: transform var(--transition);
+  }
+
+  .sheet-backdrop.open .sheet-panel {
+    transform: translateY(0);
+  }
+
+  .sheet-handle {
+    width: 36px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--border);
+    margin: 0 auto 14px;
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .sheet-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface-subtle);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  /* Toast inside Phone */
+  .toast {
+    position: absolute;
+    top: 98px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 9px 15px;
+    border-radius: var(--radius-pill);
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    max-width: 330px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: opacity var(--transition), transform var(--transition);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Right-side Minimalist Design Notes Panel */
+  .notes-panel {
+    flex: 1;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 8px;
+  }
+
+  .notes-card {
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    padding: 20px;
+    border: 1px solid var(--border);
+  }
+
+  .notes-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .notes-title {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin-bottom: 6px;
+  }
+
+  .notes-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .notes-list li {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+    padding-left: 12px;
+    position: relative;
+  }
+
+  .notes-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .notes-list strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .swatch-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .swatch-color {
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .swatch-name {
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .swatch-hex {
+    font-size: 10px;
+    color: var(--ink-secondary);
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .spec-item {
+    background: var(--canvas);
+    border-radius: 12px;
+    padding: 10px;
+  }
+
+  .spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .spec-key {
+    font-size: 11px;
+    color: var(--ink-secondary);
+  }
+
+  .notes-palette-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .notes-palette-pill {
+    border: 1px solid var(--border);
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 9px 11px;
+    border-radius: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    transition: all var(--transition);
+  }
+
+  .notes-palette-pill .p-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .notes-palette-pill.active {
+    background: var(--primary-bg);
+    border-color: var(--primary-bg);
+    color: var(--primary-ink);
+  }
+
+  .notes-palette-pill.active .p-dot {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  }
+
+  /* Responsive: 375px mobile viewport stacks cleanly with zero horizontal overflow */
+  @media (max-width: 860px) {
+    .stage {
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 32px;
+      gap: 20px;
+    }
+
+    .phone-shell {
+      width: 100%;
+      min-width: 0;
+      max-width: 375px;
+      height: 812px;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+    }
+
+    .notes-panel {
+      width: 100%;
+      max-width: 375px;
+      padding: 0 14px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <!-- 375px Mini-Program Phone Frame -->
+  <div class="phone-shell" id="phoneShell">
+    <!-- Top Status + WeChat Capsule -->
+    <header class="wx-header">
+      <div class="status-row tabular">
+        <span id="clockText">23:18</span>
+        <div class="status-icons" aria-hidden="true">
+          <svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          <svg class="ic" style="width:16px;height:16px" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="store-trigger" id="storeSwitchBtn" type="button" onclick="openSheet('store')">
+          <span id="currentStoreName">静安寺 · 24h 旗舰店</span>
+          <svg class="ic" style="width:14px;height:14px;flex-shrink:0" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="page-title-nav" id="pageTitleNav" style="display:none">选座下单</div>
+        <div class="wx-capsule" aria-label="微信胶囊">
+          <svg class="ic" style="width:15px;height:15px" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+          <span class="wx-capsule-divider"></span>
+          <svg class="ic" style="width:15px;height:15px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- 4-Palette Quick Switcher Strip -->
+    <div class="phone-palette-bar" role="group" aria-label="快捷色系切换">
+      <button class="phone-palette-pill active" type="button" data-palette-btn="sage" onclick="setPalette('sage')">
+        <span class="p-dot" style="background:#4A6B5D"></span>鼠尾草
+      </button>
+      <button class="phone-palette-pill" type="button" data-palette-btn="latte" onclick="setPalette('latte')">
+        <span class="p-dot" style="background:#C46D4E"></span>暖杏拿铁
+      </button>
+      <button class="phone-palette-pill" type="button" data-palette-btn="mist" onclick="setPalette('mist')">
+        <span class="p-dot" style="background:#47739E"></span>晴空雾蓝
+      </button>
+      <button class="phone-palette-pill" type="button" data-palette-btn="iris" onclick="setPalette('iris')">
+        <span class="p-dot" style="background:#6B5CA5"></span>薰衣草
+      </button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Scrollable Views -->
+    <main class="screen-scroll" id="screenScroll">
+      <!-- 1. 首页 Home -->
+      <section class="view active" id="view-home">
+        <div class="bento-grid">
+          <!-- L1 置顶状态条：有生效订单时置顶，无订单时收起 -->
+          <div class="bento-card bento-span-2 clickable" id="homeHeroCard" onclick="switchTab('control')">
+            <div class="hero-top">
+              <div>
+                <div class="label-xs">当前生效预约</div>
+                <div class="title-md" id="homeHeroSeat" style="margin-top:2px">A-12 沉浸静音舱</div>
+              </div>
+              <span class="status-pill" id="homePowerPill">
+                <span class="pulse-dot" id="homePowerDot"></span>
+                <span id="homePowerText">已通电</span>
+              </span>
+            </div>
+            <div class="hero-main">
+              <div>
+                <div class="muted">剩余预约时长</div>
+                <div class="hero-time tabular" id="homeHeroTime">02:44:18</div>
+              </div>
+              <span class="hero-cta-chip">
+                控制中心
+                <svg class="ic" style="width:13px;height:13px" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- L1 核心大卡（左）：美团 / 团购券兑换 -->
+          <div class="bento-card l1-card primary-dark clickable" id="homeRedeemCard" onclick="openSheet('redeem')">
+            <div class="card-top-row">
+              <span class="icon-box">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+              </span>
+              <span class="muted" style="font-size:11px;font-weight:500">自助验券</span>
+            </div>
+            <div>
+              <div class="title-lg" style="font-size:17px">美团 / 团购兑换</div>
+              <div class="muted" style="margin-top:4px">扫码或输码秒级入账</div>
+              <div class="l1-cta-pill">
+                立即核销
+                <svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- L1 核心大卡（右）：月租 / 期限卡办理 -->
+          <div class="bento-card l1-card primary-tint clickable" id="homePassCard" onclick="openSheet('passBuy')">
+            <div class="card-top-row">
+              <span class="icon-box" style="color:var(--primary-bg)">
+                <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+              <span class="mini-tag" style="color:var(--primary-bg);font-weight:600">包月更划算</span>
+            </div>
+            <div>
+              <div class="title-lg" style="font-size:17px">月租 / 期限卡</div>
+              <div class="muted" style="margin-top:4px">月卡 · 季卡低至 7 折</div>
+              <div class="l1-cta-pill">
+                选购套餐
+                <svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- 推送广告 / 推广内容 Bento 通栏（后台可上下架，无广告自动折叠） -->
+          <div class="bento-card bento-span-2 promo-card" id="homePromoCard">
+            <div class="promo-top">
+              <span class="mini-tag" id="promoTag" style="color:var(--primary-bg);font-weight:600">精选推广</span>
+              <div class="promo-controls">
+                <div class="promo-dots" id="promoDots"></div>
+                <button class="promo-nav-btn" id="promoPrevBtn" type="button" aria-label="上一条推广" onclick="stepPromo(-1)">
+                  <svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button class="promo-nav-btn" id="promoNextBtn" type="button" aria-label="下一条推广" onclick="stepPromo(1)">
+                  <svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="promo-body" id="promoBody" onclick="openSheet('promo')">
+              <div style="min-width:0">
+                <div class="title-md" id="promoTitle" style="font-size:14px">备考季卡 7 折 · 赠 3 次固定座</div>
+                <div class="muted" id="promoSub" style="font-size:11px;margin-top:2px">24h 全时段可用 · 静音舱免预约升舱</div>
+              </div>
+              <span class="promo-cta" id="promoCtaLabel">查看详情</span>
+            </div>
+          </div>
+
+          <!-- L2 次级功能卡（左）：立即选座 / 按次预约 -->
+          <div class="bento-card l2-card clickable" id="homeBookCard" onclick="switchTab('seats')">
+            <div class="card-top-row">
+              <span class="icon-box" style="width:30px;height:30px;border-radius:9px">
+                <svg class="ic" style="width:16px;height:16px" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+              </span>
+              <span class="muted tabular" id="homeAvailCount" style="font-size:11px">18/24 空位</span>
+            </div>
+            <div>
+              <div class="title-md" style="font-size:14px">立即选座</div>
+              <div class="muted" style="margin-top:2px;font-size:11px">按次预约 · 静音舱</div>
+            </div>
+          </div>
+
+          <!-- L2 次级功能卡（右）：门店 WiFi / 快捷服务 -->
+          <div class="bento-card l2-card" id="homeWifiCard">
+            <div class="card-top-row" style="align-items:center">
+              <span class="label-xs">门店 WiFi</span>
+              <button class="btn-inline" id="copyWifiBtn" type="button" onclick="copyWifi()">复制密码</button>
+            </div>
+            <div>
+              <div class="title-md" id="wifiSsid" style="font-size:14px">QuietRoom_5G</div>
+              <div class="muted tabular" style="margin-top:2px;font-size:11px">密码 88886666</div>
+            </div>
+          </div>
+
+          <!-- L3 轻量小入口（左）：看环境（空间视频） -->
+          <div class="l3-strip clickable" id="homeVideoCard" onclick="openSheet('video')">
+            <div class="l3-strip-left">
+              <span class="l3-icon">
+                <svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <div style="min-width:0">
+                <div style="font-size:12px;font-weight:600">看环境</div>
+                <div class="muted" style="font-size:10px">45s 空间视频</div>
+              </div>
+            </div>
+            <svg class="ic" style="width:13px;height:13px;color:var(--ink-tertiary);flex-shrink:0" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+
+          <!-- L3 轻量小入口（右）：门店活动 -->
+          <div class="l3-strip clickable" id="homeActivityCard" onclick="openSheet('activity')">
+            <div class="l3-strip-left">
+              <span class="l3-icon">
+                <svg class="ic" style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg>
+              </span>
+              <div style="min-width:0">
+                <div style="font-size:12px;font-weight:600">门店活动</div>
+                <div class="muted" style="font-size:10px">夜读卡 7 折起</div>
+              </div>
+            </div>
+            <svg class="ic" style="width:13px;height:13px;color:var(--ink-tertiary);flex-shrink:0" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 选座下单 Seats -->
+      <section class="view" id="view-seats">
+        <div class="bento-grid">
+          <div class="bento-card bento-span-2" style="padding:12px 14px">
+            <div class="pill-row" id="datePills">
+              <button class="pill active" type="button" data-date="今天">今天 · 12/25</button>
+              <button class="pill" type="button" data-date="明天">明天 · 12/26</button>
+              <button class="pill" type="button" data-date="后天">后天 · 12/27</button>
+            </div>
+            <div class="pill-row" id="slotPills" style="margin-top:8px">
+              <button class="pill active" type="button" data-slot="2小时">2 小时</button>
+              <button class="pill" type="button" data-slot="4小时">4 小时</button>
+              <button class="pill" type="button" data-slot="通宵场">通宵场 (22:00-08:00)</button>
+            </div>
+          </div>
+
+          <div class="bento-span-2">
+            <div class="pill-row" id="zonePills">
+              <button class="pill active" type="button" data-zone="all">全部区域</button>
+              <button class="pill" type="button" data-zone="静音舱">静音舱</button>
+              <button class="pill" type="button" data-zone="阳光区">阳光区</button>
+              <button class="pill" type="button" data-zone="开放区">开放区</button>
+            </div>
+          </div>
+
+          <div class="bento-card bento-span-2">
+            <div class="seat-legend">
+              <span class="legend-item"><span class="legend-swatch"></span>可选</span>
+              <span class="legend-item"><span class="legend-swatch sel"></span>已选</span>
+              <span class="legend-item"><span class="legend-swatch occ"></span>占用中</span>
+            </div>
+            <div class="seat-grid" id="seatGrid"></div>
+            <div class="seat-footer-bar">
+              <div>
+                <div class="muted">已选座位</div>
+                <div class="title-md tabular" id="selectedSeatLabel">请选择座位</div>
+              </div>
+              <button class="btn-primary" id="openBookConfirmBtn" type="button" disabled onclick="openSheet('bookConfirm')">确认选座</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 订单控制中心 Control -->
+      <section class="view" id="view-control">
+        <div class="bento-grid">
+          <!-- Top 2-col Status Hero -->
+          <div class="bento-card bento-span-2">
+            <div class="hero-top" style="margin-bottom:4px">
+              <div>
+                <div class="label-xs">进行中订单</div>
+                <div class="title-lg" id="ctrlSeatTitle" style="margin-top:2px">A-12 沉浸静音舱</div>
+              </div>
+              <span class="status-pill" id="ctrlStatusPill">
+                <span class="pulse-dot" id="ctrlStatusDot"></span>
+                <span id="ctrlStatusText">供电照明中</span>
+              </span>
+            </div>
+            <div class="countdown-big tabular" id="ctrlCountdown">02:44:18</div>
+            <div class="control-meta">
+              <span id="ctrlOrderMeta">静安寺旗舰店 · 今日 20:30 - 00:30</span>
+              <span class="tabular" id="ctrlLightBadge">灯光：开启</span>
+            </div>
+            <div class="checkin-row">
+              <span class="muted" id="ctrlCheckinHint">开门或开灯自动计为今日签到（同日去重）</span>
+              <span class="status-pill idle tabular" id="ctrlCheckinBadge">今日未签到</span>
+            </div>
+          </div>
+
+          <!-- 2x2 Control Matrix -->
+          <div class="bento-card ctrl-tile clickable" id="ctrlDoorBtn" onclick="openSheet('door')">
+            <div class="card-top-row">
+              <span class="icon-box">
+                <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+              </span>
+              <span class="mini-tag">自动签到</span>
+            </div>
+            <div>
+              <div class="title-md">一键开门</div>
+              <div class="muted" style="margin-top:2px">获取门禁密码</div>
+            </div>
+          </div>
+
+          <div class="bento-card ctrl-tile" id="ctrlLightCard">
+            <div class="card-top-row">
+              <span class="icon-box">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+              </span>
+              <button class="toggle-switch on" id="lightToggleBtn" type="button" aria-label="台灯与通电开关" onclick="toggleLight()"></button>
+            </div>
+            <div>
+              <div class="title-md">座位照明</div>
+              <div class="muted" id="lightSubText" style="margin-top:2px">当前已通电开启</div>
+            </div>
+          </div>
+
+          <div class="bento-card ctrl-tile clickable" id="ctrlExtendBtn" onclick="openSheet('extend')">
+            <div class="card-top-row">
+              <span class="icon-box">
+                <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+              </span>
+              <span class="mini-tag">+1h / +2h</span>
+            </div>
+            <div>
+              <div class="title-md">快捷续时</div>
+              <div class="muted" style="margin-top:2px">无缝延长预约</div>
+            </div>
+          </div>
+
+          <div class="bento-card ctrl-tile clickable" id="ctrlCancelBtn" onclick="openSheet('cancel')">
+            <div class="card-top-row">
+              <span class="icon-box">
+                <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              </span>
+              <span class="mini-tag">规则透明</span>
+            </div>
+            <div>
+              <div class="title-md">退订 / 结束</div>
+              <div class="muted" style="margin-top:2px">提前离座结算</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 卡包与核销 Wallet -->
+      <section class="view" id="view-wallet">
+        <div class="bento-grid">
+          <!-- Tactile Obsidian Pass Card -->
+          <div class="pass-card bento-span-2">
+            <div class="card-top-row">
+              <div>
+                <div class="label-xs" style="color:rgba(255,255,255,0.58)">QUIET PASS · 期限卡</div>
+                <div class="title-lg" style="margin-top:4px;color:#FFFFFF">畅学月卡 · 全时段</div>
+              </div>
+              <span class="status-pill">生效中</span>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:rgba(255,255,255,0.72)">
+                <span class="tabular">到期日 2027-01-18</span>
+                <span class="tabular">剩余 24 天</span>
+              </div>
+              <div class="pass-progress-track">
+                <div class="pass-progress-bar"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hour Card & Times Card -->
+          <div class="bento-card">
+            <div class="label-xs">小时卡余额</div>
+            <div class="title-lg tabular" id="walletHoursVal" style="margin-top:8px">14.5 <span style="font-size:12px;color:var(--ink-secondary)">h</span></div>
+            <div class="muted" style="margin-top:4px">永久有效 · 通用</div>
+          </div>
+
+          <div class="bento-card">
+            <div class="label-xs">次卡 / 通宵券</div>
+            <div class="title-lg tabular" id="walletTimesVal" style="margin-top:8px">2 <span style="font-size:12px;color:var(--ink-secondary)">张</span></div>
+            <div class="muted" style="margin-top:4px">支持抵扣静音舱</div>
+          </div>
+
+          <!-- Meituan / Group-buy Redeem Bento -->
+          <div class="bento-card bento-span-2">
+            <div class="card-top-row">
+              <div>
+                <div class="title-md">美团 / 团购券码核销</div>
+                <div class="muted" style="margin-top:2px">输入 12 位券码，核销后自动充入小时卡</div>
+              </div>
+              <button class="btn-inline" type="button" onclick="fillDemoCode()">填入示例码</button>
+            </div>
+            <div class="redeem-row">
+              <input class="input-field tabular" id="walletVoucherInput" type="text" placeholder="输入券码，如 MT2026889901" maxlength="20">
+              <button class="btn-primary" id="walletRedeemBtn" type="button" style="white-space:nowrap;padding:10px 16px" onclick="redeemVoucher('walletVoucherInput')">核销</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 我的与工单 Profile -->
+      <section class="view" id="view-profile">
+        <div class="bento-grid">
+          <!-- Profile Identity -->
+          <div class="bento-card bento-span-2" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="avatar-circle">林</div>
+              <div>
+                <div class="title-md">林清 · 自习室常客</div>
+                <div class="muted tabular" style="margin-top:2px">138****6021 · 黑卡会员</div>
+              </div>
+            </div>
+            <span class="mini-tag">Lv.4</span>
+          </div>
+
+          <!-- 2-col Check-in & Balance Stats -->
+          <div class="bento-card">
+            <div class="label-xs">到店签到</div>
+            <div class="title-lg tabular" id="profileCheckinTotal" style="margin-top:6px">46 <span style="font-size:12px;color:var(--ink-secondary)">次</span></div>
+            <div class="muted tabular" id="profileCheckinSub" style="margin-top:2px">本月 12 天 · 今日未签到</div>
+          </div>
+
+          <div class="bento-card clickable" onclick="switchTab('wallet')">
+            <div class="label-xs">剩余权益</div>
+            <div class="title-lg tabular" id="profileHoursVal" style="margin-top:6px">14.5 <span style="font-size:12px;color:var(--ink-secondary)">h</span></div>
+            <div class="muted" style="margin-top:2px">月卡 + 小时卡</div>
+          </div>
+
+          <!-- Customer Ticket Bento -->
+          <div class="bento-card bento-span-2">
+            <div class="card-top-row" style="align-items:center">
+              <div>
+                <div class="title-md">顾客工单与反馈</div>
+                <div class="muted" style="margin-top:2px">设备故障 · 环境问题 · 退款咨询</div>
+              </div>
+              <button class="btn-primary" id="openTicketBtn" type="button" style="padding:8px 14px;font-size:12px" onclick="openSheet('ticket')">提交工单</button>
+            </div>
+            <div class="ticket-list" id="ticketList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="tab-bar" aria-label="主导航">
+      <button class="tab-btn active" type="button" data-tab="home" onclick="switchTab('home')">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span>首页</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="seats" onclick="switchTab('seats')">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        <span>选座</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="control" onclick="switchTab('control')">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
+        <span>控制</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="wallet" onclick="switchTab('wallet')">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>卡包</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="profile" onclick="switchTab('profile')">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+        <span>我的</span>
+      </button>
+      <div class="home-indicator" aria-hidden="true"></div>
+    </nav>
+
+    <!-- Reusable Bottom Sheet Drawer -->
+    <div class="sheet-backdrop" id="sheetBackdrop" onclick="if(event.target===this) closeSheet()">
+      <div class="sheet-panel" id="sheetPanel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <div class="title-md" id="sheetTitle">抽屉标题</div>
+          <button class="sheet-close" type="button" aria-label="关闭" onclick="closeSheet()">×</button>
+        </div>
+        <div id="sheetBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right-side Minimalist Design Notes Panel -->
+  <aside class="notes-panel">
+    <div class="notes-card">
+      <div class="notes-header">
+        <div>
+          <div class="label-xs">DESIGN SYSTEM · M4-0D</div>
+          <h1 class="notes-title">Bento Grid + 治愈轻色系</h1>
+        </div>
+        <button class="demo-state-btn" id="toggleBookingDemoBtn" type="button" onclick="toggleBookingDemo()">演示：无预约首屏</button>
+      </div>
+      <p class="muted" style="font-size:13px;line-height:1.6">
+        保留 Bento Grid + Minimalism 的静谧秩序与 4 套治愈低饱和色系，按商业转化优先级重排首页信息权重：打破均等卡片，清晰拉开 L1 / L2 / L3 视觉面积与对比度。
+      </p>
+      <div class="notes-palette-grid" role="group" aria-label="设计色系切换">
+        <button class="notes-palette-pill active" type="button" data-palette-btn="sage" onclick="setPalette('sage')">
+          <span class="p-dot" style="background:#4A6B5D"></span>
+          <span>森系鼠尾草 · Sage</span>
+        </button>
+        <button class="notes-palette-pill" type="button" data-palette-btn="latte" onclick="setPalette('latte')">
+          <span class="p-dot" style="background:#C46D4E"></span>
+          <span>暖杏拿铁 · Latte</span>
+        </button>
+        <button class="notes-palette-pill" type="button" data-palette-btn="mist" onclick="setPalette('mist')">
+          <span class="p-dot" style="background:#47739E"></span>
+          <span>晴空雾蓝 · Mist</span>
+        </button>
+        <button class="notes-palette-pill" type="button" data-palette-btn="iris" onclick="setPalette('iris')">
+          <span class="p-dot" style="background:#6B5CA5"></span>
+          <span>奶油薰衣草 · Iris</span>
+        </button>
+      </div>
+      <ul class="notes-list">
+        <li><strong>L1 置顶状态条 &amp; 转化双大卡：</strong>有预约时置顶直达控制中心，无预约自动收起；下方双大卡承载美团核销与月租/期限卡核心转化。</li>
+        <li><strong>推送广告 / 推广区：</strong>L1 下方 2 列通栏推广 Bento 卡，支持多条推广轮播与详情抽屉直达动作；支持后台配置上下架，无广告时自动折叠不留白。</li>
+        <li><strong>L2 刚需 &amp; L3 轻量小入口：</strong>中等高度承载选座与 WiFi，底部紧凑双条承载看环境（空间视频）与全部门店活动。</li>
+        <li><strong>到店自动签到：</strong>去掉“专注时长”改为“到店签到次数”；到店一键开门或一键开灯时自动计为当日已签到（同自然日多次进出自动去重，仅计 1 次）。</li>
+      </ul>
+    </div>
+
+    <div class="notes-card">
+      <div class="label-xs" id="paletteTokenHeading">COLOR TOKENS · 森系鼠尾草</div>
+      <div class="swatch-grid">
+        <div class="swatch-box">
+          <div class="swatch-color" id="swCanvasColor" style="background:#F4F5F0"></div>
+          <div class="swatch-name" id="swCanvasName">暖燕麦底</div>
+          <div class="swatch-hex tabular" id="swCanvasHex">#F4F5F0</div>
+        </div>
+        <div class="swatch-box">
+          <div class="swatch-color" id="swPrimaryColor" style="background:#4A6B5D"></div>
+          <div class="swatch-name" id="swPrimaryName">鼠尾草主色</div>
+          <div class="swatch-hex tabular" id="swPrimaryHex">#4A6B5D</div>
+        </div>
+        <div class="swatch-box">
+          <div class="swatch-color" id="swSoftColor" style="background:#E6EFEA"></div>
+          <div class="swatch-name" id="swSoftName">浅抹茶柔底</div>
+          <div class="swatch-hex tabular" id="swSoftHex">#E6EFEA</div>
+        </div>
+        <div class="swatch-box">
+          <div class="swatch-color" id="swInkColor" style="background:#24302A"></div>
+          <div class="swatch-name" id="swInkName">暖墨文字</div>
+          <div class="swatch-hex tabular" id="swInkHex">#24302A</div>
+        </div>
+      </div>
+
+      <div class="label-xs" style="margin-top:16px">GEOMETRY &amp; MOTION</div>
+      <div class="spec-grid">
+        <div class="spec-item">
+          <div class="spec-val tabular">20px</div>
+          <div class="spec-key">Bento 圆角</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-val tabular">10px</div>
+          <div class="spec-key">双列网格间隙</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-val tabular">200ms</div>
+          <div class="spec-key">ease-out 动效</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+  const state = {
+    tab: 'home',
+    theme: 'light',
+    storeIdx: 0,
+    stores: [
+      { name: '静安寺 · 24h 旗舰店', wifi: 'QuietRoom_5G', pass: '88886666', avail: 18, total: 24 },
+      { name: '徐家汇 · 沉浸静音馆', wifi: 'QuietXJH_5G', pass: '66668888', avail: 11, total: 20 },
+      { name: '五角场 · 创智通宵店', wifi: 'QuietWJC_5G', pass: '20262026', avail: 15, total: 28 }
+    ],
+    booking: {
+      active: true,
+      seatCode: 'A-12',
+      seatName: '沉浸静音舱',
+      remainingSec: 2 * 3600 + 44 * 60 + 18,
+      lightOn: true,
+      slotLabel: '今日 20:30 - 00:30',
+      pin: '482916#'
+    },
+    wallet: {
+      hours: 14.5,
+      times: 2
+    },
+    checkin: {
+      total: 46,
+      monthDays: 12,
+      todayDone: false
+    },
+    promoIdx: 0,
+    promos: [
+      {
+        tag: '限时特惠',
+        title: '备考季卡 7 折 · 赠 3 次固定座',
+        sub: '24h 全时段可用 · 静音舱免预约升舱',
+        detail: '12 月备考季专属福利：办理 90 天备考季卡立享 7 折（¥799），额外赠送 3 次静音舱固定座权益，到期前随时可停卡一次。',
+        ctaText: '去办月卡 / 季卡',
+        action: 'passBuy'
+      },
+      {
+        tag: '团购加赠',
+        title: '美团 4 小时体验券 · 核销立赠 1h',
+        sub: '新老客均可核销 · 自动充入小时卡',
+        detail: '在美团或大众点评购买任意自习室体验券，在本小程序首页直接输码核销，系统将自动多赠 1 小时通用时长。',
+        ctaText: '立即去核销',
+        action: 'redeem'
+      },
+      {
+        tag: '夜间福利',
+        title: '22:00 后通宵场 · 免费现磨美式',
+        sub: '静音舱恒温新风 · 独立护眼台灯',
+        detail: '每日 22:00 - 次日 08:00 预约通宵场座位，到店开门自动签到后即可在前台自助咖啡机免费领取现磨美式一杯。',
+        ctaText: '去选通宵座位',
+        action: 'seats'
+      }
+    ],
+    seatFilter: {
+      date: '今天',
+      slot: '2小时',
+      zone: 'all',
+      selectedCode: null
+    },
+    seats: [
+      { code: 'A-01', zone: '静音舱', occupied: false },
+      { code: 'A-02', zone: '静音舱', occupied: true },
+      { code: 'A-03', zone: '静音舱', occupied: false },
+      { code: 'A-04', zone: '静音舱', occupied: false },
+      { code: 'B-01', zone: '阳光区', occupied: false },
+      { code: 'B-02', zone: '阳光区', occupied: false },
+      { code: 'B-03', zone: '阳光区', occupied: true },
+      { code: 'B-04', zone: '阳光区', occupied: false },
+      { code: 'C-01', zone: '开放区', occupied: false },
+      { code: 'C-02', zone: '开放区', occupied: true },
+      { code: 'C-03', zone: '开放区', occupied: false },
+      { code: 'C-04', zone: '开放区', occupied: false }
+    ],
+    tickets: [
+      { id: 'TK-1042', type: '环境反馈', desc: '静音舱 A 区空调温度略低', status: 'progress', statusText: '处理中', time: '今天 19:20' },
+      { id: 'TK-1019', type: '设备故障', desc: 'B-04 桌面插座指示灯不亮', status: 'done', statusText: '已完成', time: '12-22' }
+    ]
+  };
+
+  let toastTimer = null;
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function formatSec(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const h = String(Math.floor(s / 3600)).padStart(2, '0');
+    const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+    const r = String(s % 60).padStart(2, '0');
+    return `${h}:${m}:${r}`;
+  }
+
+  function switchTab(tab) {
+    state.tab = tab;
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    const target = document.getElementById('view-' + tab);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === tab);
+    });
+
+    const storeBtn = document.getElementById('storeSwitchBtn');
+    const titleNav = document.getElementById('pageTitleNav');
+    const titles = { seats: '选座下单', control: '订单控制中心', wallet: '卡包与核销', profile: '我的与工单' };
+    if (tab === 'home') {
+      storeBtn.style.display = 'inline-flex';
+      titleNav.style.display = 'none';
+    } else {
+      storeBtn.style.display = 'none';
+      titleNav.style.display = 'block';
+      titleNav.textContent = titles[tab] || '';
+    }
+    document.getElementById('screenScroll').scrollTop = 0;
+  }
+
+  function renderAll() {
+    const store = state.stores[state.storeIdx];
+    document.getElementById('currentStoreName').textContent = store.name;
+    document.getElementById('wifiSsid').textContent = store.wifi;
+    document.getElementById('homeAvailCount').textContent = `${store.avail}/${store.total} 空位`;
+
+    // Booking / Control sync
+    const heroCard = document.getElementById('homeHeroCard');
+    if (heroCard) heroCard.style.display = state.booking.active ? '' : 'none';
+    const demoBtn = document.getElementById('toggleBookingDemoBtn');
+    if (demoBtn) demoBtn.textContent = state.booking.active ? '演示：无预约首屏' : '演示：有预约首屏';
+
+    const timeStr = state.booking.active ? formatSec(state.booking.remainingSec) : '00:00:00';
+    document.getElementById('homeHeroTime').textContent = timeStr;
+    document.getElementById('ctrlCountdown').textContent = timeStr;
+
+    const seatFull = state.booking.active ? `${state.booking.seatCode} ${state.booking.seatName}` : '暂无进行中预约';
+    document.getElementById('homeHeroSeat').textContent = seatFull;
+    document.getElementById('ctrlSeatTitle').textContent = seatFull;
+    document.getElementById('ctrlOrderMeta').textContent = `${store.name.split(' · ')[0]}店 · ${state.booking.slotLabel}`;
+
+    const isLit = state.booking.active && state.booking.lightOn;
+    document.getElementById('homePowerPill').className = isLit ? 'status-pill' : 'status-pill idle';
+    document.getElementById('homePowerDot').className = isLit ? 'pulse-dot' : 'pulse-dot off';
+    document.getElementById('homePowerText').textContent = !state.booking.active ? '未预约' : (isLit ? '已通电' : '已关灯');
+
+    document.getElementById('ctrlStatusPill').className = isLit ? 'status-pill' : 'status-pill idle';
+    document.getElementById('ctrlStatusDot').className = isLit ? 'pulse-dot' : 'pulse-dot off';
+    document.getElementById('ctrlStatusText').textContent = !state.booking.active ? '已结束' : (isLit ? '供电照明中' : '照明已关闭');
+    document.getElementById('ctrlLightBadge').textContent = isLit ? '灯光：开启' : '灯光：关闭';
+    document.getElementById('lightToggleBtn').classList.toggle('on', isLit);
+    document.getElementById('lightSubText').textContent = isLit ? '当前已通电开启' : '当前已断开照明';
+
+    // Wallet balances
+    const hText = state.wallet.hours.toFixed(1);
+    const homeHoursEl = document.getElementById('homeHoursVal');
+    if (homeHoursEl) homeHoursEl.innerHTML = `${hText} <span style="font-size:12px;font-weight:500;color:var(--ink-secondary)">小时</span>`;
+    document.getElementById('walletHoursVal').innerHTML = `${hText} <span style="font-size:12px;color:var(--ink-secondary)">h</span>`;
+    document.getElementById('profileHoursVal').innerHTML = `${hText} <span style="font-size:12px;color:var(--ink-secondary)">h</span>`;
+    document.getElementById('walletTimesVal').innerHTML = `${state.wallet.times} <span style="font-size:12px;color:var(--ink-secondary)">张</span>`;
+
+    // Check-in stats sync
+    const cBadge = document.getElementById('ctrlCheckinBadge');
+    if (cBadge) {
+      cBadge.className = state.checkin.todayDone ? 'status-pill tabular' : 'status-pill idle tabular';
+      cBadge.textContent = state.checkin.todayDone ? `今日已签到 · 累计 ${state.checkin.total} 次` : '今日未签到';
+    }
+    const pTotal = document.getElementById('profileCheckinTotal');
+    if (pTotal) pTotal.innerHTML = `${state.checkin.total} <span style="font-size:12px;color:var(--ink-secondary)">次</span>`;
+    const pSub = document.getElementById('profileCheckinSub');
+    if (pSub) pSub.textContent = `本月 ${state.checkin.monthDays} 天 · ${state.checkin.todayDone ? '今日已签到' : '今日未签到'}`;
+
+    renderPromo();
+    renderSeats();
+    renderTickets();
+  }
+
+  function renderPromo() {
+    const card = document.getElementById('homePromoCard');
+    if (!card) return;
+    if (!state.promos.length) {
+      card.style.display = 'none';
+      return;
+    }
+    card.style.display = '';
+    const item = state.promos[state.promoIdx % state.promos.length];
+    document.getElementById('promoTag').textContent = item.tag;
+    document.getElementById('promoTitle').textContent = item.title;
+    document.getElementById('promoSub').textContent = item.sub;
+    const dots = document.getElementById('promoDots');
+    dots.innerHTML = state.promos.map((_, i) => `<button type="button" class="promo-dot ${i === state.promoIdx ? 'active' : ''}" aria-label="推广 ${i + 1}" onclick="goPromo(${i})"></button>`).join('');
+  }
+
+  function stepPromo(delta) {
+    state.promoIdx = (state.promoIdx + delta + state.promos.length) % state.promos.length;
+    renderPromo();
+  }
+
+  function goPromo(idx) {
+    state.promoIdx = idx;
+    renderPromo();
+  }
+
+  function triggerAutoCheckin() {
+    if (!state.checkin.todayDone) {
+      state.checkin.todayDone = true;
+      state.checkin.total += 1;
+      state.checkin.monthDays += 1;
+      return true;
+    }
+    return false;
+  }
+
+  function remoteUnlock() {
+    const checkedInNow = triggerAutoCheckin();
+    closeSheet();
+    renderAll();
+    showToast(checkedInNow ? '大门已解锁 · 已自动完成今日到店签到（累计 +1）' : '大门已远程解锁，欢迎入座');
+  }
+
+  function renderSeats() {
+    const grid = document.getElementById('seatGrid');
+    const list = state.seats.filter(s => state.seatFilter.zone === 'all' || s.zone === state.seatFilter.zone);
+    grid.innerHTML = list.map(s => {
+      const cls = ['seat-cell'];
+      if (s.occupied) cls.push('occupied');
+      if (state.seatFilter.selectedCode === s.code) cls.push('selected');
+      return `<button type="button" class="${cls.join(' ')}" data-seat="${s.code}" ${s.occupied ? 'disabled' : ''} onclick="selectSeat('${s.code}')">
+        <span class="seat-code tabular">${s.code}</span>
+        <span class="seat-zone">${s.zone}</span>
+      </button>`;
+    }).join('');
+
+    const sel = state.seats.find(s => s.code === state.seatFilter.selectedCode);
+    document.getElementById('selectedSeatLabel').textContent = sel ? `${sel.code} ${sel.zone}` : '请选择座位';
+    document.getElementById('openBookConfirmBtn').disabled = !sel;
+  }
+
+  function selectSeat(code) {
+    state.seatFilter.selectedCode = code;
+    renderSeats();
+  }
+
+  function renderTickets() {
+    const box = document.getElementById('ticketList');
+    box.innerHTML = state.tickets.map(t => `
+      <div class="ticket-item">
+        <div style="min-width:0">
+          <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.type} · ${t.desc}</div>
+          <div class="muted tabular" style="font-size:11px;margin-top:2px">${t.id} · ${t.time}</div>
+        </div>
+        <span class="ticket-badge ${t.status}">${t.statusText}</span>
+      </div>
+    `).join('');
+  }
+
+  function copyWifi() {
+    const pass = state.stores[state.storeIdx].pass;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pass).catch(() => {});
+    }
+    showToast(`已复制 WiFi 密码 ${pass}`);
+  }
+
+  function toggleLight() {
+    if (!state.booking.active) {
+      showToast('当前无进行中订单');
+      return;
+    }
+    state.booking.lightOn = !state.booking.lightOn;
+    const checkedInNow = state.booking.lightOn ? triggerAutoCheckin() : false;
+    renderAll();
+    if (checkedInNow) {
+      showToast('已自动完成今日到店签到（累计 +1）');
+    } else {
+      showToast(state.booking.lightOn ? '座位照明已通电开启' : '座位照明已关闭');
+    }
+  }
+
+  function fillDemoCode() {
+    const input = document.getElementById('walletVoucherInput');
+    if (input) input.value = 'MT2026889901';
+  }
+
+  function redeemVoucher(inputId) {
+    const input = document.getElementById(inputId);
+    const val = (input ? input.value : '').trim();
+    if (!val || val.length < 6) {
+      showToast('请输入有效券码（至少 6 位）');
+      return;
+    }
+    state.wallet.hours += 4.0;
+    if (input) input.value = '';
+    renderAll();
+    closeSheet();
+    showToast('核销成功 · +4.0 小时已入账卡包');
+  }
+
+  function confirmBooking() {
+    const sel = state.seats.find(s => s.code === state.seatFilter.selectedCode);
+    if (!sel) return;
+    const hoursMap = { '2小时': 2, '4小时': 4, '通宵场': 10 };
+    const hrs = hoursMap[state.seatFilter.slot] || 2;
+    state.booking.active = true;
+    state.booking.seatCode = sel.code;
+    state.booking.seatName = sel.zone;
+    state.booking.remainingSec = hrs * 3600;
+    state.booking.lightOn = true;
+    state.booking.slotLabel = `${state.seatFilter.date} · ${state.seatFilter.slot}`;
+    state.wallet.hours = Math.max(0, state.wallet.hours - Math.min(hrs, state.wallet.hours));
+    state.seatFilter.selectedCode = null;
+    closeSheet();
+    renderAll();
+    switchTab('control');
+    showToast(`预约成功 · ${sel.code} 已就绪`);
+  }
+
+  function confirmExtend(addHours) {
+    if (!state.booking.active) {
+      showToast('当前无进行中订单');
+      return;
+    }
+    state.booking.remainingSec += addHours * 3600;
+    closeSheet();
+    renderAll();
+    showToast(`已成功续时 +${addHours} 小时`);
+  }
+
+  function confirmCancelOrder() {
+    state.booking.active = false;
+    state.booking.lightOn = false;
+    state.booking.remainingSec = 0;
+    closeSheet();
+    renderAll();
+    showToast('已提前结束当前订单并断电');
+  }
+
+  function submitTicket() {
+    const typeEl = document.getElementById('ticketTypeSelect');
+    const descEl = document.getElementById('ticketDescInput');
+    const desc = (descEl ? descEl.value : '').trim();
+    if (!desc) {
+      showToast('请简要描述遇到的问题');
+      return;
+    }
+    const nextNum = 1043 + state.tickets.length;
+    state.tickets.unshift({
+      id: `TK-${nextNum}`,
+      type: typeEl ? typeEl.value : '设备故障',
+      desc,
+      status: 'pending',
+      statusText: '待处理',
+      time: '刚刚'
+    });
+    closeSheet();
+    renderTickets();
+    showToast('工单已提交，客服将尽快跟进');
+  }
+
+  let selectedPassPlan = { name: '畅学月卡 · 全时段', price: '¥299', days: 30 };
+
+  function toggleBookingDemo() {
+    state.booking.active = !state.booking.active;
+    if (state.booking.active && state.booking.remainingSec <= 0) {
+      state.booking.remainingSec = 2 * 3600 + 44 * 60 + 18;
+      state.booking.lightOn = true;
+    }
+    renderAll();
+    showToast(state.booking.active ? '已切换：有预约首屏（置顶状态条展开）' : '已切换：无预约首屏（置顶状态条收起）');
+  }
+
+  function selectPassPlan(el, name, price, days) {
+    selectedPassPlan = { name, price, days };
+    document.querySelectorAll('.plan-option').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function confirmBuyPass() {
+    closeSheet();
+    switchTab('wallet');
+    showToast(`已开通 ${selectedPassPlan.name}（${selectedPassPlan.price}）`);
+  }
+
+  function openSheet(kind) {
+    const title = document.getElementById('sheetTitle');
+    const body = document.getElementById('sheetBody');
+    const store = state.stores[state.storeIdx];
+
+    if (kind === 'store') {
+      title.textContent = '切换门店';
+      body.innerHTML = state.stores.map((s, idx) => `
+        <div class="ticket-item" style="margin-bottom:8px;cursor:pointer;border:1px solid ${idx === state.storeIdx ? 'var(--ink)' : 'transparent'}" onclick="state.storeIdx=${idx};renderAll();closeSheet();showToast('已切换至 ${s.name}')">
+          <div>
+            <div class="title-md" style="font-size:14px">${s.name}</div>
+            <div class="muted tabular" style="margin-top:2px">实时空位 ${s.avail}/${s.total}</div>
+          </div>
+          ${idx === state.storeIdx ? '<span class="status-pill">当前</span>' : ''}
+        </div>
+      `).join('');
+    } else if (kind === 'redeem') {
+      title.textContent = '美团 / 团购核销';
+      body.innerHTML = `
+        <p class="muted" style="margin-bottom:10px">支持美团、大众点评、抖音团购券码，核销后自动充入小时卡余额。</p>
+        <input class="input-field tabular" id="drawerVoucherInput" type="text" value="MT2026889901" placeholder="请输入 12 位券码">
+        <button class="btn-primary full" id="drawerRedeemSubmit" type="button" style="margin-top:12px" onclick="redeemVoucher('drawerVoucherInput')">立即核销入账</button>
+      `;
+    } else if (kind === 'passBuy') {
+      title.textContent = '月租 / 期限卡办理';
+      body.innerHTML = `
+        <p class="muted" style="margin-bottom:12px">高频备考/自习首选，全时段不限次预约，静音舱免费升级。</p>
+        <div class="plan-option selected" data-plan="month" onclick="selectPassPlan(this, '畅学月卡 · 全时段', '¥299', 30)">
+          <div>
+            <div class="title-md" style="font-size:14px">畅学月卡 · 30 天</div>
+            <div class="muted" style="font-size:11px;margin-top:2px">折合 ¥9.9 / 天 · 全时段通用</div>
+          </div>
+          <div class="title-md tabular" style="color:var(--primary-bg)">¥299</div>
+        </div>
+        <div class="plan-option" data-plan="quarter" onclick="selectPassPlan(this, '备考季卡 · 90 天', '¥799', 90)">
+          <div>
+            <div class="title-md" style="font-size:14px">备考季卡 · 90 天</div>
+            <div class="muted" style="font-size:11px;margin-top:2px">7 折特惠 · 赠 3 次固定座</div>
+          </div>
+          <div class="title-md tabular" style="color:var(--primary-bg)">¥799</div>
+        </div>
+        <div class="plan-option" data-plan="night" onclick="selectPassPlan(this, '夜读月卡 · 20:00-08:00', '¥169', 30)">
+          <div>
+            <div class="title-md" style="font-size:14px">夜读月卡 · 30 天</div>
+            <div class="muted" style="font-size:11px;margin-top:2px">晚间与通宵专属 · 含免费美式</div>
+          </div>
+          <div class="title-md tabular" style="color:var(--primary-bg)">¥169</div>
+        </div>
+        <button class="btn-primary full" id="confirmBuyPassBtn" type="button" style="margin-top:8px" onclick="confirmBuyPass()">微信支付并立即生效</button>
+      `;
+    } else if (kind === 'promo') {
+      const item = state.promos[state.promoIdx % state.promos.length];
+      title.textContent = `${item.tag} · 推广详情`;
+      const actionJs = item.action === 'seats'
+        ? "closeSheet();switchTab('seats')"
+        : `openSheet('${item.action}')`;
+      body.innerHTML = `
+        <div class="bento-card" style="background:var(--canvas);margin-bottom:12px">
+          <div class="label-xs">${item.tag}</div>
+          <div class="title-lg" style="margin-top:6px;font-size:18px">${item.title}</div>
+          <p class="muted" style="margin-top:8px;line-height:1.6">${item.detail}</p>
+        </div>
+        <button class="btn-primary full" id="promoActionBtn" type="button" onclick="${actionJs}">${item.ctaText}</button>
+      `;
+    } else if (kind === 'activity') {
+      title.textContent = '期末通宵季 · 限时权益';
+      body.innerHTML = `
+        <div class="bento-card" style="background:var(--canvas);margin-bottom:12px">
+          <div class="label-xs">2026.12.20 - 2027.01.20</div>
+          <div class="title-lg" style="margin-top:6px">夜读通宵卡 7 折</div>
+          <p class="muted" style="margin-top:6px">22:00 - 次日 08:00 静音舱不限时使用，含免费现磨美式与耳塞套装。</p>
+        </div>
+        <button class="btn-primary full" type="button" onclick="closeSheet();switchTab('seats')">去选通宵座位</button>
+      `;
+    } else if (kind === 'video') {
+      title.textContent = '静安寺旗舰店 · 实景导览';
+      body.innerHTML = `
+        <div style="height:168px;border-radius:16px;background:#141416;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin-bottom:12px">
+          <svg class="ic" style="width:28px;height:28px" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg>
+          <span style="font-size:12px;opacity:0.78">45s 空间实景视频占位（静音舱 / 新风 / 护眼灯）</span>
+        </div>
+        <button class="btn-ghost" style="width:100%" type="button" onclick="closeSheet()">关闭预览</button>
+      `;
+    } else if (kind === 'bookConfirm') {
+      const sel = state.seats.find(s => s.code === state.seatFilter.selectedCode);
+      title.textContent = '确认选座下单';
+      body.innerHTML = `
+        <div class="bento-card" style="background:var(--canvas);margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="muted">门店</span><span style="font-size:13px;font-weight:600">${store.name}</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="muted">座位</span><span class="tabular" style="font-size:13px;font-weight:600">${sel ? sel.code + ' ' + sel.zone : '-'}</span></div>
+          <div style="display:flex;justify-content:space-between"><span class="muted">时段</span><span style="font-size:13px;font-weight:600">${state.seatFilter.date} · ${state.seatFilter.slot}</span></div>
+        </div>
+        <div class="ticket-item" style="margin-bottom:10px">
+          <span style="font-size:13px;font-weight:600">支付方式</span>
+          <span class="muted">优先抵扣权益卡（剩余 ${state.wallet.hours.toFixed(1)}h）</span>
+        </div>
+        <p class="muted" style="font-size:11px;margin-bottom:14px">规则说明：开场前 1 小时可免费取消；已开场订单仅支持提前结束，已扣小时卡不予返还。</p>
+        <button class="btn-primary full" id="confirmOrderBtn" type="button" onclick="confirmBooking()">确认下单并前往控制中心</button>
+      `;
+    } else if (kind === 'door') {
+      title.textContent = '一键开门 · 门禁密码';
+      body.innerHTML = `
+        <div class="bento-card" style="background:var(--canvas);text-align:center;padding:22px 16px;margin-bottom:12px">
+          <div class="label-xs">当前有效门禁密码</div>
+          <div class="tabular" style="font-size:32px;font-weight:600;letter-spacing:0.08em;margin:8px 0">${state.booking.pin}</div>
+          <div class="muted">请在门口密码盘输入并以 # 键结束</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button class="btn-ghost" type="button" onclick="showToast('已复制门禁密码 ${state.booking.pin}')">复制密码</button>
+          <button class="btn-primary" id="remoteUnlockBtn" type="button" onclick="remoteUnlock()">远程开门</button>
+        </div>
+      `;
+    } else if (kind === 'extend') {
+      title.textContent = '快捷续时';
+      body.innerHTML = `
+        <p class="muted" style="margin-bottom:12px">续时将无缝衔接当前座位供电，无需重新扫码。</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
+          <button class="btn-ghost tabular" id="ext1hBtn" type="button" onclick="confirmExtend(1)">+1 小时</button>
+          <button class="btn-ghost tabular" type="button" onclick="confirmExtend(2)">+2 小时</button>
+          <button class="btn-ghost tabular" type="button" onclick="confirmExtend(3)">+3 小时</button>
+        </div>
+      `;
+    } else if (kind === 'cancel') {
+      title.textContent = '退订 / 提前结束';
+      body.innerHTML = `
+        <div class="bento-card" style="background:var(--danger-soft);margin-bottom:14px">
+          <div style="font-size:13px;font-weight:600;color:var(--danger);margin-bottom:4px">请确认操作规则</div>
+          <p class="muted" style="color:var(--ink)">开场前 1 小时内可免费取消；当前订单已开场，确认后将转为<strong>提前结束</strong>，立即断开座位电源且小时卡不返还。</p>
+        </div>
+        <button class="btn-danger" id="confirmCancelBtn" type="button" onclick="confirmCancelOrder()">确认提前结束</button>
+      `;
+    } else if (kind === 'ticket') {
+      title.textContent = '提交顾客工单';
+      body.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <select class="input-field" id="ticketTypeSelect">
+            <option value="设备故障">设备故障</option>
+            <option value="环境反馈">环境反馈</option>
+            <option value="服务建议">服务建议</option>
+            <option value="退款咨询">退款咨询</option>
+          </select>
+          <textarea class="input-field" id="ticketDescInput" rows="3" placeholder="请描述具体座位号与问题，如：A-12 台灯闪烁"></textarea>
+          <div class="ticket-item" style="border:1px dashed var(--border);justify-content:center;color:var(--ink-secondary);font-size:12px">+ 现场照片占位（选填）</div>
+          <button class="btn-primary full" id="submitTicketBtn" type="button" onclick="submitTicket()">提交工单</button>
+        </div>
+      `;
+    }
+
+    document.getElementById('sheetBackdrop').classList.add('open');
+  }
+
+  function closeSheet() {
+    document.getElementById('sheetBackdrop').classList.remove('open');
+  }
+
+  const PALETTES = {
+    sage: {
+      label: '森系鼠尾草',
+      canvas: { name: '暖燕麦底', hex: '#F4F5F0' },
+      primary: { name: '鼠尾草主色', hex: '#4A6B5D' },
+      soft: { name: '浅抹茶柔底', hex: '#E6EFEA' },
+      ink: { name: '暖墨文字', hex: '#24302A' }
+    },
+    latte: {
+      label: '暖杏拿铁',
+      canvas: { name: '奶油米杏底', hex: '#FAF6F0' },
+      primary: { name: '焦糖陶土主色', hex: '#C46D4E' },
+      soft: { name: '浅杏柔底', hex: '#F5E8DF' },
+      ink: { name: '暖深咖文字', hex: '#2E2622' }
+    },
+    mist: {
+      label: '晴空雾蓝',
+      canvas: { name: '云雾蓝底', hex: '#F2F6FA' },
+      primary: { name: '雾霾蓝主色', hex: '#47739E' },
+      soft: { name: '浅晴蓝柔底', hex: '#E4EEF7' },
+      ink: { name: '深青灰文字', hex: '#1E2B38' }
+    },
+    iris: {
+      label: '奶油薰衣草',
+      canvas: { name: '柔暖奶白底', hex: '#F7F5FA' },
+      primary: { name: '柔雾紫蓝主色', hex: '#6B5CA5' },
+      soft: { name: '浅丁香柔底', hex: '#ECE8F6' },
+      ink: { name: '深灰紫文字', hex: '#282436' }
+    }
+  };
+
+  function setPalette(key) {
+    const p = PALETTES[key];
+    if (!p) return;
+    state.palette = key;
+    document.documentElement.setAttribute('data-palette', key);
+    document.querySelectorAll('[data-palette-btn]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.paletteBtn === key);
+    });
+    document.getElementById('paletteTokenHeading').textContent = `COLOR TOKENS · ${p.label}`;
+    document.getElementById('swCanvasColor').style.background = p.canvas.hex;
+    document.getElementById('swCanvasName').textContent = p.canvas.name;
+    document.getElementById('swCanvasHex').textContent = p.canvas.hex;
+    document.getElementById('swPrimaryColor').style.background = p.primary.hex;
+    document.getElementById('swPrimaryName').textContent = p.primary.name;
+    document.getElementById('swPrimaryHex').textContent = p.primary.hex;
+    document.getElementById('swSoftColor').style.background = p.soft.hex;
+    document.getElementById('swSoftName').textContent = p.soft.name;
+    document.getElementById('swSoftHex').textContent = p.soft.hex;
+    document.getElementById('swInkColor').style.background = p.ink.hex;
+    document.getElementById('swInkName').textContent = p.ink.name;
+    document.getElementById('swInkHex').textContent = p.ink.hex;
+    showToast(`已切换至「${p.label}」色系`);
+  }
+
+  // Filter pill listeners
+  document.getElementById('datePills').addEventListener('click', e => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    document.querySelectorAll('#datePills .pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    state.seatFilter.date = btn.dataset.date;
+  });
+
+  document.getElementById('slotPills').addEventListener('click', e => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    document.querySelectorAll('#slotPills .pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    state.seatFilter.slot = btn.dataset.slot;
+  });
+
+  document.getElementById('zonePills').addEventListener('click', e => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    document.querySelectorAll('#zonePills .pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    state.seatFilter.zone = btn.dataset.zone;
+    renderSeats();
+  });
+
+  // Live 1s countdown ticker
+  setInterval(() => {
+    if (state.booking.active && state.booking.remainingSec > 0) {
+      state.booking.remainingSec -= 1;
+      const t = formatSec(state.booking.remainingSec);
+      document.getElementById('homeHeroTime').textContent = t;
+      document.getElementById('ctrlCountdown').textContent = t;
+    }
+  }, 1000);
+
+  renderAll();
+</script>
+</body>
+</html>

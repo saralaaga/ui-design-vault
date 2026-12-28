@@ -1,0 +1,32 @@
+{
+  "id": "neumorphism",
+  "title": "Neumorphism + Bento",
+  "subtitle": "双阴影新拟态与实体控制面板",
+  "status": "experiment",
+  "summary": "以 #e0e0e0 为底、明暗双阴影塑造凸起与凹陷的新拟态探索，覆盖首页 Bento、选座、订单控制中心与卡包。PR #30 关闭未合并，未进入定稿，也未发现 owner 的明确否决原话。",
+  "tags": ["新拟态", "双阴影", "Bento", "移动端", "未定稿"],
+  "date": "2026-12-25",
+  "order": 5,
+  "accent": "#D97706",
+  "source": {
+    "repo": "saralaaga/StudyRoom",
+    "branch": "feat/m4-0d-customer-neumorphism-demo",
+    "paths": ["docs/design/customer-neumorphism-demo.html"],
+    "prs": [30],
+    "issues": [25, 26]
+  },
+  "source_urls": [
+    "https://github.com/saralaaga/StudyRoom/tree/feat/m4-0d-customer-neumorphism-demo",
+    "https://github.com/saralaaga/StudyRoom/pull/30"
+  ],
+  "tokens": "neumorphism.json",
+  "demo": "demo.html",
+  "screenshot": "screenshot.png",
+  "files": [
+    {"path": "demo.html", "label": "可运行 Demo（浅灰/深灰切换）", "kind": "demo"},
+    {"path": "screenshot.png", "label": "浅灰新拟态首页截图", "kind": "image"}
+  ],
+  "verdict": "experiment：技术演示成立，未进入定稿；可复用双阴影参数，不建议整站采用。",
+  "rejection_reason": null,
+  "evidence_gap": "PR #30 为 CLOSED 未合并；仓库内没有 owner 对该方向的逐条否决记录，具体决策原话待补。"
+}

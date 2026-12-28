@@ -1,0 +1,37 @@
+{
+  "id": "shadcn",
+  "title": "shadcn/ui · New York / Zinc",
+  "subtitle": "扁平组件体系与 Bento 对照版",
+  "status": "experiment",
+  "summary": "按 shadcn/ui New York / Zinc 令牌实现的顾客端与员工模式对照 Demo：1px 边框、克制的阴影、Card/Button/Badge/Tabs/Sheet/AlertDialog 组件全家桶，支持 Light/Dark。两版 PR 均关闭未合并。",
+  "tags": ["shadcn", "Zinc", "组件体系", "Bento", "未定稿"],
+  "date": "2026-12-27",
+  "order": 6,
+  "accent": "#18181B",
+  "source": {
+    "repo": "saralaaga/StudyRoom",
+    "branch": "feat/m4-0h-customer-shadcn-compare",
+    "paths": [
+      "docs/design/customer-shadcn-bento-demo.html",
+      "docs/design/customer-shadcn-demo.html"
+    ],
+    "prs": [29, 38],
+    "issues": [25, 26]
+  },
+  "source_urls": [
+    "https://github.com/saralaaga/StudyRoom/tree/feat/m4-0h-customer-shadcn-compare",
+    "https://github.com/saralaaga/StudyRoom/pull/38",
+    "https://github.com/saralaaga/StudyRoom/pull/29",
+    "https://ui.shadcn.com/docs/components"
+  ],
+  "tokens": "shadcn-zinc.json",
+  "demo": "demo-bento.html",
+  "screenshot": "screenshot.png",
+  "files": [
+    {"path": "demo-bento.html", "label": "New York / Zinc Bento 对照版（顾客 + 员工）", "kind": "demo"},
+    {"path": "demo-first.html", "label": "初版 shadcn/ui 顾客端 Demo", "kind": "demo"},
+    {"path": "screenshot.png", "label": "Bento 对照版首页截图", "kind": "image"}
+  ],
+  "verdict": "experiment：组件工程化价值高，但视觉方向未用于顾客端定稿。",
+  "rejection_reason": null
+}

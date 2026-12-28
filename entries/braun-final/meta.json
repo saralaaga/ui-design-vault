@@ -1,0 +1,35 @@
+{
+  "id": "braun-final",
+  "title": "博朗拟物风 · 定稿",
+  "subtitle": "Braun Functionalism / Dieter Rams",
+  "status": "accepted",
+  "summary": "暖灰机身、实体键帽与唯一博朗橙构成的顾客端视觉系统。经过多轮实体阴影与互锁按键打磨，最终合入 StudyRoom main，作为顾客端长期方向。",
+  "tags": ["拟物", "工业设计", "Bento", "移动端", "定稿"],
+  "date": "2026-12-27",
+  "order": 1,
+  "accent": "#F26522",
+  "source": {
+    "repo": "saralaaga/StudyRoom",
+    "branch": "main",
+    "paths": [
+      "docs/design/customer-braun-demo.html",
+      "docs/design/ui-design.md"
+    ],
+    "prs": [31, 32, 34, 43]
+  },
+  "source_urls": [
+    "https://github.com/saralaaga/StudyRoom/blob/main/docs/design/customer-braun-demo.html",
+    "https://github.com/saralaaga/StudyRoom/blob/main/docs/design/ui-design.md",
+    "https://www.vitsoe.com/us/about/good-design",
+    "https://www.braun.com/en-us/design"
+  ],
+  "tokens": "braun.json",
+  "demo": "demo.html",
+  "screenshot": "screenshot.png",
+  "files": [
+    {"path": "demo.html", "label": "可运行 Demo（自包含单文件）", "kind": "demo"},
+    {"path": "screenshot.png", "label": "首页渲染截图（390 × 844 @2x）", "kind": "image"}
+  ],
+  "verdict": "采用（accepted / final）：顾客端视觉与交互基线，继续在 main 上迭代。",
+  "rejection_reason": null
+}

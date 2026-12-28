@@ -1,0 +1,46 @@
+{
+  "name": "Braun Functionalism",
+  "slug": "braun",
+  "description": "博朗拟物风定稿的机身、面板、实体键帽与唯一强调色。适合需要信任感与实体触感的预约、零售、硬件控制界面。",
+  "source": "saralaaga/StudyRoom main · docs/design/customer-braun-demo.html",
+  "tokens": {
+    "color": {
+      "chassis": "#D8D3C8",
+      "panel": "#E6E2D8",
+      "surface": "#EFECE5",
+      "recessed": "#CBC5B9",
+      "line": "#C7C2B6",
+      "line-strong": "#B0A99B",
+      "ink": "#1A1A19",
+      "ink-secondary": "#5C5B57",
+      "ink-tertiary": "#8C8A84",
+      "orange": "#F26522",
+      "orange-wall": "#B4400A",
+      "dark": "#181816",
+      "success": "#16A34A",
+      "danger": "#B91C1C"
+    },
+    "shape": {
+      "radius-panel": "8px",
+      "radius-key": "6px",
+      "gap": "10px",
+      "keycap-wall": "0 4px 0 #B0A99B",
+      "keycap-pressed": "translateY(3px)"
+    },
+    "type": {
+      "display": "DIN Alternate, Rockwell, American Typewriter, Georgia, Songti SC, serif",
+      "sans": "Helvetica Neue, Arial, PingFang SC, Hiragino Sans GB, sans-serif",
+      "numbers": "font-variant-numeric: tabular-nums"
+    },
+    "motion": {
+      "fast": "160ms",
+      "mid": "240ms",
+      "slow": "320ms",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  },
+  "notes": [
+    "橙色只用于主行动、当前选中与 LED，同屏实心橙不超过两处。",
+    "已知问题：ink-tertiary #8C8A84 在 surface #EFECE5 上仅 2.9:1，小字号禁用；可替换为 #6A6862（4.6:1）。"
+  ]
+}

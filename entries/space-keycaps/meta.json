@@ -1,0 +1,31 @@
+{
+  "id": "space-keycaps",
+  "title": "SpaceDesign 橘壳磁带按键试验",
+  "subtitle": "Orange-shell cassette keycaps on the seat page",
+  "status": "experiment",
+  "summary": "把 SpaceDesign「橘壳磁带口语跟读」的奶油键帽 + 橙色按下键移植到博朗选座页：时间模式、日期、区域筛选、确认栏与座位选中态。已推送分支，尚未合并，等待 owner 视觉确认。",
+  "tags": ["键帽", "磁带", "材质", "选座页", "待确认"],
+  "date": "2026-12-28",
+  "order": 3,
+  "accent": "#EB6420",
+  "source": {
+    "repo": "saralaaga/StudyRoom",
+    "branch": "feat/seat-page-space-keys-demo",
+    "commit": "ddcd675",
+    "paths": ["docs/design/customer-braun-demo.html"],
+    "prs": []
+  },
+  "source_urls": [
+    "https://github.com/saralaaga/StudyRoom/tree/feat/seat-page-space-keys-demo"
+  ],
+  "tokens": "space-keycaps.json",
+  "demo": "demo.html",
+  "screenshot": "screenshot.png",
+  "files": [
+    {"path": "demo.html", "label": "选座页键帽试验 Demo", "kind": "demo"},
+    {"path": "screenshot.png", "label": "选座页渲染截图（按下态可见）", "kind": "image"}
+  ],
+  "verdict": "experiment / try：方向成立，待 owner 确认是否保留在选座页。",
+  "rejection_reason": null,
+  "pending": "owner 视觉确认；确认前不要合并到 main。"
+}
